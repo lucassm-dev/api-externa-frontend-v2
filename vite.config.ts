@@ -19,5 +19,13 @@ export default defineConfig({
     setupFiles: ['./src/test/setup.ts'],
     include: ['src/**/*.spec.{ts,tsx}'],
     css: false,
+    coverage: {
+      provider: 'istanbul',
+      include: ['src/**/*.{ts,tsx}'],
+      exclude: ['src/**/*.spec.{ts,tsx}', 'src/test/**', 'src/**/*.d.ts', 'src/main.tsx'],
+      reporter: ['text-summary', 'html', 'lcov'],
+      // Piso = cobertura medida em 01/12/2026, arredondada para baixo; só sobe.
+      thresholds: { statements: 92, branches: 86, functions: 92, lines: 94 },
+    },
   },
 });
