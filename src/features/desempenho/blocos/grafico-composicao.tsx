@@ -89,6 +89,11 @@ function ressalvaDe(composicao: Composicao): string | null {
 // Setor e linha da legenda acendem juntos; o resto recua sem sumir.
 const DESTAQUE = 'transition-[opacity,scale,stroke-width,background-color] duration-(--duracao-rapida) ease-saida';
 
+// Linhas, cabeçalho e total dividem as colunas; no celular a trilha sai e o número fica.
+const COLUNAS =
+  'grid grid-cols-[12px_minmax(0,1fr)_4rem_6.5rem] items-center gap-x-3 px-2 sm:grid-cols-[12px_minmax(7rem,1fr)_minmax(5rem,1.4fr)_4rem_7.5rem]';
+const ROTULO_COLUNA = 'text-rotulo font-medium uppercase tracking-(--entrelinha-rotulo) text-texto-fraco';
+
 export function GraficoComposicao({ composicao }: PropsGraficoComposicao) {
   const [fatiaAtiva, setFatiaAtiva] = useState<string | null>(null);
 
@@ -127,7 +132,7 @@ export function GraficoComposicao({ composicao }: PropsGraficoComposicao) {
         </p>
       ) : (
         <>
-          <div className="grid items-center gap-4 md:grid-cols-[minmax(220px,0.7fr)_minmax(320px,1.3fr)] lg:grid-cols-[minmax(240px,0.8fr)_minmax(340px,1.2fr)] lg:gap-8">
+          <div className="grid items-center gap-6 md:grid-cols-[minmax(220px,300px)_minmax(0,1fr)] lg:gap-10">
             <div className="mx-auto aspect-square w-[min(100%,320px)]">
               <svg
                 data-rosca-composicao
@@ -172,39 +177,63 @@ export function GraficoComposicao({ composicao }: PropsGraficoComposicao) {
               </svg>
             </div>
 
-            <ol aria-label="Legenda da composição" className="m-0 grid list-none gap-1 p-0">
-              {fatias.map((fatia) => (
-                <li
-                  key={fatia.ticker}
-                  data-fatia={fatia.ticker}
-                  title={fatia.nomeEmpresa}
-                  className={cn(
-                    'grid min-h-8 grid-cols-[12px_minmax(4rem,1fr)_4.5rem_minmax(6.5rem,8rem)] items-center gap-2 rounded px-2 py-1',
-                    DESTAQUE,
-                    ativa(fatia.ticker) && 'ativa bg-superficie-alta',
-                    atenuada(fatia.ticker) && 'atenuada opacity-[0.38]',
-                  )}
-                  onMouseEnter={() => destacar(fatia.ticker)}
-                  onMouseLeave={() => limparDestaque(fatia.ticker)}
-                >
-                  <span aria-hidden="true" style={{ background: fatia.cor }} className="size-2.5 rounded-pilula" />
-                  <span data-fatia-ticker className="truncate font-semibold">
-                    {fatia.ticker}
-                  </span>
-                  <span data-fatia-participacao className="text-right tabular-nums">
-                    {fatia.participacaoFormatada}
-                  </span>
-                  <span data-fatia-valor className="text-right text-texto-fraco tabular-nums">
-                    {fatia.valorFormatado}
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </div>
+            <div data-legenda-composicao className="grid gap-1">
+              <div aria-hidden="true" className={cn(COLUNAS, 'pb-1')}>
+                <span />
+                <span className={ROTULO_COLUNA}>Ativo</span>
+                <span className={cn(ROTULO_COLUNA, 'max-sm:hidden')}>Peso</span>
+                <span className={cn(ROTULO_COLUNA, 'text-right')}>Fatia</span>
+                <span className={cn(ROTULO_COLUNA, 'text-right')}>Valor</span>
+              </div>
 
-          <p data-soma-composicao className="m-0 text-apoio text-texto-fraco">
-            Soma das fatias: {formatarReal(composicao.soma)}
-          </p>
+              <ol aria-label="Legenda da composição" className="m-0 grid list-none gap-1 p-0">
+                {fatias.map((fatia) => (
+                  <li
+                    key={fatia.ticker}
+                    data-fatia={fatia.ticker}
+                    className={cn(
+                      COLUNAS,
+                      'min-h-11 rounded py-1.5',
+                      DESTAQUE,
+                      ativa(fatia.ticker) && 'ativa bg-superficie-alta',
+                      atenuada(fatia.ticker) && 'atenuada opacity-[0.38]',
+                    )}
+                    onMouseEnter={() => destacar(fatia.ticker)}
+                    onMouseLeave={() => limparDestaque(fatia.ticker)}
+                  >
+                    <span aria-hidden="true" style={{ background: fatia.cor }} className="size-2.5 rounded-pilula" />
+                    <span className="grid min-w-0">
+                      <span data-fatia-ticker className="truncate font-semibold">
+                        {fatia.ticker}
+                      </span>
+                      <span data-fatia-empresa className="truncate text-rotulo text-texto-fraco">
+                        {fatia.nomeEmpresa}
+                      </span>
+                    </span>
+                    <span data-fatia-trilha aria-hidden="true" className="h-2 overflow-hidden rounded-pilula bg-superficie-alta max-sm:hidden">
+                      <span data-fatia-peso className="block h-full rounded-pilula" style={{ width: `${fatia.participacao}%`, background: fatia.cor }} />
+                    </span>
+                    <span data-fatia-participacao className="text-right font-numero font-semibold tabular-nums">
+                      {fatia.participacaoFormatada}
+                    </span>
+                    <span data-fatia-valor className="text-right font-numero text-apoio text-texto-fraco tabular-nums">
+                      {fatia.valorFormatado}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+
+              <p data-soma-composicao className={cn(COLUNAS, 'm-0 mt-1 border-t border-borda pt-3')}>
+                <span aria-hidden="true" />
+                <span className="font-semibold">Total</span>
+                <span aria-hidden="true" className="max-sm:hidden" />
+                <span className="text-right font-numero font-semibold tabular-nums">100%</span>
+                <span data-fatia-valor className="text-right font-numero font-semibold tabular-nums">
+                  {formatarReal(composicao.soma)}
+                </span>
+              </p>
+            </div>
+          </div>
         </>
       )}
     </section>

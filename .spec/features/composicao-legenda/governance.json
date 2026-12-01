@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "large": false,
+  "domains": [],
+  "decisions": [
+    {
+      "conflictId": "impacto:desempenho",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (composicao-legenda #73)",
+      "fingerprint": "a78f2b1307bddc7962dd4d09baf94613a230a05ff0c4d12a5230730c8c701254",
+      "ownFingerprint": "c661426e074512cab56e893557763ca959e8b711a6ceb9008dc7621f13680e99",
+      "conflictFingerprint": "1a3ee51e66637d0a2af889ee21110ea0ed9febf7352a133fa2e3148a91c20443",
+      "answeredAt": "2026-12-01T00:17:30.390Z"
+    },
+    {
+      "conflictId": "impacto:migracao-react",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (composicao-legenda #73)",
+      "fingerprint": "a78f2b1307bddc7962dd4d09baf94613a230a05ff0c4d12a5230730c8c701254",
+      "ownFingerprint": "c661426e074512cab56e893557763ca959e8b711a6ceb9008dc7621f13680e99",
+      "conflictFingerprint": "5e3f8e94ffb1b7ed7eeccecfea341365ad7eab8d22acf5e911598edb60f165ea",
+      "answeredAt": "2026-12-01T00:17:30.503Z"
+    },
+    {
+      "conflictId": "impacto:repaginacao-desempenho",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (composicao-legenda #73)",
+      "fingerprint": "a78f2b1307bddc7962dd4d09baf94613a230a05ff0c4d12a5230730c8c701254",
+      "ownFingerprint": "c661426e074512cab56e893557763ca959e8b711a6ceb9008dc7621f13680e99",
+      "conflictFingerprint": "46609a20a3912458b653dd7bc623feceae29de9b569683720a031a80422a7647",
+      "answeredAt": "2026-12-01T00:17:30.614Z"
+    }
+  ],
+  "clientRequest": "",
+  "review": {
+    "summary": "Issue #73. Lidos desempenho (AC-192 a AC-197: fatias com ticker, valor e participação, da maior à menor, sem eixo de tempo), repaginacao-desempenho (AC-259 a AC-262: rosca, cor que nunca carrega a informação sozinha, destaque conjunto, ressalva junto da rosca) e migracao-react. A legenda ganha o nome da empresa, uma trilha do peso na cor da fatia e o total alinhado às colunas; a rosca, a ordem, as cores e o destaque não mudam. Nenhum critério existente é superado.",
+    "reviewer": "Claude Code (Opus 5.5), sessão de 30/11/2026",
+    "conflicts": [
+      {
+        "id": "impacto:desempenho",
+        "automatic": true,
+        "feature": "desempenho",
+        "summary": "A mudança interfere no domínio da feature desempenho.",
+        "files": [
+          "src/features/desempenho/blocos/grafico-composicao.spec.tsx",
+          "src/features/desempenho/blocos/grafico-composicao.tsx"
+        ],
+        "domains": [],
+        "rule": ".spec/features/desempenho/spec.md"
+      },
+      {
+        "id": "impacto:migracao-react",
+        "automatic": true,
+        "feature": "migracao-react",
+        "summary": "A mudança interfere no domínio da feature migracao-react.",
+        "files": [
+          "src/features/desempenho/blocos/grafico-composicao.spec.tsx",
+          "src/features/desempenho/blocos/grafico-composicao.tsx"
+        ],
+        "domains": [],
+        "rule": ".spec/features/migracao-react/prd.md"
+      },
+      {
+        "id": "impacto:repaginacao-desempenho",
+        "automatic": true,
+        "feature": "repaginacao-desempenho",
+        "summary": "A mudança interfere no domínio da feature repaginacao-desempenho.",
+        "files": [
+          "src/features/desempenho/blocos/grafico-composicao.spec.tsx",
+          "src/features/desempenho/blocos/grafico-composicao.tsx"
+        ],
+        "domains": [],
+        "rule": ".spec/features/repaginacao-desempenho/spec.md"
+      }
+    ],
+    "fingerprint": "a78f2b1307bddc7962dd4d09baf94613a230a05ff0c4d12a5230730c8c701254",
+    "ownFingerprint": "c661426e074512cab56e893557763ca959e8b711a6ceb9008dc7621f13680e99",
+    "reviewedAt": "2026-12-01T00:17:30.188Z",
+    "documents": [
+      ".spec/features/acesso/spec.md",
+      ".spec/features/acesso/tasks.md",
+      ".spec/features/acoes/spec.md",
+      ".spec/features/acoes/tasks.md",
+      ".spec/features/administracao/spec.md",
+      ".spec/features/administracao/tasks.md",
+      ".spec/features/cabecalho-identidade-acoes/spec.md",
+      ".spec/features/cabecalho-identidade-acoes/tasks.md",
+      ".spec/features/carteiras/spec.md",
+      ".spec/features/carteiras/tasks.md",
+      ".spec/features/composicao-legenda/spec.md",
+      ".spec/features/composicao-legenda/tasks.md",
+      ".spec/features/confirmacao-senha-cadastro/spec.md",
+      ".spec/features/confirmacao-senha-cadastro/tasks.md",
+      ".spec/features/conta/spec.md",
+      ".spec/features/conta/tasks.md",
+      ".spec/features/corretoras/spec.md",
+      ".spec/features/corretoras/tasks.md",
+      ".spec/features/desempenho/spec.md",
+      ".spec/features/desempenho/tasks.md",
+      ".spec/features/duracao-mensagens/spec.md",
+      ".spec/features/duracao-mensagens/tasks.md",
+      ".spec/features/estrutura-visual/spec.md",
+      ".spec/features/estrutura-visual/tasks.md",
+      ".spec/features/filtros-extrato/spec.md",
+      ".spec/features/filtros-extrato/tasks.md",
+      ".spec/features/fundacao/spec.md",
+      ".spec/features/fundacao/tasks.md",
+      ".spec/features/fundacao-visual/spec.md",
+      ".spec/features/fundacao-visual/tasks.md",
+      ".spec/features/identidade-papel/spec.md",
+      ".spec/features/identidade-papel/tasks.md",
+      ".spec/features/logos-acoes/spec.md",
+      ".spec/features/logos-acoes/tasks.md",
+      ".spec/features/migracao-react/prd.md",
+      ".spec/features/migracao-react/adr.md",
+      ".spec/features/migracao-react/design.md",
+      ".spec/features/migracao-react/spec.md",
+      ".spec/features/migracao-react/tasks.md",
+      ".spec/features/migracao-react/research.md",
+      ".spec/features/moeda-na-carteira/spec.md",
+      ".spec/features/moeda-na-carteira/tasks.md",
+      ".spec/features/operacoes/spec.md",
+      ".spec/features/operacoes/tasks.md",
+      ".spec/features/painel/spec.md",
+      ".spec/features/painel/tasks.md",
+      ".spec/features/relatorios/spec.md",
+      ".spec/features/relatorios/tasks.md",
+      ".spec/features/repaginacao-acesso/spec.md",
+      ".spec/features/repaginacao-acesso/tasks.md",
+      ".spec/features/repaginacao-desempenho/spec.md",
+      ".spec/features/repaginacao-desempenho/tasks.md",
+      ".spec/features/repaginacao-painel/spec.md",
+      ".spec/features/repaginacao-painel/tasks.md",
+      ".spec/features/repaginacao-tabelas/spec.md",
+      ".spec/features/repaginacao-tabelas/tasks.md",
+      ".spec/features/repaginacao-visual/spec.md",
+      ".spec/features/repaginacao-visual/tasks.md",
+      ".spec/features/resumo-operacao/spec.md",
+      ".spec/features/resumo-operacao/tasks.md",
+      ".spec/features/situacao-cadastral/spec.md",
+      ".spec/features/situacao-cadastral/tasks.md",
+      ".spec/features/visibilidade-da-senha/spec.md",
+      ".spec/features/visibilidade-da-senha/tasks.md",
+      ".spec/constituicao.md",
+      "onpspec.config.json"
+    ]
+  }
+}
