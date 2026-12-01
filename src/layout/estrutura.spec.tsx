@@ -53,7 +53,6 @@ describe('Coluna central', () => {
     const paginas: Array<[string, Identidade]> = [
       ['/conta', INVESTIDOR],
       ['/carteiras/nova', INVESTIDOR],
-      ['/acoes/nova', INVESTIDOR],
       ['/corretoras/nova', ADMIN],
       ['/admin/usuarios/novo', ADMIN],
     ];

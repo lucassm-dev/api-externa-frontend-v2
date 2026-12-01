@@ -1,12 +1,14 @@
-import { Plus, Search } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { Botao } from '@/components/ui/botao';
 import { Campo } from '@/components/ui/campo';
 import { Esqueleto } from '@/components/ui/esqueleto';
+import { ListaSuspensa } from '@/components/ui/lista-suspensa';
 import { Paginador } from '@/components/ui/paginador';
 import { Pagina } from '@/core/api/pagina';
-import { rotuloDoMercado } from '@/features/carteiras/carteiras.model';
+import { ehErroTraduzido } from '@/core/erros/tradutor-erro';
+import { Mercado, rotuloDoMercado } from '@/features/carteiras/carteiras.model';
 import { EstadoVazio } from '@/shared/estado-vazio';
 import { Monograma } from '@/shared/monograma';
 import { ValorComHorario } from '@/shared/valor-com-horario';
@@ -15,8 +17,9 @@ import { acoesService } from './acoes.service';
 
 /**
  * O catálogo compartilhado (ADR-002): existe uma só PETR4 no sistema inteiro, e
- * uma ação cadastrada por qualquer investidor serve a todos. Por isso o título
- * é "Ações", nunca "Minhas ações".
+ * uma ação que qualquer investidor buscou serve a todos. Por isso o título é
+ * "Ações", nunca "Minhas ações". Não há cadastro: buscar com o mercado inclui
+ * no catálogo o ticker que ainda não está lá (ADR-015 do backend, AC-410).
  *
  * Sem selo de posse, ao contrário das corretoras: marcar o que o investidor tem
  * exigiria varrer as posições de todas as carteiras dele — custo despropor-
@@ -26,17 +29,22 @@ import { acoesService } from './acoes.service';
  * a fonte gratuita é compartilhada e quem decide gastá-la é o investidor
  * (ADR-005).
  */
+const OPCOES_DE_MERCADO = [
+  { valor: 'BR', rotulo: 'Brasil', detalhe: 'B3, cotação em real' },
+  { valor: 'US', rotulo: 'Estados Unidos', detalhe: 'Bolsas americanas, cotação em dólar' },
+] as const satisfies ReadonlyArray<{ valor: Mercado; rotulo: string; detalhe: string }>;
+
 export function ListaAcoes() {
   const navegar = useNavigate();
   const [pagina, setPagina] = useState<Pagina<Acao> | null>(null);
   const [carregando, setCarregando] = useState(true);
   const [termo, setTermo] = useState('');
+  const [mercado, setMercado] = useState<Mercado>('BR');
   const [buscando, setBuscando] = useState(false);
-  const [tickerSemResultado, setTickerSemResultado] = useState<string | null>(null);
+  const [recusa, setRecusa] = useState<string | null>(null);
 
   const irPara = useCallback(async (numero: number) => {
     setCarregando(true);
-    setTickerSemResultado(null);
     try {
       setPagina(await acoesService.listar(numero));
     } catch {
@@ -49,76 +57,69 @@ export function ListaAcoes() {
     void irPara(0);
   }, [irPara]);
 
-  /**
-   * Ticker que existe abre a ação; o que não existe vira estado vazio com o
-   * convite de cadastrar. ACA-001 fica para quem abre um detalhe inexistente
-   * pela URL — buscar e não achar não é erro.
-   */
+  /** EXT-008 e as outras recusas da fonte ficam no campo, com o que foi digitado (AC-411). */
   const buscar = async (evento: FormEvent) => {
     evento.preventDefault();
     const ticker = normalizarTicker(termo);
-    if (!ticker) return;
+    if (!ticker || buscando) return;
     setBuscando(true);
-    setTickerSemResultado(null);
-    const acao = await acoesService.porTicker(ticker);
-    setBuscando(false);
-    if (acao) navegar(`/acoes/${acao.ticker}`);
-    else setTickerSemResultado(ticker);
+    setRecusa(null);
+    try {
+      const acao = await acoesService.pesquisar(ticker, mercado);
+      navegar(`/acoes/${acao.ticker}`);
+    } catch (falha) {
+      if (!ehErroTraduzido(falha)) throw falha;
+      setRecusa(falha.mensagem);
+    } finally {
+      setBuscando(false);
+    }
   };
 
   return (
     <section className="grid gap-5">
-      <header className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="m-0 text-titulo font-bold tracking-(--entrelinha-titulo)">Ações</h1>
-        <Botao asChild intencao="primaria">
-          <Link to="/acoes/nova">
-            <Plus aria-hidden="true" focusable="false" />
-            Cadastrar ação
-          </Link>
-        </Botao>
-      </header>
+      <h1 className="m-0 text-titulo font-bold tracking-(--entrelinha-titulo)">Ações</h1>
 
       <p data-catalogo-compartilhado className="m-0 max-w-(--largura-leitura) text-texto-fraco">
-        Este catálogo é compartilhado entre todos os investidores: cada ticker existe uma vez só no sistema, e uma ação cadastrada por
-        qualquer um serve a todos.
+        Este catálogo é compartilhado entre todos os investidores: cada ticker existe uma vez só no sistema. Busque pelo ticker e pelo
+        mercado: se a ação ainda não estiver aqui, ela entra na hora, com a cotação da fonte daquele mercado.
       </p>
 
-      <form onSubmit={buscar} className="flex max-w-xl flex-wrap items-end gap-2">
+      <form onSubmit={buscar} className="flex max-w-2xl flex-wrap items-start gap-2">
         <Campo
           rotulo="Buscar por ticker"
           name="termo"
           autoComplete="off"
           autoCapitalize="characters"
           value={termo}
-          onChange={(evento) => setTermo(evento.target.value)}
-          className="min-w-0 flex-[1_1_16rem]"
+          onChange={(evento) => {
+            setTermo(evento.target.value);
+            setRecusa(null);
+          }}
+          erro={recusa}
+          className="min-w-0 flex-[1_1_12rem]"
         />
-        <Botao intencao="secundaria" type="submit" ocupado={buscando}>
-          <Search aria-hidden="true" focusable="false" />
-          Buscar
-        </Botao>
-      </form>
-
-      {tickerSemResultado && (
-        <div data-busca-vazia className="flex flex-wrap items-center gap-3 rounded-grande border border-dashed border-borda bg-superficie p-4">
-          <p className="m-0 flex-[1_1_100%]">Nenhuma ação com o ticker {tickerSemResultado} está no catálogo.</p>
-          <Botao asChild intencao="primaria">
-            <Link data-cadastrar-buscado to={`/acoes/nova?${new URLSearchParams({ ticker: tickerSemResultado })}`}>
-              Cadastrar este ticker
-            </Link>
-          </Botao>
-          <Botao
-            intencao="sutil"
-            type="button"
-            onClick={() => {
-              setTermo('');
-              setTickerSemResultado(null);
-            }}
-          >
-            Limpar busca
+        <ListaSuspensa
+          rotulo="Mercado"
+          name="mercado"
+          valor={mercado}
+          opcoes={OPCOES_DE_MERCADO}
+          aoEscolher={(novo) => {
+            setMercado(novo);
+            setRecusa(null);
+          }}
+          className="flex-[0_1_12rem]"
+        />
+        {/* Rótulo invisível: com a mensagem de erro no ticker, o botão continua na altura dos campos. */}
+        <div className="grid gap-1.5">
+          <span aria-hidden="true" className="invisible text-apoio font-medium">
+            Buscar
+          </span>
+          <Botao intencao="secundaria" type="submit" ocupado={buscando}>
+            <Search aria-hidden="true" focusable="false" />
+            Buscar
           </Botao>
         </div>
-      )}
+      </form>
 
       {carregando ? (
         <Esqueleto formato="tabela" />
@@ -127,9 +128,9 @@ export function ListaAcoes() {
         (pagina.content.length === 0 ? (
           <EstadoVazio
             titulo="Nenhuma ação no catálogo"
-            descricao="O catálogo ainda não tem nenhum ticker. Cadastre a primeira ação para começar."
-            rotuloAcao="Cadastrar ação"
-            aoAcionar={() => navegar('/acoes/nova')}
+            descricao="O catálogo ainda não tem nenhum ticker. Busque uma ação pelo ticker e pelo mercado para incluir a primeira."
+            rotuloAcao="Buscar uma ação"
+            aoAcionar={() => document.querySelector<HTMLInputElement>('input[name="termo"]')?.focus()}
           />
         ) : (
           <>

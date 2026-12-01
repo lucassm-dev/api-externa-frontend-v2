@@ -66,6 +66,23 @@
   }
 }
 
+/* Lista suspensa: a janela desce do campo que a abriu. */
+.animacao-lista {
+  transform-origin: var(--radix-select-content-transform-origin);
+  animation: descer var(--duracao-rapida) var(--saida);
+}
+
+@keyframes descer {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .esqueleto-linha::after {
     animation: none;
@@ -75,6 +92,7 @@
 
   .animacao-veu,
   .animacao-dialogo,
+  .animacao-lista,
   .animate-marquee {
     animation: none;
   }

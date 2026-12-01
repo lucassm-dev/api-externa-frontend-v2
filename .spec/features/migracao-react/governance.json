@@ -9,6 +9,22 @@
     "reviewer": "Claude Code, modelo claude-opus-5-5, sessão 7800ca77, 2026-11-24",
     "conflicts": [
       {
+        "id": "impacto:acao-pela-busca",
+        "automatic": true,
+        "feature": "acao-pela-busca",
+        "summary": "A mudança interfere no domínio da feature acao-pela-busca.",
+        "files": [
+          ".spec/features/acoes/tasks.md",
+          "src/features/acoes/acoes.model.ts",
+          "src/features/acoes/acoes.service.ts",
+          "src/features/acoes/acoes.spec.tsx",
+          "src/features/acoes/lista-acoes.tsx",
+          "src/rotas.tsx"
+        ],
+        "domains": [],
+        "rule": ".spec/features/acao-pela-busca/spec.md"
+      },
+      {
         "id": "impacto:acesso",
         "automatic": true,
         "feature": "acesso",
@@ -45,7 +61,6 @@
           "src/features/acoes/acoes.model.ts",
           "src/features/acoes/acoes.service.ts",
           "src/features/acoes/acoes.spec.tsx",
-          "src/features/acoes/cadastro-acao.tsx",
           "src/features/acoes/desfecho-cotacao.spec.ts",
           "src/features/acoes/desfecho-cotacao.ts",
           "src/features/acoes/detalhe-acao.tsx",
@@ -54,6 +69,28 @@
         ],
         "domains": [],
         "rule": ".spec/features/acoes/spec.md"
+      },
+      {
+        "id": "impacto:administracao",
+        "automatic": true,
+        "feature": "administracao",
+        "summary": "A mudança interfere no domínio da feature administracao.",
+        "files": [
+          "scripts/orcamento-bundle.mjs",
+          "src/components/ui/dialogo-confirmacao.tsx",
+          "src/core/sessao/sessao.guard.ts",
+          "src/core/sessao/sessao.model.ts",
+          "src/features/carteiras/criar-carteira.tsx",
+          "src/features/corretoras/corretoras.model.ts",
+          "src/features/corretoras/corretoras.service.ts",
+          "src/features/corretoras/detalhe-corretora.tsx",
+          "src/features/corretoras/lista-corretoras.tsx",
+          "src/layout/areas.ts",
+          "src/layout/casca.tsx",
+          "src/rotas.tsx"
+        ],
+        "domains": [],
+        "rule": ".spec/features/administracao/spec.md"
       },
       {
         "id": "impacto:cabecalho-identidade-acoes",
@@ -118,6 +155,26 @@
         ],
         "domains": [],
         "rule": ".spec/features/confirmacao-senha-cadastro/spec.md"
+      },
+      {
+        "id": "impacto:conta",
+        "automatic": true,
+        "feature": "conta",
+        "summary": "A mudança interfere no domínio da feature conta.",
+        "files": [
+          "scripts/orcamento-bundle.mjs",
+          "src/core/api/http.ts",
+          "src/core/sessao/sessao.service.ts",
+          "src/features/acesso/acesso.model.ts",
+          "src/features/acesso/acesso.ts",
+          "src/features/acesso/login.spec.tsx",
+          "src/features/acesso/login.tsx",
+          "src/layout/casca.tsx",
+          "src/rotas.tsx",
+          "src/test/servidor.ts"
+        ],
+        "domains": [],
+        "rule": ".spec/features/conta/spec.md"
       },
       {
         "id": "impacto:corretoras",
@@ -187,6 +244,57 @@
         ],
         "domains": [],
         "rule": ".spec/features/desempenho/spec.md"
+      },
+      {
+        "id": "impacto:duracao-mensagens",
+        "automatic": true,
+        "feature": "duracao-mensagens",
+        "summary": "A mudança interfere no domínio da feature duracao-mensagens.",
+        "files": [
+          "src/components/ui/padrao-unico.spec.ts",
+          "src/core/feedback/feedback.service.ts",
+          "src/core/feedback/notificacao.spec.tsx",
+          "src/core/feedback/notificacao.tsx",
+          "src/core/feedback/painel-feedback.tsx"
+        ],
+        "domains": [],
+        "rule": ".spec/features/duracao-mensagens/spec.md"
+      },
+      {
+        "id": "impacto:estrutura-visual",
+        "automatic": true,
+        "feature": "estrutura-visual",
+        "summary": "A mudança interfere no domínio da feature estrutura-visual.",
+        "files": [
+          "src/features/carteiras/criar-carteira.tsx",
+          "src/features/corretoras/cadastro-corretora.tsx",
+          "src/features/desempenho/blocos/grafico-investido-mercado.spec.tsx",
+          "src/features/desempenho/blocos/grafico-investido-mercado.tsx",
+          "src/features/desempenho/blocos/grafico-quadrante.spec.tsx",
+          "src/features/desempenho/blocos/grafico-quadrante.tsx",
+          "src/layout/casca.tsx",
+          "src/styles/tokens.css"
+        ],
+        "domains": [],
+        "rule": ".spec/features/estrutura-visual/spec.md"
+      },
+      {
+        "id": "impacto:filtros-extrato",
+        "automatic": true,
+        "feature": "filtros-extrato",
+        "summary": "A mudança interfere no domínio da feature filtros-extrato.",
+        "files": [
+          ".spec/features/operacoes/tasks-angular.md",
+          ".spec/features/operacoes/tasks.md",
+          "src/features/operacoes/extrato-operacoes.spec.tsx",
+          "src/features/operacoes/extrato-operacoes.tsx",
+          "src/features/operacoes/operacoes.service.spec.ts",
+          "src/features/operacoes/operacoes.service.ts",
+          "src/features/operacoes/operacoes.spec.tsx",
+          "src/features/operacoes/operacoes.tsx"
+        ],
+        "domains": [],
+        "rule": ".spec/features/filtros-extrato/spec.md"
       },
       {
         "id": "impacto:fundacao",
@@ -268,6 +376,63 @@
         "rule": ".spec/features/fundacao-visual/spec.md"
       },
       {
+        "id": "impacto:identidade-papel",
+        "automatic": true,
+        "feature": "identidade-papel",
+        "summary": "A mudança interfere no domínio da feature identidade-papel.",
+        "files": [
+          "scripts/orcamento-bundle.mjs",
+          "src/core/erros/catalogo-erros.ts",
+          "src/core/erros/tradutor-erro.spec.ts",
+          "src/core/sessao/sessao.guard.ts",
+          "src/core/sessao/sessao.model.ts",
+          "src/core/sessao/sessao.service.ts",
+          "src/features/acesso/acesso.ts",
+          "src/features/acesso/login.tsx",
+          "src/features/acoes/acoes.service.ts",
+          "src/features/acoes/acoes.spec.tsx",
+          "src/features/acoes/detalhe-acao.tsx",
+          "src/features/corretoras/corretoras.spec.tsx",
+          "src/features/corretoras/detalhe-corretora.tsx",
+          "src/features/corretoras/lista-corretoras.tsx",
+          "src/layout/areas.ts",
+          "src/layout/casca.tsx",
+          "src/rotas.tsx"
+        ],
+        "domains": [],
+        "rule": ".spec/features/identidade-papel/spec.md"
+      },
+      {
+        "id": "impacto:logos-acoes",
+        "automatic": true,
+        "feature": "logos-acoes",
+        "summary": "A mudança interfere no domínio da feature logos-acoes.",
+        "files": [
+          ".spec/features/fundacao-visual/tasks.md",
+          "src/features/painel/blocos/barra-mercado.spec.tsx",
+          "src/features/painel/blocos/barra-mercado.tsx",
+          "src/shared/monograma.tsx",
+          "src/shared/shared.spec.tsx"
+        ],
+        "domains": [],
+        "rule": ".spec/features/logos-acoes/spec.md"
+      },
+      {
+        "id": "impacto:moeda-na-carteira",
+        "automatic": true,
+        "feature": "moeda-na-carteira",
+        "summary": "A mudança interfere no domínio da feature moeda-na-carteira.",
+        "files": [
+          "src/features/carteiras/detalhe-carteira.tsx",
+          "src/features/carteiras/posicoes-carteira.tsx",
+          "src/features/desempenho/desempenho.service.ts",
+          "src/features/desempenho/moeda-das-posicoes.ts",
+          "src/shared/valor-com-horario.tsx"
+        ],
+        "domains": [],
+        "rule": ".spec/features/moeda-na-carteira/spec.md"
+      },
+      {
         "id": "impacto:operacoes",
         "automatic": true,
         "feature": "operacoes",
@@ -332,6 +497,23 @@
         ],
         "domains": [],
         "rule": ".spec/features/painel/spec.md"
+      },
+      {
+        "id": "impacto:relatorios",
+        "automatic": true,
+        "feature": "relatorios",
+        "summary": "A mudança interfere no domínio da feature relatorios.",
+        "files": [
+          ".spec/features/painel/tasks.md",
+          "src/features/operacoes/extrato-operacoes.tsx",
+          "src/features/operacoes/operacoes.model.ts",
+          "src/features/operacoes/operacoes.tsx",
+          "src/layout/areas.ts",
+          "src/layout/casca.spec.tsx",
+          "src/rotas.tsx"
+        ],
+        "domains": [],
+        "rule": ".spec/features/relatorios/spec.md"
       },
       {
         "id": "impacto:repaginacao-acesso",
@@ -415,7 +597,6 @@
           "src/features/acoes/acoes.model.ts",
           "src/features/acoes/acoes.service.ts",
           "src/features/acoes/acoes.spec.tsx",
-          "src/features/acoes/cadastro-acao.tsx",
           "src/features/acoes/detalhe-acao.tsx",
           "src/features/acoes/lista-acoes.tsx",
           "src/features/carteiras/carteiras.model.ts",
@@ -483,6 +664,34 @@
         "rule": ".spec/features/repaginacao-visual/spec.md"
       },
       {
+        "id": "impacto:resumo-operacao",
+        "automatic": true,
+        "feature": "resumo-operacao",
+        "summary": "A mudança interfere no domínio da feature resumo-operacao.",
+        "files": [
+          "src/features/carteiras/carteiras.model.ts",
+          "src/features/operacoes/disponivel-para-venda.ts",
+          "src/features/operacoes/formulario-operacao.tsx",
+          "src/features/operacoes/operacoes.spec.tsx",
+          "src/features/operacoes/operacoes.tsx",
+          "src/features/operacoes/resultado-operacao.tsx"
+        ],
+        "domains": [],
+        "rule": ".spec/features/resumo-operacao/spec.md"
+      },
+      {
+        "id": "impacto:situacao-cadastral",
+        "automatic": true,
+        "feature": "situacao-cadastral",
+        "summary": "A mudança interfere no domínio da feature situacao-cadastral.",
+        "files": [
+          "src/features/corretoras/corretoras.model.ts",
+          "src/features/corretoras/detalhe-corretora.tsx"
+        ],
+        "domains": [],
+        "rule": ".spec/features/situacao-cadastral/spec.md"
+      },
+      {
         "id": "impacto:visibilidade-da-senha",
         "automatic": true,
         "feature": "visibilidade-da-senha",
@@ -540,38 +749,58 @@
         "rule": ".claude/skills/onp-spec-driven-claude-v4-0-0/references/preservacao.md"
       }
     ],
-    "fingerprint": "75b367024615e9c4dda6aa61c7fc206a2f934a2d295b85e4f7a4548338e04648",
-    "ownFingerprint": "59764b602111ea1989c56ea1f925de66e3237a78a56f812ab9e2627e8c81143a",
-    "reviewedAt": "2026-11-24T23:35:37.631Z",
+    "fingerprint": "946857ee424dfe3b4c2773feb4559ef57b2900a95342965625024c2b44b42f05",
+    "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
+    "reviewedAt": "2026-12-01T00:06:45.961Z",
     "documents": [
+      ".spec/features/acao-pela-busca/spec.md",
+      ".spec/features/acao-pela-busca/tasks.md",
       ".spec/features/acesso/spec.md",
       ".spec/features/acesso/tasks.md",
       ".spec/features/acoes/spec.md",
       ".spec/features/acoes/tasks.md",
+      ".spec/features/administracao/spec.md",
+      ".spec/features/administracao/tasks.md",
       ".spec/features/cabecalho-identidade-acoes/spec.md",
       ".spec/features/cabecalho-identidade-acoes/tasks.md",
       ".spec/features/carteiras/spec.md",
       ".spec/features/carteiras/tasks.md",
       ".spec/features/confirmacao-senha-cadastro/spec.md",
       ".spec/features/confirmacao-senha-cadastro/tasks.md",
+      ".spec/features/conta/spec.md",
+      ".spec/features/conta/tasks.md",
       ".spec/features/corretoras/spec.md",
       ".spec/features/corretoras/tasks.md",
       ".spec/features/desempenho/spec.md",
       ".spec/features/desempenho/tasks.md",
+      ".spec/features/duracao-mensagens/spec.md",
+      ".spec/features/duracao-mensagens/tasks.md",
+      ".spec/features/estrutura-visual/spec.md",
+      ".spec/features/estrutura-visual/tasks.md",
+      ".spec/features/filtros-extrato/spec.md",
+      ".spec/features/filtros-extrato/tasks.md",
       ".spec/features/fundacao/spec.md",
       ".spec/features/fundacao/tasks.md",
       ".spec/features/fundacao-visual/spec.md",
       ".spec/features/fundacao-visual/tasks.md",
+      ".spec/features/identidade-papel/spec.md",
+      ".spec/features/identidade-papel/tasks.md",
+      ".spec/features/logos-acoes/spec.md",
+      ".spec/features/logos-acoes/tasks.md",
       ".spec/features/migracao-react/prd.md",
       ".spec/features/migracao-react/adr.md",
       ".spec/features/migracao-react/design.md",
       ".spec/features/migracao-react/spec.md",
       ".spec/features/migracao-react/tasks.md",
       ".spec/features/migracao-react/research.md",
+      ".spec/features/moeda-na-carteira/spec.md",
+      ".spec/features/moeda-na-carteira/tasks.md",
       ".spec/features/operacoes/spec.md",
       ".spec/features/operacoes/tasks.md",
       ".spec/features/painel/spec.md",
       ".spec/features/painel/tasks.md",
+      ".spec/features/relatorios/spec.md",
+      ".spec/features/relatorios/tasks.md",
       ".spec/features/repaginacao-acesso/spec.md",
       ".spec/features/repaginacao-acesso/tasks.md",
       ".spec/features/repaginacao-desempenho/spec.md",
@@ -582,6 +811,10 @@
       ".spec/features/repaginacao-tabelas/tasks.md",
       ".spec/features/repaginacao-visual/spec.md",
       ".spec/features/repaginacao-visual/tasks.md",
+      ".spec/features/resumo-operacao/spec.md",
+      ".spec/features/resumo-operacao/tasks.md",
+      ".spec/features/situacao-cadastral/spec.md",
+      ".spec/features/situacao-cadastral/tasks.md",
       ".spec/features/visibilidade-da-senha/spec.md",
       ".spec/features/visibilidade-da-senha/tasks.md",
       ".spec/constituicao.md",
@@ -2478,6 +2711,366 @@
       "ownFingerprint": "59764b602111ea1989c56ea1f925de66e3237a78a56f812ab9e2627e8c81143a",
       "conflictFingerprint": "8b0d5fb9bad5ad60b652e705affc75dd90ccb0de3f7e8e5bfb4fd7cc8c9e3462",
       "answeredAt": "2026-11-24T23:37:47.012Z"
+    },
+    {
+      "conflictId": "impacto:acesso",
+      "choice": "prosseguir",
+      "answer": "Remapear para o React (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-043 da migracao-react: remapear o campo Arquivos das tarefas antigas para os arquivos React, com o tasks.md original preservado em tasks-angular.md; o corte em si foi autorizado com \"Fazer o corte (Recomendado)\"",
+      "fingerprint": "946857ee424dfe3b4c2773feb4559ef57b2900a95342965625024c2b44b42f05",
+      "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
+      "conflictFingerprint": "779ed8243bce42865c4eb6570c10344058841902bfd9763e407237f168de7154",
+      "answeredAt": "2026-12-01T00:06:55.265Z"
+    },
+    {
+      "conflictId": "impacto:acoes",
+      "choice": "prosseguir",
+      "answer": "Remapear para o React (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-043 da migracao-react: remapear o campo Arquivos das tarefas antigas para os arquivos React, com o tasks.md original preservado em tasks-angular.md; o corte em si foi autorizado com \"Fazer o corte (Recomendado)\"",
+      "fingerprint": "946857ee424dfe3b4c2773feb4559ef57b2900a95342965625024c2b44b42f05",
+      "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
+      "conflictFingerprint": "b9e3db2e4f6b2d14f8cda90528141848ec9d46f91977a67531773cf36921d935",
+      "answeredAt": "2026-12-01T00:07:00.900Z"
+    },
+    {
+      "conflictId": "impacto:cabecalho-identidade-acoes",
+      "choice": "prosseguir",
+      "answer": "Remapear para o React (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-043 da migracao-react: remapear o campo Arquivos das tarefas antigas para os arquivos React, com o tasks.md original preservado em tasks-angular.md; o corte em si foi autorizado com \"Fazer o corte (Recomendado)\"",
+      "fingerprint": "946857ee424dfe3b4c2773feb4559ef57b2900a95342965625024c2b44b42f05",
+      "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
+      "conflictFingerprint": "4fb9a4223aa2aea5cfc2bbd8070d3e5d69c0a849822e333de298f1ff2baa9687",
+      "answeredAt": "2026-12-01T00:07:06.433Z"
+    },
+    {
+      "conflictId": "impacto:carteiras",
+      "choice": "prosseguir",
+      "answer": "Remapear para o React (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-043 da migracao-react: remapear o campo Arquivos das tarefas antigas para os arquivos React, com o tasks.md original preservado em tasks-angular.md; o corte em si foi autorizado com \"Fazer o corte (Recomendado)\"",
+      "fingerprint": "946857ee424dfe3b4c2773feb4559ef57b2900a95342965625024c2b44b42f05",
+      "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
+      "conflictFingerprint": "e5a7ac6cbabbb271c0a8d8f4d49b76753bc68f589d983e64d096936f126584ef",
+      "answeredAt": "2026-12-01T00:07:11.754Z"
+    },
+    {
+      "conflictId": "impacto:confirmacao-senha-cadastro",
+      "choice": "prosseguir",
+      "answer": "Remapear para o React (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-043 da migracao-react: remapear o campo Arquivos das tarefas antigas para os arquivos React, com o tasks.md original preservado em tasks-angular.md; o corte em si foi autorizado com \"Fazer o corte (Recomendado)\"",
+      "fingerprint": "946857ee424dfe3b4c2773feb4559ef57b2900a95342965625024c2b44b42f05",
+      "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
+      "conflictFingerprint": "9d7be8a33eaf2fc527bd7b2352f302c5ff800d8b5159ecaeb889251e15f1d322",
+      "answeredAt": "2026-12-01T00:07:17.260Z"
+    },
+    {
+      "conflictId": "impacto:corretoras",
+      "choice": "prosseguir",
+      "answer": "Remapear para o React (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-043 da migracao-react: remapear o campo Arquivos das tarefas antigas para os arquivos React, com o tasks.md original preservado em tasks-angular.md; o corte em si foi autorizado com \"Fazer o corte (Recomendado)\"",
+      "fingerprint": "946857ee424dfe3b4c2773feb4559ef57b2900a95342965625024c2b44b42f05",
+      "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
+      "conflictFingerprint": "43460cc7d13b4651f396d5603ec1edbbc6e4fc683f8e59a5d01103229881014e",
+      "answeredAt": "2026-12-01T00:07:22.956Z"
+    },
+    {
+      "conflictId": "impacto:desempenho",
+      "choice": "prosseguir",
+      "answer": "Remapear para o React (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-043 da migracao-react: remapear o campo Arquivos das tarefas antigas para os arquivos React, com o tasks.md original preservado em tasks-angular.md; o corte em si foi autorizado com \"Fazer o corte (Recomendado)\"",
+      "fingerprint": "946857ee424dfe3b4c2773feb4559ef57b2900a95342965625024c2b44b42f05",
+      "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
+      "conflictFingerprint": "27d3ab772acc16846ebf3b12fc99dca71c538ef4751832f8c1386e325a361f28",
+      "answeredAt": "2026-12-01T00:07:28.608Z"
+    },
+    {
+      "conflictId": "impacto:fundacao",
+      "choice": "prosseguir",
+      "answer": "Remapear para o React (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-043 da migracao-react: remapear o campo Arquivos das tarefas antigas para os arquivos React, com o tasks.md original preservado em tasks-angular.md; o corte em si foi autorizado com \"Fazer o corte (Recomendado)\"",
+      "fingerprint": "946857ee424dfe3b4c2773feb4559ef57b2900a95342965625024c2b44b42f05",
+      "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
+      "conflictFingerprint": "810d7a4430290ab32f854775aeac025a99223dd9277d39275fa50bfa11025a59",
+      "answeredAt": "2026-12-01T00:07:34.255Z"
+    },
+    {
+      "conflictId": "impacto:fundacao-visual",
+      "choice": "prosseguir",
+      "answer": "Remapear para o React (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-043 da migracao-react: remapear o campo Arquivos das tarefas antigas para os arquivos React, com o tasks.md original preservado em tasks-angular.md; o corte em si foi autorizado com \"Fazer o corte (Recomendado)\"",
+      "fingerprint": "946857ee424dfe3b4c2773feb4559ef57b2900a95342965625024c2b44b42f05",
+      "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
+      "conflictFingerprint": "9031a18cc9810f1e8826aa62ff9f27bce05e1f8f5792ed7b49b01c79e8ebc160",
+      "answeredAt": "2026-12-01T00:07:40.019Z"
+    },
+    {
+      "conflictId": "impacto:operacoes",
+      "choice": "prosseguir",
+      "answer": "Remapear para o React (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-043 da migracao-react: remapear o campo Arquivos das tarefas antigas para os arquivos React, com o tasks.md original preservado em tasks-angular.md; o corte em si foi autorizado com \"Fazer o corte (Recomendado)\"",
+      "fingerprint": "946857ee424dfe3b4c2773feb4559ef57b2900a95342965625024c2b44b42f05",
+      "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
+      "conflictFingerprint": "b51db3e9450f7eb35d4f0720fb998c2135c09685101c49f1b47609b815172637",
+      "answeredAt": "2026-12-01T00:07:45.855Z"
+    },
+    {
+      "conflictId": "impacto:painel",
+      "choice": "prosseguir",
+      "answer": "Remapear para o React (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-043 da migracao-react: remapear o campo Arquivos das tarefas antigas para os arquivos React, com o tasks.md original preservado em tasks-angular.md; o corte em si foi autorizado com \"Fazer o corte (Recomendado)\"",
+      "fingerprint": "946857ee424dfe3b4c2773feb4559ef57b2900a95342965625024c2b44b42f05",
+      "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
+      "conflictFingerprint": "becad2f73a1c4d7099bd8dbc0f603582660980616eaf8f1837475e5ac7626fc8",
+      "answeredAt": "2026-12-01T00:07:51.510Z"
+    },
+    {
+      "conflictId": "impacto:repaginacao-acesso",
+      "choice": "prosseguir",
+      "answer": "Remapear para o React (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-043 da migracao-react: remapear o campo Arquivos das tarefas antigas para os arquivos React, com o tasks.md original preservado em tasks-angular.md; o corte em si foi autorizado com \"Fazer o corte (Recomendado)\"",
+      "fingerprint": "946857ee424dfe3b4c2773feb4559ef57b2900a95342965625024c2b44b42f05",
+      "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
+      "conflictFingerprint": "af85c00039c91710cfd6becdfe3617dafe3f776a3b9a0359e9ec7a9cb4d288ef",
+      "answeredAt": "2026-12-01T00:07:57.179Z"
+    },
+    {
+      "conflictId": "impacto:repaginacao-desempenho",
+      "choice": "prosseguir",
+      "answer": "Remapear para o React (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-043 da migracao-react: remapear o campo Arquivos das tarefas antigas para os arquivos React, com o tasks.md original preservado em tasks-angular.md; o corte em si foi autorizado com \"Fazer o corte (Recomendado)\"",
+      "fingerprint": "946857ee424dfe3b4c2773feb4559ef57b2900a95342965625024c2b44b42f05",
+      "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
+      "conflictFingerprint": "7df2777bdb3a1c9c54b2dee7b0cb918db54e245131ac1b170e4141370b9a9b31",
+      "answeredAt": "2026-12-01T00:08:02.795Z"
+    },
+    {
+      "conflictId": "impacto:repaginacao-painel",
+      "choice": "prosseguir",
+      "answer": "Remapear para o React (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-043 da migracao-react: remapear o campo Arquivos das tarefas antigas para os arquivos React, com o tasks.md original preservado em tasks-angular.md; o corte em si foi autorizado com \"Fazer o corte (Recomendado)\"",
+      "fingerprint": "946857ee424dfe3b4c2773feb4559ef57b2900a95342965625024c2b44b42f05",
+      "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
+      "conflictFingerprint": "9dc1240e4f373dcdede9df77b20ce33a851348a3476b89bff1a8dd93f90da64d",
+      "answeredAt": "2026-12-01T00:08:08.492Z"
+    },
+    {
+      "conflictId": "impacto:repaginacao-tabelas",
+      "choice": "prosseguir",
+      "answer": "Remapear para o React (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-043 da migracao-react: remapear o campo Arquivos das tarefas antigas para os arquivos React, com o tasks.md original preservado em tasks-angular.md; o corte em si foi autorizado com \"Fazer o corte (Recomendado)\"",
+      "fingerprint": "946857ee424dfe3b4c2773feb4559ef57b2900a95342965625024c2b44b42f05",
+      "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
+      "conflictFingerprint": "1a7b3432d63af95df0fe9c69e845479fa764ae48c047fc90c9b70f0e8b8b24e0",
+      "answeredAt": "2026-12-01T00:08:14.179Z"
+    },
+    {
+      "conflictId": "impacto:repaginacao-visual",
+      "choice": "prosseguir",
+      "answer": "Remapear para o React (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-043 da migracao-react: remapear o campo Arquivos das tarefas antigas para os arquivos React, com o tasks.md original preservado em tasks-angular.md; o corte em si foi autorizado com \"Fazer o corte (Recomendado)\"",
+      "fingerprint": "946857ee424dfe3b4c2773feb4559ef57b2900a95342965625024c2b44b42f05",
+      "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
+      "conflictFingerprint": "49e532703d03147e5f5673ff19f0b95186de355ce3aa102dc72a941bc030a408",
+      "answeredAt": "2026-12-01T00:08:19.808Z"
+    },
+    {
+      "conflictId": "impacto:visibilidade-da-senha",
+      "choice": "prosseguir",
+      "answer": "Remapear para o React (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-043 da migracao-react: remapear o campo Arquivos das tarefas antigas para os arquivos React, com o tasks.md original preservado em tasks-angular.md; o corte em si foi autorizado com \"Fazer o corte (Recomendado)\"",
+      "fingerprint": "946857ee424dfe3b4c2773feb4559ef57b2900a95342965625024c2b44b42f05",
+      "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
+      "conflictFingerprint": "539f8af3aff3978a168c98999ca4ec749c4bcd18a5eca5f0e0e51e1311dc7465",
+      "answeredAt": "2026-12-01T00:08:25.488Z"
+    },
+    {
+      "conflictId": "stack-tailwind-rfc",
+      "choice": "prosseguir",
+      "answer": "Fazer o corte (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77): \"Fazer o corte (Recomendado)\" para a T-138; mantém a decisão prosseguir dada em 2026-11-23 (\"Reaplicar nesta e nas próximas (Recomendado)\", sessão 131b6f5a)",
+      "fingerprint": "946857ee424dfe3b4c2773feb4559ef57b2900a95342965625024c2b44b42f05",
+      "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
+      "conflictFingerprint": "1ca4ea2338467691cf8aba48d08e2577ffa2784a2de6fd9354307e08bdff896c",
+      "answeredAt": "2026-12-01T00:08:30.934Z"
+    },
+    {
+      "conflictId": "p003-alcance-verificacao",
+      "choice": "prosseguir",
+      "answer": "Fazer o corte (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77): \"Fazer o corte (Recomendado)\" para a T-138; mantém a decisão prosseguir dada em 2026-11-23 (\"Reaplicar nesta e nas próximas (Recomendado)\", sessão 131b6f5a)",
+      "fingerprint": "946857ee424dfe3b4c2773feb4559ef57b2900a95342965625024c2b44b42f05",
+      "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
+      "conflictFingerprint": "3f0b13974046fa122ee16e7453805b6ebefdb34a8783733c8c6b5fe7147964fb",
+      "answeredAt": "2026-12-01T00:08:36.418Z"
+    },
+    {
+      "conflictId": "ac024-servidor-angular",
+      "choice": "prosseguir",
+      "answer": "Fazer o corte (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77): \"Fazer o corte (Recomendado)\" para a T-138; mantém a decisão prosseguir dada em 2026-11-23 (\"Reaplicar nesta e nas próximas (Recomendado)\", sessão 131b6f5a)",
+      "fingerprint": "946857ee424dfe3b4c2773feb4559ef57b2900a95342965625024c2b44b42f05",
+      "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
+      "conflictFingerprint": "eee03edb6eb5033674b2e7a9bc96704b2bc502b8eb785e283bf3ecaf5670e772",
+      "answeredAt": "2026-12-01T00:08:42.058Z"
+    },
+    {
+      "conflictId": "correcao-bugs-angular",
+      "choice": "prosseguir",
+      "answer": "Fazer o corte (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77): \"Fazer o corte (Recomendado)\" para a T-138; mantém a decisão prosseguir dada em 2026-11-23 (\"Reaplicar nesta e nas próximas (Recomendado)\", sessão 131b6f5a)",
+      "fingerprint": "946857ee424dfe3b4c2773feb4559ef57b2900a95342965625024c2b44b42f05",
+      "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
+      "conflictFingerprint": "750158efd52c5da665e656f486cb08f637a003167a9ded75875f67a9ae43968d",
+      "answeredAt": "2026-12-01T00:08:47.587Z"
+    },
+    {
+      "conflictId": "p002-p004-alcance-verificacao",
+      "choice": "prosseguir",
+      "answer": "Estender ao React (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-041 da migracao-react: constituição v1.4.0",
+      "fingerprint": "946857ee424dfe3b4c2773feb4559ef57b2900a95342965625024c2b44b42f05",
+      "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
+      "conflictFingerprint": "64856843c9c0c8706b2d1cdf0ba6eb5df04b38c74981117452f28e0277c373b6",
+      "answeredAt": "2026-12-01T00:08:53.168Z"
+    },
+    {
+      "conflictId": "orcamento-bundle-tdd",
+      "choice": "prosseguir",
+      "answer": "Aceitar e fixar novo teto (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-042 da migracao-react: design-v2.md",
+      "fingerprint": "946857ee424dfe3b4c2773feb4559ef57b2900a95342965625024c2b44b42f05",
+      "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
+      "conflictFingerprint": "860f1b39bf4420332e46f83f84c0ee07df36dc45f3eaf295a72f83ba2a30042f",
+      "answeredAt": "2026-12-01T00:08:58.843Z"
+    },
+    {
+      "conflictId": "remapeamento-tarefas-antigas",
+      "choice": "prosseguir",
+      "answer": "Remapear para o React (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-043 da migracao-react: remapear o campo Arquivos das tarefas antigas para os arquivos React, com o tasks.md original preservado em tasks-angular.md; o corte em si foi autorizado com \"Fazer o corte (Recomendado)\"",
+      "fingerprint": "946857ee424dfe3b4c2773feb4559ef57b2900a95342965625024c2b44b42f05",
+      "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
+      "conflictFingerprint": "8b0d5fb9bad5ad60b652e705affc75dd90ccb0de3f7e8e5bfb4fd7cc8c9e3462",
+      "answeredAt": "2026-12-01T00:09:04.373Z"
+    },
+    {
+      "conflictId": "impacto:acao-pela-busca",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71, caminho apagado nas tarefas)",
+      "fingerprint": "946857ee424dfe3b4c2773feb4559ef57b2900a95342965625024c2b44b42f05",
+      "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
+      "conflictFingerprint": "493b3fc591a360646866ddf35787bff518c080543d97bfddeb2cb8ff0bffb6d5",
+      "answeredAt": "2026-12-01T00:09:33.466Z"
+    },
+    {
+      "conflictId": "impacto:administracao",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71, caminho apagado nas tarefas)",
+      "fingerprint": "946857ee424dfe3b4c2773feb4559ef57b2900a95342965625024c2b44b42f05",
+      "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
+      "conflictFingerprint": "65de2511b6e8e5b7ede398bf6473d2e31217893fcd2279d09bdc7fc98e84d5ea",
+      "answeredAt": "2026-12-01T00:09:39.115Z"
+    },
+    {
+      "conflictId": "impacto:conta",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71, caminho apagado nas tarefas)",
+      "fingerprint": "946857ee424dfe3b4c2773feb4559ef57b2900a95342965625024c2b44b42f05",
+      "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
+      "conflictFingerprint": "44bb8511c890694ab2470eaa679fa5aeda66846c8826607fc8fd8c9df5ad97bc",
+      "answeredAt": "2026-12-01T00:09:44.803Z"
+    },
+    {
+      "conflictId": "impacto:duracao-mensagens",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71, caminho apagado nas tarefas)",
+      "fingerprint": "946857ee424dfe3b4c2773feb4559ef57b2900a95342965625024c2b44b42f05",
+      "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
+      "conflictFingerprint": "c1985de7bbc2931a41169a82d297e07722087c2cbfc9e2e2c8d037485d61a217",
+      "answeredAt": "2026-12-01T00:09:50.325Z"
+    },
+    {
+      "conflictId": "impacto:estrutura-visual",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71, caminho apagado nas tarefas)",
+      "fingerprint": "946857ee424dfe3b4c2773feb4559ef57b2900a95342965625024c2b44b42f05",
+      "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
+      "conflictFingerprint": "7b36297d86658b5070d2b29a02de621e912ae8a5529a960ac39f306ce99cd33a",
+      "answeredAt": "2026-12-01T00:09:55.772Z"
+    },
+    {
+      "conflictId": "impacto:filtros-extrato",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71, caminho apagado nas tarefas)",
+      "fingerprint": "946857ee424dfe3b4c2773feb4559ef57b2900a95342965625024c2b44b42f05",
+      "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
+      "conflictFingerprint": "9d8f22db19162daae67d1625d06284f8fdadbd07e24ecddb35323f799af6fe10",
+      "answeredAt": "2026-12-01T00:10:01.337Z"
+    },
+    {
+      "conflictId": "impacto:identidade-papel",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71, caminho apagado nas tarefas)",
+      "fingerprint": "946857ee424dfe3b4c2773feb4559ef57b2900a95342965625024c2b44b42f05",
+      "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
+      "conflictFingerprint": "82334c2fb92ce284095d8509ecb8651f15eb6461045c22c5909e37cde8685271",
+      "answeredAt": "2026-12-01T00:10:06.927Z"
+    },
+    {
+      "conflictId": "impacto:logos-acoes",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71, caminho apagado nas tarefas)",
+      "fingerprint": "946857ee424dfe3b4c2773feb4559ef57b2900a95342965625024c2b44b42f05",
+      "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
+      "conflictFingerprint": "35e1704d537f768353da2e84d932e4b73aec5bc5a31c6cda71c1121ba026b289",
+      "answeredAt": "2026-12-01T00:10:12.542Z"
+    },
+    {
+      "conflictId": "impacto:moeda-na-carteira",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71, caminho apagado nas tarefas)",
+      "fingerprint": "946857ee424dfe3b4c2773feb4559ef57b2900a95342965625024c2b44b42f05",
+      "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
+      "conflictFingerprint": "693412d746e8e2e3ea96d7694c358fdb83ba9f3c7ed1b68c3489beb13c499f0e",
+      "answeredAt": "2026-12-01T00:10:18.163Z"
+    },
+    {
+      "conflictId": "impacto:relatorios",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71, caminho apagado nas tarefas)",
+      "fingerprint": "946857ee424dfe3b4c2773feb4559ef57b2900a95342965625024c2b44b42f05",
+      "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
+      "conflictFingerprint": "367ccbed65ee483eb08027c25d2e8f5d34b091381649a4f6b92b86dd9f91b25a",
+      "answeredAt": "2026-12-01T00:10:23.748Z"
+    },
+    {
+      "conflictId": "impacto:resumo-operacao",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71, caminho apagado nas tarefas)",
+      "fingerprint": "946857ee424dfe3b4c2773feb4559ef57b2900a95342965625024c2b44b42f05",
+      "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
+      "conflictFingerprint": "0de482de2fab3e808a977793a5071e2eafee66d4e4509bc3560ff6431c4f8bb0",
+      "answeredAt": "2026-12-01T00:10:29.357Z"
+    },
+    {
+      "conflictId": "impacto:situacao-cadastral",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71, caminho apagado nas tarefas)",
+      "fingerprint": "946857ee424dfe3b4c2773feb4559ef57b2900a95342965625024c2b44b42f05",
+      "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
+      "conflictFingerprint": "b1d521a5e1dceb8010e8b3b427a910a5f2cae5253d8de458c134449e94e9c63a",
+      "answeredAt": "2026-12-01T00:10:34.844Z"
     }
   ]
 }

@@ -1,0 +1,37 @@
+{
+  "feature": "acao-pela-busca",
+  "timestamp": "2026-12-01T00:34:59.080Z",
+  "gitRev": "e6a8a1f",
+  "command": "npm test --silent",
+  "reporter": "tap",
+  "exitCode": 0,
+  "testsParsed": 712,
+  "results": {
+    "AC-409": {
+      "status": "pass",
+      "testName": "src/features/acoes/acoes.spec.tsx > Rotas das ações > @spec:AC-409 a área de ações tem lista e nenhum cadastro: /acoes/nova volta ao catálogo # time=158.37ms",
+      "method": "tap"
+    },
+    "AC-410": {
+      "status": "pass",
+      "testName": "src/features/acoes/acoes.spec.tsx > Serviço do catálogo de ações > @spec:AC-410 a pesquisa leva o ticker normalizado e o mercado, e devolve a ação com cotação datada # time=4.20ms",
+      "method": "tap"
+    },
+    "AC-411": {
+      "status": "pass",
+      "testName": "src/features/acoes/acoes.spec.tsx > Lista de ações > @spec:AC-411 EXT-008 é dito no campo do ticker e nada se perde # time=33.31ms",
+      "method": "tap"
+    },
+    "AC-412": {
+      "status": "pass",
+      "testName": "src/features/acoes/acoes.spec.tsx > Lista de ações > @spec:AC-412 enviar de novo durante a pesquisa não dispara outra # time=56.73ms",
+      "method": "tap"
+    },
+    "AC-415": {
+      "status": "pass",
+      "testName": "src/features/acoes/acoes.spec.tsx > Lista de ações > @spec:AC-415 a escolha do mercado abre a lista do produto, com bolsa e moeda e a escolha marcada # time=45.09ms",
+      "method": "tap"
+    }
+  },
+  "principles": {}
+}

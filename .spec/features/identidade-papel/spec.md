@@ -95,14 +95,14 @@ porque cadastrar e excluir corretora é tarefa do administrador.
 Como usuário, quero informar ticker e mercado para incluir uma ação no catálogo, para que
 eu consiga operá-la, sem precisar ter carteira antes.
 
-#### AC-319 — Incluir ação pesquisa o ticker no mercado e abre a ação
+#### ~~AC-319~~ — Incluir ação pesquisa o ticker no mercado e abre a ação (superado por acao-pela-busca, AC-410)
 
 - **Dado** o formulário de inclusão com ticker e mercado preenchidos
 - **Quando** o usuário envia
 - **Então** a pesquisa sai pelo ticker com o mercado escolhido
   (`GET /acoes/ticker/{ticker}?mercado=BR|US`) e, achada, a ação abre no detalhe
 
-#### AC-320 — O formulário abre sem exigir carteira
+#### ~~AC-320~~ — O formulário abre sem exigir carteira (superado por acao-pela-busca, AC-410)
 
 - **Dado** um usuário sem nenhuma carteira
 - **Quando** abre a inclusão de ação

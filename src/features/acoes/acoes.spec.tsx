@@ -8,7 +8,6 @@ import { erroPadrao, esperarElemento, json, simularServidor, type Chamada } from
 import { classesDe, gerarCss } from '@/test/tailwind';
 import { Acao } from './acoes.model';
 import { acoesService } from './acoes.service';
-import { CadastroAcao } from './cadastro-acao';
 import { DetalheAcao } from './detalhe-acao';
 import { ListaAcoes } from './lista-acoes';
 
@@ -41,12 +40,11 @@ afterEach(() => {
 });
 
 describe('Serviço do catálogo de ações', () => {
-  it('@spec:AC-122 o cadastro envia só ticker e mercado, e devolve a ação com cotação datada', async () => {
+  it('@spec:AC-410 a pesquisa leva o ticker normalizado e o mercado, e devolve a ação com cotação datada', async () => {
     const servidor = simularServidor(() => json(PETR4));
 
-    const acao = await acoesService.cadastrar({ ticker: ' petr4 ', mercado: 'BR' });
+    const acao = await acoesService.pesquisar(' petr4 ', 'BR');
 
-    // Sem cadastro no servidor: a pesquisa com o mercado inclui no catálogo (identidade-papel, AC-319).
     expect(servidor.chamadas[0]).toMatchObject({ metodo: 'GET', url: '/acoes/ticker/PETR4?mercado=BR' });
     expect(acao.dataHoraCotacao).toBe(PETR4.dataHoraCotacao);
   });
@@ -60,7 +58,7 @@ describe('Serviço do catálogo de ações', () => {
     expect(busca(servidor.chamadas[0].url).get('size')).toBe('20');
   });
 
-  it('@spec:AC-133 buscar ticker que não existe devolve vazio, não erro', async () => {
+  it('@spec:AC-147 ler pelo ticker o que não existe devolve vazio, não erro', async () => {
     const servidor = simularServidor(() => erroPadrao('ACA-001', 404));
 
     await expect(acoesService.porTicker('vale3')).resolves.toBeNull();
@@ -88,7 +86,10 @@ describe('Serviço do catálogo de ações', () => {
 describe('Rotas das ações', () => {
   function abrirComSessao(url: string) {
     sessao.iniciar({ token: 'jwt', tipo: 'Bearer', expiraEm: new Date(Date.now() + 86_400_000).toISOString() }, 'lucas@exemplo.com');
-    const servidor = simularServidor(({ url: endereco }) => (endereco === '/acoes/ticker/PETR4' ? json(PETR4) : json(pagina([]))));
+    const servidor = simularServidor(({ url: endereco }) => {
+      if (endereco === '/acoes/ticker/PETR4') return json(PETR4);
+      return endereco.startsWith('/acoes/ticker/') ? erroPadrao('ACA-001', 404) : json(pagina([]));
+    });
     const roteador = createMemoryRouter(rotas, { initialEntries: [url] });
     render(<RouterProvider router={roteador} />);
     return { servidor, caminho: () => roteador.state.location.pathname };
@@ -96,16 +97,16 @@ describe('Rotas das ações', () => {
 
   afterEach(() => sessao.encerrar());
 
-  it('@spec:AC-133 a área de ações tem lista e cadastro com endereço próprio', async () => {
+  it('@spec:AC-409 a área de ações tem lista e nenhum cadastro: /acoes/nova volta ao catálogo', async () => {
     const lista = abrirComSessao('/acoes');
     await waitFor(() => expect(document.querySelector('h1')?.textContent).toBe('Ações'));
     expect(lista.caminho()).toBe('/acoes');
     expect(document.querySelector('[data-em-migracao]')).toBeNull();
     cleanup();
 
-    const cadastro = abrirComSessao('/acoes/nova');
-    await waitFor(() => expect(document.querySelector('h1')?.textContent).toBe('Cadastrar ação'));
-    expect(cadastro.caminho()).toBe('/acoes/nova');
+    const nova = abrirComSessao('/acoes/nova');
+    await waitFor(() => expect(nova.caminho()).toBe('/acoes'));
+    expect(document.body.textContent).not.toContain('Cadastrar ação');
   });
 
   it('@spec:AC-147 o detalhe abre pelo ticker na URL', async () => {
@@ -118,14 +119,26 @@ describe('Rotas das ações', () => {
 });
 
 async function abrirLista(responder: (chamada: Chamada) => Response = () => json(pagina([PETR4, AAPL]))) {
-  const servidor = simularServidor((chamada) => (chamada.url.startsWith('/acoes/ticker/') ? (chamada.url.endsWith('PETR4') ? json(PETR4) : erroPadrao('ACA-001', 404)) : responder(chamada)));
-  const tela = montarEm({ '/acoes': <ListaAcoes />, '/acoes/nova': <p data-tela-nova />, '/acoes/:ticker': <p data-tela-detalhe /> }, '/acoes');
+  const servidor = simularServidor((chamada) => {
+    if (!chamada.url.startsWith('/acoes/ticker/')) return responder(chamada);
+    return new URL(chamada.url, 'http://localhost').pathname.endsWith('/PETR4') ? json(PETR4) : erroPadrao('EXT-008', 422);
+  });
+  const tela = montarEm({ '/acoes': <ListaAcoes />, '/acoes/:ticker': <p data-tela-detalhe /> }, '/acoes');
   await esperarElemento(() => tela.raiz.querySelector('[data-acao], [data-proximo-passo]'));
   return { ...tela, servidor };
 }
 
-function buscarTicker(raiz: HTMLElement, termo: string) {
+/** A lista do mercado abre pelo teclado e a opção é confirmada com Enter, como faria o investidor. */
+function escolherMercado(raiz: HTMLElement, mercado: string) {
+  fireEvent.keyDown(raiz.querySelector('[data-lista-suspensa="mercado"]')!, { key: 'Enter' });
+  fireEvent.keyDown(document.querySelector(`[role="option"][data-opcao="${mercado}"]`)!, { key: 'Enter' });
+}
+
+const mercadoEscolhido = (raiz: HTMLElement) => raiz.querySelector('[data-lista-suspensa="mercado"]')?.textContent;
+
+function buscarTicker(raiz: HTMLElement, termo: string, mercado?: string) {
   fireEvent.change(raiz.querySelector('input[name="termo"]')!, { target: { value: termo } });
+  if (mercado) escolherMercado(raiz, mercado);
   fireEvent.submit(raiz.querySelector('form')!);
 }
 
@@ -175,26 +188,81 @@ describe('Lista de ações', () => {
     expect(busca(servidor.chamadas.at(-1)!.url).get('page')).toBe('1');
   });
 
-  it('@spec:AC-133 buscar ticker existente abre a ação', async () => {
+  it('@spec:AC-409 a lista não oferece cadastrar ação', async () => {
+    const { raiz } = await abrirLista();
+
+    expect(raiz.textContent).not.toContain('Cadastrar');
+    expect(raiz.querySelector('a[href^="/acoes/nova"]')).toBeNull();
+  });
+
+  it('@spec:AC-410 a busca sai com o mercado Brasil por padrão, sem POST, e abre a ação', async () => {
     const { raiz, caminho, servidor } = await abrirLista();
 
+    expect(mercadoEscolhido(raiz)).toBe('Brasil');
     buscarTicker(raiz, 'petr4');
 
     await waitFor(() => expect(caminho()).toBe('/acoes/PETR4'));
-    expect(servidor.para('/acoes/ticker/PETR4')).toHaveLength(1);
+    expect(servidor.para('/acoes/ticker/PETR4').map((c) => c.url)).toEqual(['/acoes/ticker/PETR4?mercado=BR']);
+    expect(servidor.chamadas.filter((c) => c.metodo === 'POST')).toEqual([]);
   });
 
-  it('@spec:AC-133 buscar ticker inexistente vira estado vazio com oferta de cadastrar', async () => {
+  it('@spec:AC-410 o mercado escolhido vai na pesquisa', async () => {
+    const { raiz, servidor } = await abrirLista();
+
+    buscarTicker(raiz, 'aapl', 'US');
+
+    await waitFor(() => expect(servidor.para('/acoes/ticker/AAPL').map((c) => c.url)).toEqual(['/acoes/ticker/AAPL?mercado=US']));
+  });
+
+  it('@spec:AC-415 a escolha do mercado abre a lista do produto, com bolsa e moeda e a escolha marcada', async () => {
     const { raiz } = await abrirLista();
+    const gatilho = raiz.querySelector('[data-lista-suspensa="mercado"]')!;
 
-    buscarTicker(raiz, 'VALE3');
+    expect(gatilho.tagName).toBe('BUTTON');
+    fireEvent.keyDown(gatilho, { key: 'Enter' });
 
-    const vazio = await esperarElemento(() => raiz.querySelector('[data-busca-vazia]'));
-    expect(vazio.textContent).toContain('VALE3');
-    const atalho = raiz.querySelector('[data-cadastrar-buscado]')!.getAttribute('href')!;
-    expect(atalho).toContain('/acoes/nova');
-    expect(atalho).toContain('ticker=VALE3');
-    expect(raiz.textContent).not.toContain('Ação não encontrada.');
+    const lista = await esperarElemento(() => document.querySelector('[role="listbox"]'));
+    const opcoes = [...lista.querySelectorAll('[role="option"]')];
+    expect(opcoes.map((opcao) => opcao.getAttribute('data-opcao'))).toEqual(['BR', 'US']);
+    expect(opcoes[0].textContent).toContain('cotação em real');
+    expect(opcoes[1].textContent).toContain('cotação em dólar');
+    expect(opcoes[0].getAttribute('aria-selected')).toBe('true');
+
+    fireEvent.keyDown(opcoes[1], { key: 'Enter' });
+    await waitFor(() => expect(mercadoEscolhido(raiz)).toBe('Estados Unidos'));
+  });
+
+  it('@spec:AC-411 EXT-008 é dito no campo do ticker e nada se perde', async () => {
+    const { raiz, caminho } = await abrirLista();
+
+    buscarTicker(raiz, 'XXXX3');
+
+    const campo = raiz.querySelector('input[name="termo"]') as HTMLInputElement;
+    await waitFor(() =>
+      expect(raiz.querySelector('[data-campo="termo"] [data-erro]')?.textContent).toBe(
+        'Não encontramos este ticker no mercado selecionado. Confira o código e o mercado.',
+      ),
+    );
+    expect(campo.value).toBe('XXXX3');
+    expect(mercadoEscolhido(raiz)).toBe('Brasil');
+    expect(caminho()).toBe('/acoes');
+  });
+
+  it('@spec:AC-412 enviar de novo durante a pesquisa não dispara outra', async () => {
+    let liberar: (resposta: Response) => void = () => undefined;
+    const servidor = simularServidor((chamada) =>
+      chamada.url.startsWith('/acoes/ticker/') ? new Promise<Response>((resolver) => (liberar = resolver)) : json(pagina([PETR4, AAPL])),
+    );
+    const tela = montarEm({ '/acoes': <ListaAcoes />, '/acoes/:ticker': <p data-tela-detalhe /> }, '/acoes');
+    await esperarElemento(() => tela.raiz.querySelector('[data-acao]'));
+
+    buscarTicker(tela.raiz, 'PETR4');
+    fireEvent.submit(tela.raiz.querySelector('form')!);
+    fireEvent.submit(tela.raiz.querySelector('form')!);
+
+    expect(servidor.para('/acoes/ticker/PETR4')).toHaveLength(1);
+    liberar(json(PETR4));
+    await waitFor(() => expect(tela.caminho()).toBe('/acoes/PETR4'));
   });
 
   it('@spec:AC-134 a lista não marca posse nem consulta posições do investidor', async () => {
@@ -258,77 +326,9 @@ describe('Lista de ações', () => {
     servidor.liberar(json(pagina([])));
 
     await waitFor(() => expect(raiz.querySelector('[data-esqueleto]')).toBeNull());
-    expect(raiz.querySelector('[data-proximo-passo]')?.textContent).toMatch(/cadastrar/i);
+    expect(raiz.querySelector('[data-proximo-passo]')?.textContent).toMatch(/busc/i);
+    expect(raiz.textContent).not.toMatch(/cadastr/i);
   });
-});
-
-interface CenarioDoCadastro {
-  cadastrar?: () => Response | Promise<Response>;
-}
-
-async function abrirCadastro({ cadastrar = () => json(PETR4) }: CenarioDoCadastro = {}) {
-  const servidor = simularServidor(({ url }) => (url.startsWith('/acoes/ticker/') ? cadastrar() : json(PETR4)));
-  const tela = montarEm({ '/acoes/nova': <CadastroAcao />, '/acoes/:ticker': <p data-tela-detalhe /> }, '/acoes/nova');
-  await esperarElemento(() => tela.raiz.querySelector('form'));
-  return { ...tela, servidor };
-}
-
-function enviarCadastro(raiz: HTMLElement, ticker = 'PETR4') {
-  fireEvent.change(raiz.querySelector('[data-campo-ticker]')!, { target: { value: ticker } });
-  fireEvent.submit(raiz.querySelector('form')!);
-}
-
-const banner = (raiz: HTMLElement) => raiz.querySelector('[data-nivel="erro"] [data-mensagem]')?.textContent;
-const cadastros = (chamadas: Chamada[]) => chamadas.filter((c) => c.url.startsWith('/acoes/ticker/'));
-
-describe('Cadastro de ação', () => {
-  it('@spec:AC-121 o formulário tem exatamente dois campos, ticker e mercado', async () => {
-    const { raiz } = await abrirCadastro();
-
-    expect(raiz.querySelectorAll('input, select, textarea')).toHaveLength(2);
-    // Nenhum rótulo de campo pede o que a fonte traz: empresa, moeda ou cotação.
-    const rotulos = [...raiz.querySelectorAll('form label')].map((rotulo) => (rotulo.textContent ?? '').toLowerCase()).join(' ');
-    expect(rotulos).toContain('ticker');
-    expect(rotulos).toContain('mercado');
-    for (const daFonte of ['empresa', 'moeda', 'cotação']) expect(rotulos).not.toContain(daFonte);
-  });
-
-  it('@spec:AC-122 cadastro aceito leva à ação com nome, moeda e cotação datada', async () => {
-    const { raiz, servidor, caminho } = await abrirCadastro();
-
-    enviarCadastro(raiz);
-
-    await waitFor(() => expect(caminho()).toBe('/acoes/PETR4'));
-    expect(cadastros(servidor.chamadas)[0].url).toBe('/acoes/ticker/PETR4?mercado=BR');
-  });
-
-  it('@spec:AC-123 clicar de novo durante a consulta não dispara requisição extra', async () => {
-    let liberar: (resposta: Response) => void = () => undefined;
-    const { raiz, servidor, caminho } = await abrirCadastro({ cadastrar: () => new Promise((resolver) => (liberar = resolver)) });
-
-    enviarCadastro(raiz);
-    await esperarElemento(() => raiz.querySelector('[data-consultando]'));
-    fireEvent.submit(raiz.querySelector('form')!);
-    fireEvent.submit(raiz.querySelector('form')!);
-
-    expect(cadastros(servidor.chamadas)).toHaveLength(1);
-    liberar(json(PETR4));
-    await waitFor(() => expect(caminho()).toBe('/acoes/PETR4'));
-    expect(cadastros(servidor.chamadas)).toHaveLength(1);
-  });
-
-  it('@spec:AC-124 EXT-008 mantém ticker e mercado no formulário, sem criar ação', async () => {
-    const { raiz, servidor } = await abrirCadastro({ cadastrar: () => erroPadrao('EXT-008', 404) });
-
-    enviarCadastro(raiz);
-
-    await waitFor(() => expect(banner(raiz)).toBe('Não encontramos este ticker no mercado selecionado. Confira o código e o mercado.'));
-    expect((raiz.querySelector('[data-campo-ticker]') as HTMLInputElement).value).toBe('PETR4');
-    expect((raiz.querySelector('[data-campo-mercado]') as HTMLSelectElement).value).toBe('BR');
-    expect(raiz.querySelector('[data-campo="ticker"] [data-erro]')).not.toBeNull();
-    expect(cadastros(servidor.chamadas)).toHaveLength(1);
-  });
-
 });
 
 interface CenarioDoDetalhe {

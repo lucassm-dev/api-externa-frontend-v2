@@ -71,7 +71,6 @@ export const rotas: RouteObject[] = [
             path: 'acoes',
             children: [
               { index: true, lazy: async () => ({ Component: (await import('@/features/acoes/lista-acoes')).ListaAcoes }) },
-              { path: 'nova', lazy: async () => ({ Component: (await import('@/features/acoes/cadastro-acao')).CadastroAcao }) },
               { path: ':ticker', lazy: async () => ({ Component: (await import('@/features/acoes/detalhe-acao')).DetalheAcao }) },
             ],
           },
