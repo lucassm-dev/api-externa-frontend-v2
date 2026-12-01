@@ -23,3 +23,8 @@ if (!window.matchMedia) {
     }),
   });
 }
+
+// O Select do Radix usa captura de ponteiro e rolagem até o item, que o jsdom não tem.
+Element.prototype.hasPointerCapture ??= () => false;
+Element.prototype.releasePointerCapture ??= () => undefined;
+Element.prototype.scrollIntoView ??= () => undefined;

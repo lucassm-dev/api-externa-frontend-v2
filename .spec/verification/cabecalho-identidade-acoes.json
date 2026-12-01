@@ -1,30 +1,30 @@
 {
   "feature": "cabecalho-identidade-acoes",
-  "timestamp": "2026-12-01T00:00:30.853Z",
-  "gitRev": "3e967da",
+  "timestamp": "2026-12-01T00:26:13.397Z",
+  "gitRev": "d31edcc",
   "command": "npm test --silent",
   "reporter": "tap",
   "exitCode": 0,
-  "testsParsed": 709,
+  "testsParsed": 710,
   "results": {
     "AC-285": {
       "status": "pass",
-      "testName": "src/layout/casca.spec.tsx > Navegação do shell > @spec:AC-285 identifica o investidor com e-mail e avatar de iniciais # time=11.84ms",
+      "testName": "src/layout/casca.spec.tsx > Navegação do shell > @spec:AC-285 identifica o investidor com e-mail e avatar de iniciais # time=13.56ms",
       "method": "tap"
     },
     "AC-286": {
       "status": "pass",
-      "testName": "src/layout/casca.spec.tsx > Navegação do shell > @spec:AC-286 tema usa ícone e nomeia a ação disponível nos dois estados # time=7.22ms",
+      "testName": "src/layout/casca.spec.tsx > Navegação do shell > @spec:AC-286 tema usa ícone e nomeia a ação disponível nos dois estados # time=32.20ms",
       "method": "tap"
     },
     "AC-287": {
       "status": "pass",
-      "testName": "src/layout/casca.spec.tsx > Casca da área interna > @spec:AC-287 sair por ícone mantém o encerramento direto da sessão # time=13.16ms",
+      "testName": "src/layout/casca.spec.tsx > Casca da área interna > @spec:AC-287 sair por ícone mantém o encerramento direto da sessão # time=14.48ms",
       "method": "tap"
     },
     "AC-288": {
       "status": "pass",
-      "testName": "src/layout/casca.spec.tsx > Casca responsiva com menu compacto > @spec:AC-288 a identidade trunca só visualmente e os ícones têm alvo móvel de 44px # time=54.18ms",
+      "testName": "src/layout/casca.spec.tsx > Casca responsiva com menu compacto > @spec:AC-288 a identidade trunca só visualmente e os ícones têm alvo móvel de 44px # time=131.75ms",
       "method": "tap"
     }
   },

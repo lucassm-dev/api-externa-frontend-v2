@@ -10,7 +10,8 @@ backend). Uma ação fora do catálogo entra nele quando alguém a pesquisa com 
 `GET /acoes/ticker/{ticker}?mercado=BR|US`; sem o mercado, ticker fora do catálogo continua
 404 `ACA-001`. O front já pesquisava em vez de cadastrar, mas mantinha a tela "Cadastrar
 ação" (`/acoes/nova`) e os atalhos para ela. Pedido do Lucas em 30/11/2026: "a parte de
-Cadastrar ação tem que sair". Issue #71.
+Cadastrar ação tem que sair". Issue #71. Depois, no mesmo dia: a janelinha que abre para
+escolher o mercado "tem que ficar bem configurada" (AC-415).
 
 Esta spec substitui: acoes AC-121 a AC-124 (com a US-036) e AC-133; identidade-papel AC-319
 e AC-320. A busca da tela Ações passa a levar o mercado e a incluir a ação nova (Q-057).
@@ -49,6 +50,13 @@ catálogo ou não, para operar sem um passo de cadastro.
 - **Dado** uma busca enviada e ainda sem resposta
 - **Quando** o investidor envia de novo
 - **Então** nenhuma outra pesquisa sai até a resposta chegar
+
+#### AC-415 — A lista do mercado é desenhada pelo produto
+
+- **Dado** a busca da tela Ações
+- **Quando** o investidor abre a escolha do mercado, pelo clique ou pelo teclado
+- **Então** abre uma lista do próprio produto, não a do navegador, com Brasil e Estados
+  Unidos, cada um dizendo a bolsa e a moeda da cotação, e a escolha atual marcada
 
 ## Fora de escopo
 

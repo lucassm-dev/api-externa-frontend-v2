@@ -1,150 +1,150 @@
 {
   "feature": "administracao",
-  "timestamp": "2026-12-01T00:00:21.600Z",
-  "gitRev": "3e967da",
+  "timestamp": "2026-12-01T00:26:04.201Z",
+  "gitRev": "d31edcc",
   "command": "npm test --silent",
   "reporter": "tap",
   "exitCode": 0,
-  "testsParsed": 709,
+  "testsParsed": 710,
   "results": {
     "AC-348": {
       "status": "pass",
-      "testName": "src/features/admin/usuarios.spec.tsx > O ADMIN começa pelos usuários > @spec:AC-348 o ADMIN entra por Usuários e o menu oferece Usuários, Uso, Corretoras e Ações # time=368.20ms",
+      "testName": "src/features/admin/usuarios.spec.tsx > O ADMIN começa pelos usuários > @spec:AC-348 o ADMIN entra por Usuários e o menu oferece Usuários, Uso, Corretoras e Ações # time=358.64ms",
       "method": "tap"
     },
     "AC-349": {
       "status": "pass",
-      "testName": "src/features/admin/usuarios.spec.tsx > O ADMIN começa pelos usuários > @spec:AC-349 rota de investidor aberta pelo ADMIN leva aos usuários sem requisitar a área # time=292.82ms",
+      "testName": "src/features/admin/usuarios.spec.tsx > O ADMIN começa pelos usuários > @spec:AC-349 rota de investidor aberta pelo ADMIN leva aos usuários sem requisitar a área # time=203.59ms",
       "method": "tap"
     },
     "AC-350": {
       "status": "pass",
-      "testName": "src/features/admin/usuarios.spec.tsx > O ADMIN começa pelos usuários > @spec:AC-350 o investidor não vê Usuários e o endereço o leva ao Painel sem requisitar /admin # time=30.61ms",
+      "testName": "src/features/admin/usuarios.spec.tsx > O ADMIN começa pelos usuários > @spec:AC-350 o investidor não vê Usuários e o endereço o leva ao Painel sem requisitar /admin # time=21.32ms",
       "method": "tap"
     },
     "AC-351": {
       "status": "pass",
-      "testName": "src/features/admin/usuarios.spec.tsx > Ver os usuários > @spec:AC-351 cada linha mostra e-mail, nome, papel, situação, carteiras ativas e posição aberta # time=21.85ms",
+      "testName": "src/features/admin/usuarios.spec.tsx > Ver os usuários > @spec:AC-351 cada linha mostra e-mail, nome, papel, situação, carteiras ativas e posição aberta # time=20.90ms",
       "method": "tap"
     },
     "AC-352": {
       "status": "pass",
-      "testName": "src/features/admin/usuarios.spec.tsx > Ver os usuários > @spec:AC-352 situação e papel vão ao servidor, moram no endereço e não oferecem excluído # time=120.34ms",
+      "testName": "src/features/admin/usuarios.spec.tsx > Ver os usuários > @spec:AC-352 situação e papel vão ao servidor, moram no endereço e não oferecem excluído # time=114.22ms",
       "method": "tap"
     },
     "AC-353": {
       "status": "pass",
-      "testName": "src/features/admin/usuarios.spec.tsx > Ver os usuários > @spec:AC-353 os totais acompanham o papel # time=42.29ms",
+      "testName": "src/features/admin/usuarios.spec.tsx > Ver os usuários > @spec:AC-353 os totais acompanham o papel # time=48.27ms",
       "method": "tap"
     },
     "AC-354": {
       "status": "pass",
-      "testName": "src/features/admin/usuarios.spec.tsx > Ver os usuários > @spec:AC-354 a próxima página leva os filtros # time=24.44ms",
+      "testName": "src/features/admin/usuarios.spec.tsx > Ver os usuários > @spec:AC-354 a próxima página leva os filtros # time=37.59ms",
       "method": "tap"
     },
     "AC-355": {
       "status": "pass",
-      "testName": "src/features/admin/bloqueio.spec.tsx > Bloquear e desbloquear > @spec:AC-355 bloquear manda o motivo e relê a lista e os totais # time=209.29ms",
+      "testName": "src/features/admin/bloqueio.spec.tsx > Bloquear e desbloquear > @spec:AC-355 bloquear manda o motivo e relê a lista e os totais # time=229.39ms",
       "method": "tap"
     },
     "AC-356": {
       "status": "pass",
-      "testName": "src/features/admin/bloqueio.spec.tsx > Bloquear e desbloquear > @spec:AC-356 sem motivo o bloqueio não sai e o diálogo continua aberto # time=85.03ms",
+      "testName": "src/features/admin/bloqueio.spec.tsx > Bloquear e desbloquear > @spec:AC-356 sem motivo o bloqueio não sai e o diálogo continua aberto # time=53.22ms",
       "method": "tap"
     },
     "AC-357": {
       "status": "pass",
-      "testName": "src/features/admin/bloqueio.spec.tsx > Bloquear e desbloquear > @spec:AC-357 a própria linha não oferece bloquear; AUT-011 do servidor aparece no diálogo # time=55.00ms",
+      "testName": "src/features/admin/bloqueio.spec.tsx > Bloquear e desbloquear > @spec:AC-357 a própria linha não oferece bloquear; AUT-011 do servidor aparece no diálogo # time=66.68ms",
       "method": "tap"
     },
     "AC-358": {
       "status": "pass",
-      "testName": "src/features/admin/bloqueio.spec.tsx > Bloquear e desbloquear > @spec:AC-358 desbloquear manda o PATCH e relê a lista e os totais # time=22.68ms",
+      "testName": "src/features/admin/bloqueio.spec.tsx > Bloquear e desbloquear > @spec:AC-358 desbloquear manda o PATCH e relê a lista e os totais # time=49.02ms",
       "method": "tap"
     },
     "AC-359": {
       "status": "pass",
-      "testName": "src/features/admin/bloqueio.spec.tsx > Bloquear e desbloquear > @spec:AC-359 a linha bloqueada mostra o motivo # time=12.03ms",
+      "testName": "src/features/admin/bloqueio.spec.tsx > Bloquear e desbloquear > @spec:AC-359 a linha bloqueada mostra o motivo # time=13.71ms",
       "method": "tap"
     },
     "AC-360": {
       "status": "pass",
-      "testName": "src/features/admin/novo-admin.spec.tsx > Criar outro administrador > @spec:AC-360 a área de usuários leva ao formulário com e-mail, senha e confirmação # time=166.26ms",
+      "testName": "src/features/admin/novo-admin.spec.tsx > Criar outro administrador > @spec:AC-360 a área de usuários leva ao formulário com e-mail, senha e confirmação # time=122.22ms",
       "method": "tap"
     },
     "AC-361": {
       "status": "pass",
-      "testName": "src/features/admin/novo-admin.spec.tsx > Criar outro administrador > @spec:AC-361 criar manda só e-mail e senha, volta à lista relida e avisa # time=137.30ms",
+      "testName": "src/features/admin/novo-admin.spec.tsx > Criar outro administrador > @spec:AC-361 criar manda só e-mail e senha, volta à lista relida e avisa # time=61.03ms",
       "method": "tap"
     },
     "AC-362": {
       "status": "pass",
-      "testName": "src/features/admin/novo-admin.spec.tsx > Criar outro administrador > @spec:AC-362 e-mail, senha ou confirmação inválidos não saem # time=45.67ms",
+      "testName": "src/features/admin/novo-admin.spec.tsx > Criar outro administrador > @spec:AC-362 e-mail, senha ou confirmação inválidos não saem # time=31.09ms",
       "method": "tap"
     },
     "AC-363": {
       "status": "pass",
-      "testName": "src/features/admin/novo-admin.spec.tsx > Criar outro administrador > @spec:AC-363 e-mail em uso aparece no campo e o digitado fica # time=42.88ms",
+      "testName": "src/features/admin/novo-admin.spec.tsx > Criar outro administrador > @spec:AC-363 e-mail em uso aparece no campo e o digitado fica # time=31.79ms",
       "method": "tap"
     },
     "AC-364": {
       "status": "pass",
-      "testName": "src/features/admin/novo-admin.spec.tsx > Criar outro administrador > @spec:AC-364 o investidor que abre o endereço vai ao Painel sem requisitar /admin # time=124.19ms",
+      "testName": "src/features/admin/novo-admin.spec.tsx > Criar outro administrador > @spec:AC-364 o investidor que abre o endereço vai ao Painel sem requisitar /admin # time=101.03ms",
       "method": "tap"
     },
     "AC-365": {
       "status": "pass",
-      "testName": "src/features/admin/uso.spec.tsx > Ver o uso da API > @spec:AC-365 o ADMIN vê Uso depois de Usuários; o investidor não vê e o endereço o leva ao Painel # time=202.45ms",
+      "testName": "src/features/admin/uso.spec.tsx > Ver o uso da API > @spec:AC-365 o ADMIN vê Uso depois de Usuários; o investidor não vê e o endereço o leva ao Painel # time=240.01ms",
       "method": "tap"
     },
     "AC-366": {
       "status": "pass",
-      "testName": "src/features/admin/uso.spec.tsx > Ver o uso da API > @spec:AC-366 sem período, a leitura sai sem datas e a tela fala dos últimos 7 dias # time=20.01ms",
+      "testName": "src/features/admin/uso.spec.tsx > Ver o uso da API > @spec:AC-366 sem período, a leitura sai sem datas e a tela fala dos últimos 7 dias # time=21.22ms",
       "method": "tap"
     },
     "AC-367": {
       "status": "pass",
-      "testName": "src/features/admin/uso.spec.tsx > Ver o uso da API > @spec:AC-367 o período vai ao servidor e ao endereço; data final antes da inicial não sai; AUT-018 vai ao campo # time=68.85ms",
+      "testName": "src/features/admin/uso.spec.tsx > Ver o uso da API > @spec:AC-367 o período vai ao servidor e ao endereço; data final antes da inicial não sai; AUT-018 vai ao campo # time=47.48ms",
       "method": "tap"
     },
     "AC-368": {
       "status": "pass",
-      "testName": "src/features/admin/uso.spec.tsx > Ver o uso da API > @spec:AC-368 cada pico tem a hora, uma barra proporcional à maior e o valor escrito # time=24.30ms",
+      "testName": "src/features/admin/uso.spec.tsx > Ver o uso da API > @spec:AC-368 cada pico tem a hora, uma barra proporcional à maior e o valor escrito # time=16.25ms",
       "method": "tap"
     },
     "AC-369": {
       "status": "pass",
-      "testName": "src/features/admin/uso.spec.tsx > Ver o uso da API > @spec:AC-369 quem mais chamou aparece com e-mail e requisições, na ordem do servidor # time=18.75ms",
+      "testName": "src/features/admin/uso.spec.tsx > Ver o uso da API > @spec:AC-369 quem mais chamou aparece com e-mail e requisições, na ordem do servidor # time=48.03ms",
       "method": "tap"
     },
     "AC-370": {
       "status": "pass",
-      "testName": "src/features/admin/uso.spec.tsx > Ver o uso da API > @spec:AC-370 período sem uso mostra estado vazio, sem gráfico nem lista # time=9.40ms",
+      "testName": "src/features/admin/uso.spec.tsx > Ver o uso da API > @spec:AC-370 período sem uso mostra estado vazio, sem gráfico nem lista # time=18.02ms",
       "method": "tap"
     },
     "AC-371": {
       "status": "pass",
-      "testName": "src/features/corretoras/descontinuar.spec.tsx > Descontinuar corretora > @spec:AC-371 só o ADMIN vê Descontinuar, e só em corretora ativa # time=129.27ms",
+      "testName": "src/features/corretoras/descontinuar.spec.tsx > Descontinuar corretora > @spec:AC-371 só o ADMIN vê Descontinuar, e só em corretora ativa # time=154.08ms",
       "method": "tap"
     },
     "AC-372": {
       "status": "pass",
-      "testName": "src/features/corretoras/descontinuar.spec.tsx > Descontinuar corretora > @spec:AC-372 o diálogo diz quantas carteiras ativas são afetadas # time=74.07ms",
+      "testName": "src/features/corretoras/descontinuar.spec.tsx > Descontinuar corretora > @spec:AC-372 o diálogo diz quantas carteiras ativas são afetadas # time=98.86ms",
       "method": "tap"
     },
     "AC-373": {
       "status": "pass",
-      "testName": "src/features/corretoras/descontinuar.spec.tsx > Descontinuar corretora > @spec:AC-373 com motivo, descontinua e marca o detalhe; sem motivo, nada sai # time=86.35ms",
+      "testName": "src/features/corretoras/descontinuar.spec.tsx > Descontinuar corretora > @spec:AC-373 com motivo, descontinua e marca o detalhe; sem motivo, nada sai # time=72.62ms",
       "method": "tap"
     },
     "AC-374": {
       "status": "pass",
-      "testName": "src/features/corretoras/descontinuar.spec.tsx > Descontinuar corretora > @spec:AC-374 a corretora descontinuada aparece marcada na lista e no detalhe # time=53.24ms",
+      "testName": "src/features/corretoras/descontinuar.spec.tsx > Descontinuar corretora > @spec:AC-374 a corretora descontinuada aparece marcada na lista e no detalhe # time=55.46ms",
       "method": "tap"
     },
     "AC-375": {
       "status": "pass",
-      "testName": "src/features/corretoras/descontinuar.spec.tsx > Descontinuar corretora > @spec:AC-375 criar carteira não oferece a descontinuada; COR-005 do servidor aparece no formulário # time=28.93ms",
+      "testName": "src/features/corretoras/descontinuar.spec.tsx > Descontinuar corretora > @spec:AC-375 criar carteira não oferece a descontinuada; COR-005 do servidor aparece no formulário # time=61.77ms",
       "method": "tap"
     }
   },

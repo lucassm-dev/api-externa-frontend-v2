@@ -4,11 +4,11 @@ import { Link, useNavigate } from 'react-router';
 import { Botao } from '@/components/ui/botao';
 import { Campo } from '@/components/ui/campo';
 import { Esqueleto } from '@/components/ui/esqueleto';
-import { Selecao } from '@/components/ui/selecao';
+import { ListaSuspensa } from '@/components/ui/lista-suspensa';
 import { Paginador } from '@/components/ui/paginador';
 import { Pagina } from '@/core/api/pagina';
 import { ehErroTraduzido } from '@/core/erros/tradutor-erro';
-import { MERCADOS, Mercado, rotuloDoMercado } from '@/features/carteiras/carteiras.model';
+import { Mercado, rotuloDoMercado } from '@/features/carteiras/carteiras.model';
 import { EstadoVazio } from '@/shared/estado-vazio';
 import { Monograma } from '@/shared/monograma';
 import { ValorComHorario } from '@/shared/valor-com-horario';
@@ -29,6 +29,11 @@ import { acoesService } from './acoes.service';
  * a fonte gratuita é compartilhada e quem decide gastá-la é o investidor
  * (ADR-005).
  */
+const OPCOES_DE_MERCADO = [
+  { valor: 'BR', rotulo: 'Brasil', detalhe: 'B3, cotação em real' },
+  { valor: 'US', rotulo: 'Estados Unidos', detalhe: 'Bolsas americanas, cotação em dólar' },
+] as const satisfies ReadonlyArray<{ valor: Mercado; rotulo: string; detalhe: string }>;
+
 export function ListaAcoes() {
   const navegar = useNavigate();
   const [pagina, setPagina] = useState<Pagina<Acao> | null>(null);
@@ -93,23 +98,17 @@ export function ListaAcoes() {
           erro={recusa}
           className="min-w-0 flex-[1_1_12rem]"
         />
-        <Selecao
-          empilhado
+        <ListaSuspensa
           rotulo="Mercado"
           name="mercado"
-          value={mercado}
-          onChange={(evento) => {
-            setMercado(evento.target.value as Mercado);
+          valor={mercado}
+          opcoes={OPCOES_DE_MERCADO}
+          aoEscolher={(novo) => {
+            setMercado(novo);
             setRecusa(null);
           }}
-          className="flex-[0_1_11rem]"
-        >
-          {MERCADOS.map((opcao) => (
-            <option key={opcao.valor} value={opcao.valor}>
-              {opcao.rotulo}
-            </option>
-          ))}
-        </Selecao>
+          className="flex-[0_1_12rem]"
+        />
         {/* Rótulo invisível: com a mensagem de erro no ticker, o botão continua na altura dos campos. */}
         <div className="grid gap-1.5">
           <span aria-hidden="true" className="invisible text-apoio font-medium">

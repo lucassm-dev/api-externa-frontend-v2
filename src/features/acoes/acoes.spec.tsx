@@ -128,9 +128,17 @@ async function abrirLista(responder: (chamada: Chamada) => Response = () => json
   return { ...tela, servidor };
 }
 
+/** A lista do mercado abre pelo teclado e a opção é confirmada com Enter, como faria o investidor. */
+function escolherMercado(raiz: HTMLElement, mercado: string) {
+  fireEvent.keyDown(raiz.querySelector('[data-lista-suspensa="mercado"]')!, { key: 'Enter' });
+  fireEvent.keyDown(document.querySelector(`[role="option"][data-opcao="${mercado}"]`)!, { key: 'Enter' });
+}
+
+const mercadoEscolhido = (raiz: HTMLElement) => raiz.querySelector('[data-lista-suspensa="mercado"]')?.textContent;
+
 function buscarTicker(raiz: HTMLElement, termo: string, mercado?: string) {
   fireEvent.change(raiz.querySelector('input[name="termo"]')!, { target: { value: termo } });
-  if (mercado) fireEvent.change(raiz.querySelector('select[name="mercado"]')!, { target: { value: mercado } });
+  if (mercado) escolherMercado(raiz, mercado);
   fireEvent.submit(raiz.querySelector('form')!);
 }
 
@@ -190,7 +198,7 @@ describe('Lista de ações', () => {
   it('@spec:AC-410 a busca sai com o mercado Brasil por padrão, sem POST, e abre a ação', async () => {
     const { raiz, caminho, servidor } = await abrirLista();
 
-    expect((raiz.querySelector('select[name="mercado"]') as HTMLSelectElement).value).toBe('BR');
+    expect(mercadoEscolhido(raiz)).toBe('Brasil');
     buscarTicker(raiz, 'petr4');
 
     await waitFor(() => expect(caminho()).toBe('/acoes/PETR4'));
@@ -206,6 +214,24 @@ describe('Lista de ações', () => {
     await waitFor(() => expect(servidor.para('/acoes/ticker/AAPL').map((c) => c.url)).toEqual(['/acoes/ticker/AAPL?mercado=US']));
   });
 
+  it('@spec:AC-415 a escolha do mercado abre a lista do produto, com bolsa e moeda e a escolha marcada', async () => {
+    const { raiz } = await abrirLista();
+    const gatilho = raiz.querySelector('[data-lista-suspensa="mercado"]')!;
+
+    expect(gatilho.tagName).toBe('BUTTON');
+    fireEvent.keyDown(gatilho, { key: 'Enter' });
+
+    const lista = await esperarElemento(() => document.querySelector('[role="listbox"]'));
+    const opcoes = [...lista.querySelectorAll('[role="option"]')];
+    expect(opcoes.map((opcao) => opcao.getAttribute('data-opcao'))).toEqual(['BR', 'US']);
+    expect(opcoes[0].textContent).toContain('cotação em real');
+    expect(opcoes[1].textContent).toContain('cotação em dólar');
+    expect(opcoes[0].getAttribute('aria-selected')).toBe('true');
+
+    fireEvent.keyDown(opcoes[1], { key: 'Enter' });
+    await waitFor(() => expect(mercadoEscolhido(raiz)).toBe('Estados Unidos'));
+  });
+
   it('@spec:AC-411 EXT-008 é dito no campo do ticker e nada se perde', async () => {
     const { raiz, caminho } = await abrirLista();
 
@@ -218,7 +244,7 @@ describe('Lista de ações', () => {
       ),
     );
     expect(campo.value).toBe('XXXX3');
-    expect((raiz.querySelector('select[name="mercado"]') as HTMLSelectElement).value).toBe('BR');
+    expect(mercadoEscolhido(raiz)).toBe('Brasil');
     expect(caminho()).toBe('/acoes');
   });
 
