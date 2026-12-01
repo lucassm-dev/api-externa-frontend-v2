@@ -19,6 +19,35 @@ const cheia: BarraDeMercado = {
 const montar = (barra: BarraDeMercado | null) => render(<BarraMercado barra={barra} />).container;
 const cssDe = async (elemento: Element | null) => gerarCss(classesDe(elemento!));
 
+describe('Pausar a barra de cotações', () => {
+  const botao = (elemento: Element) => elemento.querySelector('[data-pausar-marquee]') as HTMLButtonElement;
+
+  it('@spec:AC-416 o botão pausa a rolagem e a retoma', async () => {
+    const elemento = montar(cheia);
+    const pista = elemento.querySelector('[data-marquee]')!;
+
+    expect(pista.getAttribute('data-pausado')).toBe('false');
+    fireEvent.click(botao(elemento));
+    expect(pista.getAttribute('data-pausado')).toBe('true');
+    expect(await cssDe(pista.querySelector('ul'))).toMatch(/\[data-pausado="true"\][\s\S]*?animation-play-state:\s*paused/);
+
+    fireEvent.click(botao(elemento));
+    expect(pista.getAttribute('data-pausado')).toBe('false');
+  });
+
+  it('@spec:AC-417 o nome diz o que o botão vai fazer, e com movimento reduzido ele some', async () => {
+    const elemento = montar(cheia);
+
+    expect(botao(elemento).tagName).toBe('BUTTON');
+    expect(botao(elemento).getAttribute('aria-label')).toBe('Pausar cotações');
+    fireEvent.click(botao(elemento));
+    expect(botao(elemento).getAttribute('aria-label')).toBe('Continuar cotações');
+
+    const css = await cssDe(botao(elemento));
+    expect(css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'))).toMatch(/display:\s*none/);
+  });
+});
+
 describe('Barra de mercado', () => {
   it('@spec:AC-050 cada item traz símbolo, preço e variação', () => {
     const elemento = montar(cheia);
