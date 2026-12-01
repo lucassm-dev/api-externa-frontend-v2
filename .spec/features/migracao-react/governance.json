@@ -15,11 +15,13 @@
         "summary": "A mudança interfere no domínio da feature acao-pela-busca.",
         "files": [
           ".spec/features/acoes/tasks.md",
+          "src/components/ui/movimento.css",
           "src/features/acoes/acoes.model.ts",
           "src/features/acoes/acoes.service.ts",
           "src/features/acoes/acoes.spec.tsx",
           "src/features/acoes/lista-acoes.tsx",
-          "src/rotas.tsx"
+          "src/rotas.tsx",
+          "src/test/setup.ts"
         ],
         "domains": [],
         "rule": ".spec/features/acao-pela-busca/spec.md"
@@ -140,6 +142,18 @@
         ],
         "domains": [],
         "rule": ".spec/features/carteiras/spec.md"
+      },
+      {
+        "id": "impacto:composicao-legenda",
+        "automatic": true,
+        "feature": "composicao-legenda",
+        "summary": "A mudança interfere no domínio da feature composicao-legenda.",
+        "files": [
+          "src/features/desempenho/blocos/grafico-composicao.spec.tsx",
+          "src/features/desempenho/blocos/grafico-composicao.tsx"
+        ],
+        "domains": [],
+        "rule": ".spec/features/composicao-legenda/spec.md"
       },
       {
         "id": "impacto:confirmacao-senha-cadastro",
@@ -749,9 +763,9 @@
         "rule": ".claude/skills/onp-spec-driven-claude-v4-0-0/references/preservacao.md"
       }
     ],
-    "fingerprint": "946857ee424dfe3b4c2773feb4559ef57b2900a95342965625024c2b44b42f05",
-    "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
-    "reviewedAt": "2026-12-01T00:06:45.961Z",
+    "fingerprint": "db92f18895de2bf3bd09dedb8568abb46a8acda7ccc9e415b890ff76d439bc13",
+    "ownFingerprint": "e571cb0c826ab925b8c2a090cf5076fe479a9078de6755e9709679139375200b",
+    "reviewedAt": "2026-12-01T00:57:43.096Z",
     "documents": [
       ".spec/features/acao-pela-busca/spec.md",
       ".spec/features/acao-pela-busca/tasks.md",
@@ -765,6 +779,8 @@
       ".spec/features/cabecalho-identidade-acoes/tasks.md",
       ".spec/features/carteiras/spec.md",
       ".spec/features/carteiras/tasks.md",
+      ".spec/features/composicao-legenda/spec.md",
+      ".spec/features/composicao-legenda/tasks.md",
       ".spec/features/confirmacao-senha-cadastro/spec.md",
       ".spec/features/confirmacao-senha-cadastro/tasks.md",
       ".spec/features/conta/spec.md",
@@ -3071,6 +3087,376 @@
       "ownFingerprint": "e130f1b6d187ff403d6888340227c68fc417bb9fcd04c62b1a2802abc9df1a61",
       "conflictFingerprint": "b1d521a5e1dceb8010e8b3b427a910a5f2cae5253d8de458c134449e94e9c63a",
       "answeredAt": "2026-12-01T00:10:34.844Z"
+    },
+    {
+      "conflictId": "impacto:acao-pela-busca",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71, caminho apagado nas tarefas)",
+      "fingerprint": "db92f18895de2bf3bd09dedb8568abb46a8acda7ccc9e415b890ff76d439bc13",
+      "ownFingerprint": "e571cb0c826ab925b8c2a090cf5076fe479a9078de6755e9709679139375200b",
+      "conflictFingerprint": "fc73dabe21dd37d268a9362e4974ce314c03105311d201146b27688136ffefb5",
+      "answeredAt": "2026-12-01T00:57:52.664Z"
+    },
+    {
+      "conflictId": "impacto:acesso",
+      "choice": "prosseguir",
+      "answer": "Remapear para o React (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-043 da migracao-react: remapear o campo Arquivos das tarefas antigas para os arquivos React, com o tasks.md original preservado em tasks-angular.md; o corte em si foi autorizado com \"Fazer o corte (Recomendado)\"",
+      "fingerprint": "db92f18895de2bf3bd09dedb8568abb46a8acda7ccc9e415b890ff76d439bc13",
+      "ownFingerprint": "e571cb0c826ab925b8c2a090cf5076fe479a9078de6755e9709679139375200b",
+      "conflictFingerprint": "779ed8243bce42865c4eb6570c10344058841902bfd9763e407237f168de7154",
+      "answeredAt": "2026-12-01T00:57:58.270Z"
+    },
+    {
+      "conflictId": "impacto:acoes",
+      "choice": "prosseguir",
+      "answer": "Remapear para o React (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-043 da migracao-react: remapear o campo Arquivos das tarefas antigas para os arquivos React, com o tasks.md original preservado em tasks-angular.md; o corte em si foi autorizado com \"Fazer o corte (Recomendado)\"",
+      "fingerprint": "db92f18895de2bf3bd09dedb8568abb46a8acda7ccc9e415b890ff76d439bc13",
+      "ownFingerprint": "e571cb0c826ab925b8c2a090cf5076fe479a9078de6755e9709679139375200b",
+      "conflictFingerprint": "b9e3db2e4f6b2d14f8cda90528141848ec9d46f91977a67531773cf36921d935",
+      "answeredAt": "2026-12-01T00:58:03.764Z"
+    },
+    {
+      "conflictId": "impacto:administracao",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71, caminho apagado nas tarefas)",
+      "fingerprint": "db92f18895de2bf3bd09dedb8568abb46a8acda7ccc9e415b890ff76d439bc13",
+      "ownFingerprint": "e571cb0c826ab925b8c2a090cf5076fe479a9078de6755e9709679139375200b",
+      "conflictFingerprint": "65de2511b6e8e5b7ede398bf6473d2e31217893fcd2279d09bdc7fc98e84d5ea",
+      "answeredAt": "2026-12-01T00:58:09.302Z"
+    },
+    {
+      "conflictId": "impacto:cabecalho-identidade-acoes",
+      "choice": "prosseguir",
+      "answer": "Remapear para o React (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-043 da migracao-react: remapear o campo Arquivos das tarefas antigas para os arquivos React, com o tasks.md original preservado em tasks-angular.md; o corte em si foi autorizado com \"Fazer o corte (Recomendado)\"",
+      "fingerprint": "db92f18895de2bf3bd09dedb8568abb46a8acda7ccc9e415b890ff76d439bc13",
+      "ownFingerprint": "e571cb0c826ab925b8c2a090cf5076fe479a9078de6755e9709679139375200b",
+      "conflictFingerprint": "4fb9a4223aa2aea5cfc2bbd8070d3e5d69c0a849822e333de298f1ff2baa9687",
+      "answeredAt": "2026-12-01T00:58:14.967Z"
+    },
+    {
+      "conflictId": "impacto:carteiras",
+      "choice": "prosseguir",
+      "answer": "Remapear para o React (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-043 da migracao-react: remapear o campo Arquivos das tarefas antigas para os arquivos React, com o tasks.md original preservado em tasks-angular.md; o corte em si foi autorizado com \"Fazer o corte (Recomendado)\"",
+      "fingerprint": "db92f18895de2bf3bd09dedb8568abb46a8acda7ccc9e415b890ff76d439bc13",
+      "ownFingerprint": "e571cb0c826ab925b8c2a090cf5076fe479a9078de6755e9709679139375200b",
+      "conflictFingerprint": "e5a7ac6cbabbb271c0a8d8f4d49b76753bc68f589d983e64d096936f126584ef",
+      "answeredAt": "2026-12-01T00:58:20.656Z"
+    },
+    {
+      "conflictId": "impacto:confirmacao-senha-cadastro",
+      "choice": "prosseguir",
+      "answer": "Remapear para o React (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-043 da migracao-react: remapear o campo Arquivos das tarefas antigas para os arquivos React, com o tasks.md original preservado em tasks-angular.md; o corte em si foi autorizado com \"Fazer o corte (Recomendado)\"",
+      "fingerprint": "db92f18895de2bf3bd09dedb8568abb46a8acda7ccc9e415b890ff76d439bc13",
+      "ownFingerprint": "e571cb0c826ab925b8c2a090cf5076fe479a9078de6755e9709679139375200b",
+      "conflictFingerprint": "9d7be8a33eaf2fc527bd7b2352f302c5ff800d8b5159ecaeb889251e15f1d322",
+      "answeredAt": "2026-12-01T00:58:26.360Z"
+    },
+    {
+      "conflictId": "impacto:conta",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71, caminho apagado nas tarefas)",
+      "fingerprint": "db92f18895de2bf3bd09dedb8568abb46a8acda7ccc9e415b890ff76d439bc13",
+      "ownFingerprint": "e571cb0c826ab925b8c2a090cf5076fe479a9078de6755e9709679139375200b",
+      "conflictFingerprint": "44bb8511c890694ab2470eaa679fa5aeda66846c8826607fc8fd8c9df5ad97bc",
+      "answeredAt": "2026-12-01T00:58:31.930Z"
+    },
+    {
+      "conflictId": "impacto:corretoras",
+      "choice": "prosseguir",
+      "answer": "Remapear para o React (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-043 da migracao-react: remapear o campo Arquivos das tarefas antigas para os arquivos React, com o tasks.md original preservado em tasks-angular.md; o corte em si foi autorizado com \"Fazer o corte (Recomendado)\"",
+      "fingerprint": "db92f18895de2bf3bd09dedb8568abb46a8acda7ccc9e415b890ff76d439bc13",
+      "ownFingerprint": "e571cb0c826ab925b8c2a090cf5076fe479a9078de6755e9709679139375200b",
+      "conflictFingerprint": "43460cc7d13b4651f396d5603ec1edbbc6e4fc683f8e59a5d01103229881014e",
+      "answeredAt": "2026-12-01T00:58:37.467Z"
+    },
+    {
+      "conflictId": "impacto:desempenho",
+      "choice": "prosseguir",
+      "answer": "Remapear para o React (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-043 da migracao-react: remapear o campo Arquivos das tarefas antigas para os arquivos React, com o tasks.md original preservado em tasks-angular.md; o corte em si foi autorizado com \"Fazer o corte (Recomendado)\"",
+      "fingerprint": "db92f18895de2bf3bd09dedb8568abb46a8acda7ccc9e415b890ff76d439bc13",
+      "ownFingerprint": "e571cb0c826ab925b8c2a090cf5076fe479a9078de6755e9709679139375200b",
+      "conflictFingerprint": "27d3ab772acc16846ebf3b12fc99dca71c538ef4751832f8c1386e325a361f28",
+      "answeredAt": "2026-12-01T00:58:43.112Z"
+    },
+    {
+      "conflictId": "impacto:duracao-mensagens",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71, caminho apagado nas tarefas)",
+      "fingerprint": "db92f18895de2bf3bd09dedb8568abb46a8acda7ccc9e415b890ff76d439bc13",
+      "ownFingerprint": "e571cb0c826ab925b8c2a090cf5076fe479a9078de6755e9709679139375200b",
+      "conflictFingerprint": "c1985de7bbc2931a41169a82d297e07722087c2cbfc9e2e2c8d037485d61a217",
+      "answeredAt": "2026-12-01T00:58:48.847Z"
+    },
+    {
+      "conflictId": "impacto:estrutura-visual",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71, caminho apagado nas tarefas)",
+      "fingerprint": "db92f18895de2bf3bd09dedb8568abb46a8acda7ccc9e415b890ff76d439bc13",
+      "ownFingerprint": "e571cb0c826ab925b8c2a090cf5076fe479a9078de6755e9709679139375200b",
+      "conflictFingerprint": "7b36297d86658b5070d2b29a02de621e912ae8a5529a960ac39f306ce99cd33a",
+      "answeredAt": "2026-12-01T00:58:54.619Z"
+    },
+    {
+      "conflictId": "impacto:filtros-extrato",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71, caminho apagado nas tarefas)",
+      "fingerprint": "db92f18895de2bf3bd09dedb8568abb46a8acda7ccc9e415b890ff76d439bc13",
+      "ownFingerprint": "e571cb0c826ab925b8c2a090cf5076fe479a9078de6755e9709679139375200b",
+      "conflictFingerprint": "9d8f22db19162daae67d1625d06284f8fdadbd07e24ecddb35323f799af6fe10",
+      "answeredAt": "2026-12-01T00:59:00.344Z"
+    },
+    {
+      "conflictId": "impacto:fundacao",
+      "choice": "prosseguir",
+      "answer": "Remapear para o React (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-043 da migracao-react: remapear o campo Arquivos das tarefas antigas para os arquivos React, com o tasks.md original preservado em tasks-angular.md; o corte em si foi autorizado com \"Fazer o corte (Recomendado)\"",
+      "fingerprint": "db92f18895de2bf3bd09dedb8568abb46a8acda7ccc9e415b890ff76d439bc13",
+      "ownFingerprint": "e571cb0c826ab925b8c2a090cf5076fe479a9078de6755e9709679139375200b",
+      "conflictFingerprint": "810d7a4430290ab32f854775aeac025a99223dd9277d39275fa50bfa11025a59",
+      "answeredAt": "2026-12-01T00:59:06.266Z"
+    },
+    {
+      "conflictId": "impacto:fundacao-visual",
+      "choice": "prosseguir",
+      "answer": "Remapear para o React (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-043 da migracao-react: remapear o campo Arquivos das tarefas antigas para os arquivos React, com o tasks.md original preservado em tasks-angular.md; o corte em si foi autorizado com \"Fazer o corte (Recomendado)\"",
+      "fingerprint": "db92f18895de2bf3bd09dedb8568abb46a8acda7ccc9e415b890ff76d439bc13",
+      "ownFingerprint": "e571cb0c826ab925b8c2a090cf5076fe479a9078de6755e9709679139375200b",
+      "conflictFingerprint": "9031a18cc9810f1e8826aa62ff9f27bce05e1f8f5792ed7b49b01c79e8ebc160",
+      "answeredAt": "2026-12-01T00:59:12.214Z"
+    },
+    {
+      "conflictId": "impacto:identidade-papel",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71, caminho apagado nas tarefas)",
+      "fingerprint": "db92f18895de2bf3bd09dedb8568abb46a8acda7ccc9e415b890ff76d439bc13",
+      "ownFingerprint": "e571cb0c826ab925b8c2a090cf5076fe479a9078de6755e9709679139375200b",
+      "conflictFingerprint": "82334c2fb92ce284095d8509ecb8651f15eb6461045c22c5909e37cde8685271",
+      "answeredAt": "2026-12-01T00:59:17.874Z"
+    },
+    {
+      "conflictId": "impacto:logos-acoes",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71, caminho apagado nas tarefas)",
+      "fingerprint": "db92f18895de2bf3bd09dedb8568abb46a8acda7ccc9e415b890ff76d439bc13",
+      "ownFingerprint": "e571cb0c826ab925b8c2a090cf5076fe479a9078de6755e9709679139375200b",
+      "conflictFingerprint": "35e1704d537f768353da2e84d932e4b73aec5bc5a31c6cda71c1121ba026b289",
+      "answeredAt": "2026-12-01T00:59:23.322Z"
+    },
+    {
+      "conflictId": "impacto:moeda-na-carteira",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71, caminho apagado nas tarefas)",
+      "fingerprint": "db92f18895de2bf3bd09dedb8568abb46a8acda7ccc9e415b890ff76d439bc13",
+      "ownFingerprint": "e571cb0c826ab925b8c2a090cf5076fe479a9078de6755e9709679139375200b",
+      "conflictFingerprint": "693412d746e8e2e3ea96d7694c358fdb83ba9f3c7ed1b68c3489beb13c499f0e",
+      "answeredAt": "2026-12-01T00:59:28.893Z"
+    },
+    {
+      "conflictId": "impacto:operacoes",
+      "choice": "prosseguir",
+      "answer": "Remapear para o React (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-043 da migracao-react: remapear o campo Arquivos das tarefas antigas para os arquivos React, com o tasks.md original preservado em tasks-angular.md; o corte em si foi autorizado com \"Fazer o corte (Recomendado)\"",
+      "fingerprint": "db92f18895de2bf3bd09dedb8568abb46a8acda7ccc9e415b890ff76d439bc13",
+      "ownFingerprint": "e571cb0c826ab925b8c2a090cf5076fe479a9078de6755e9709679139375200b",
+      "conflictFingerprint": "b51db3e9450f7eb35d4f0720fb998c2135c09685101c49f1b47609b815172637",
+      "answeredAt": "2026-12-01T00:59:34.609Z"
+    },
+    {
+      "conflictId": "impacto:painel",
+      "choice": "prosseguir",
+      "answer": "Remapear para o React (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-043 da migracao-react: remapear o campo Arquivos das tarefas antigas para os arquivos React, com o tasks.md original preservado em tasks-angular.md; o corte em si foi autorizado com \"Fazer o corte (Recomendado)\"",
+      "fingerprint": "db92f18895de2bf3bd09dedb8568abb46a8acda7ccc9e415b890ff76d439bc13",
+      "ownFingerprint": "e571cb0c826ab925b8c2a090cf5076fe479a9078de6755e9709679139375200b",
+      "conflictFingerprint": "becad2f73a1c4d7099bd8dbc0f603582660980616eaf8f1837475e5ac7626fc8",
+      "answeredAt": "2026-12-01T00:59:40.213Z"
+    },
+    {
+      "conflictId": "impacto:relatorios",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71, caminho apagado nas tarefas)",
+      "fingerprint": "db92f18895de2bf3bd09dedb8568abb46a8acda7ccc9e415b890ff76d439bc13",
+      "ownFingerprint": "e571cb0c826ab925b8c2a090cf5076fe479a9078de6755e9709679139375200b",
+      "conflictFingerprint": "367ccbed65ee483eb08027c25d2e8f5d34b091381649a4f6b92b86dd9f91b25a",
+      "answeredAt": "2026-12-01T00:59:46.022Z"
+    },
+    {
+      "conflictId": "impacto:repaginacao-acesso",
+      "choice": "prosseguir",
+      "answer": "Remapear para o React (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-043 da migracao-react: remapear o campo Arquivos das tarefas antigas para os arquivos React, com o tasks.md original preservado em tasks-angular.md; o corte em si foi autorizado com \"Fazer o corte (Recomendado)\"",
+      "fingerprint": "db92f18895de2bf3bd09dedb8568abb46a8acda7ccc9e415b890ff76d439bc13",
+      "ownFingerprint": "e571cb0c826ab925b8c2a090cf5076fe479a9078de6755e9709679139375200b",
+      "conflictFingerprint": "af85c00039c91710cfd6becdfe3617dafe3f776a3b9a0359e9ec7a9cb4d288ef",
+      "answeredAt": "2026-12-01T00:59:51.748Z"
+    },
+    {
+      "conflictId": "impacto:repaginacao-desempenho",
+      "choice": "prosseguir",
+      "answer": "Remapear para o React (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-043 da migracao-react: remapear o campo Arquivos das tarefas antigas para os arquivos React, com o tasks.md original preservado em tasks-angular.md; o corte em si foi autorizado com \"Fazer o corte (Recomendado)\"",
+      "fingerprint": "db92f18895de2bf3bd09dedb8568abb46a8acda7ccc9e415b890ff76d439bc13",
+      "ownFingerprint": "e571cb0c826ab925b8c2a090cf5076fe479a9078de6755e9709679139375200b",
+      "conflictFingerprint": "7df2777bdb3a1c9c54b2dee7b0cb918db54e245131ac1b170e4141370b9a9b31",
+      "answeredAt": "2026-12-01T00:59:57.503Z"
+    },
+    {
+      "conflictId": "impacto:repaginacao-painel",
+      "choice": "prosseguir",
+      "answer": "Remapear para o React (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-043 da migracao-react: remapear o campo Arquivos das tarefas antigas para os arquivos React, com o tasks.md original preservado em tasks-angular.md; o corte em si foi autorizado com \"Fazer o corte (Recomendado)\"",
+      "fingerprint": "db92f18895de2bf3bd09dedb8568abb46a8acda7ccc9e415b890ff76d439bc13",
+      "ownFingerprint": "e571cb0c826ab925b8c2a090cf5076fe479a9078de6755e9709679139375200b",
+      "conflictFingerprint": "9dc1240e4f373dcdede9df77b20ce33a851348a3476b89bff1a8dd93f90da64d",
+      "answeredAt": "2026-12-01T01:00:03.275Z"
+    },
+    {
+      "conflictId": "impacto:repaginacao-tabelas",
+      "choice": "prosseguir",
+      "answer": "Remapear para o React (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-043 da migracao-react: remapear o campo Arquivos das tarefas antigas para os arquivos React, com o tasks.md original preservado em tasks-angular.md; o corte em si foi autorizado com \"Fazer o corte (Recomendado)\"",
+      "fingerprint": "db92f18895de2bf3bd09dedb8568abb46a8acda7ccc9e415b890ff76d439bc13",
+      "ownFingerprint": "e571cb0c826ab925b8c2a090cf5076fe479a9078de6755e9709679139375200b",
+      "conflictFingerprint": "1a7b3432d63af95df0fe9c69e845479fa764ae48c047fc90c9b70f0e8b8b24e0",
+      "answeredAt": "2026-12-01T01:00:08.987Z"
+    },
+    {
+      "conflictId": "impacto:repaginacao-visual",
+      "choice": "prosseguir",
+      "answer": "Remapear para o React (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-043 da migracao-react: remapear o campo Arquivos das tarefas antigas para os arquivos React, com o tasks.md original preservado em tasks-angular.md; o corte em si foi autorizado com \"Fazer o corte (Recomendado)\"",
+      "fingerprint": "db92f18895de2bf3bd09dedb8568abb46a8acda7ccc9e415b890ff76d439bc13",
+      "ownFingerprint": "e571cb0c826ab925b8c2a090cf5076fe479a9078de6755e9709679139375200b",
+      "conflictFingerprint": "49e532703d03147e5f5673ff19f0b95186de355ce3aa102dc72a941bc030a408",
+      "answeredAt": "2026-12-01T01:00:14.929Z"
+    },
+    {
+      "conflictId": "impacto:resumo-operacao",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71, caminho apagado nas tarefas)",
+      "fingerprint": "db92f18895de2bf3bd09dedb8568abb46a8acda7ccc9e415b890ff76d439bc13",
+      "ownFingerprint": "e571cb0c826ab925b8c2a090cf5076fe479a9078de6755e9709679139375200b",
+      "conflictFingerprint": "0de482de2fab3e808a977793a5071e2eafee66d4e4509bc3560ff6431c4f8bb0",
+      "answeredAt": "2026-12-01T01:00:20.830Z"
+    },
+    {
+      "conflictId": "impacto:situacao-cadastral",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71, caminho apagado nas tarefas)",
+      "fingerprint": "db92f18895de2bf3bd09dedb8568abb46a8acda7ccc9e415b890ff76d439bc13",
+      "ownFingerprint": "e571cb0c826ab925b8c2a090cf5076fe479a9078de6755e9709679139375200b",
+      "conflictFingerprint": "b1d521a5e1dceb8010e8b3b427a910a5f2cae5253d8de458c134449e94e9c63a",
+      "answeredAt": "2026-12-01T01:00:26.578Z"
+    },
+    {
+      "conflictId": "impacto:visibilidade-da-senha",
+      "choice": "prosseguir",
+      "answer": "Remapear para o React (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-043 da migracao-react: remapear o campo Arquivos das tarefas antigas para os arquivos React, com o tasks.md original preservado em tasks-angular.md; o corte em si foi autorizado com \"Fazer o corte (Recomendado)\"",
+      "fingerprint": "db92f18895de2bf3bd09dedb8568abb46a8acda7ccc9e415b890ff76d439bc13",
+      "ownFingerprint": "e571cb0c826ab925b8c2a090cf5076fe479a9078de6755e9709679139375200b",
+      "conflictFingerprint": "539f8af3aff3978a168c98999ca4ec749c4bcd18a5eca5f0e0e51e1311dc7465",
+      "answeredAt": "2026-12-01T01:00:32.366Z"
+    },
+    {
+      "conflictId": "stack-tailwind-rfc",
+      "choice": "prosseguir",
+      "answer": "Fazer o corte (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77): \"Fazer o corte (Recomendado)\" para a T-138; mantém a decisão prosseguir dada em 2026-11-23 (\"Reaplicar nesta e nas próximas (Recomendado)\", sessão 131b6f5a)",
+      "fingerprint": "db92f18895de2bf3bd09dedb8568abb46a8acda7ccc9e415b890ff76d439bc13",
+      "ownFingerprint": "e571cb0c826ab925b8c2a090cf5076fe479a9078de6755e9709679139375200b",
+      "conflictFingerprint": "1ca4ea2338467691cf8aba48d08e2577ffa2784a2de6fd9354307e08bdff896c",
+      "answeredAt": "2026-12-01T01:00:38.043Z"
+    },
+    {
+      "conflictId": "p003-alcance-verificacao",
+      "choice": "prosseguir",
+      "answer": "Fazer o corte (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77): \"Fazer o corte (Recomendado)\" para a T-138; mantém a decisão prosseguir dada em 2026-11-23 (\"Reaplicar nesta e nas próximas (Recomendado)\", sessão 131b6f5a)",
+      "fingerprint": "db92f18895de2bf3bd09dedb8568abb46a8acda7ccc9e415b890ff76d439bc13",
+      "ownFingerprint": "e571cb0c826ab925b8c2a090cf5076fe479a9078de6755e9709679139375200b",
+      "conflictFingerprint": "3f0b13974046fa122ee16e7453805b6ebefdb34a8783733c8c6b5fe7147964fb",
+      "answeredAt": "2026-12-01T01:00:43.685Z"
+    },
+    {
+      "conflictId": "ac024-servidor-angular",
+      "choice": "prosseguir",
+      "answer": "Fazer o corte (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77): \"Fazer o corte (Recomendado)\" para a T-138; mantém a decisão prosseguir dada em 2026-11-23 (\"Reaplicar nesta e nas próximas (Recomendado)\", sessão 131b6f5a)",
+      "fingerprint": "db92f18895de2bf3bd09dedb8568abb46a8acda7ccc9e415b890ff76d439bc13",
+      "ownFingerprint": "e571cb0c826ab925b8c2a090cf5076fe479a9078de6755e9709679139375200b",
+      "conflictFingerprint": "eee03edb6eb5033674b2e7a9bc96704b2bc502b8eb785e283bf3ecaf5670e772",
+      "answeredAt": "2026-12-01T01:00:49.261Z"
+    },
+    {
+      "conflictId": "correcao-bugs-angular",
+      "choice": "prosseguir",
+      "answer": "Fazer o corte (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77): \"Fazer o corte (Recomendado)\" para a T-138; mantém a decisão prosseguir dada em 2026-11-23 (\"Reaplicar nesta e nas próximas (Recomendado)\", sessão 131b6f5a)",
+      "fingerprint": "db92f18895de2bf3bd09dedb8568abb46a8acda7ccc9e415b890ff76d439bc13",
+      "ownFingerprint": "e571cb0c826ab925b8c2a090cf5076fe479a9078de6755e9709679139375200b",
+      "conflictFingerprint": "750158efd52c5da665e656f486cb08f637a003167a9ded75875f67a9ae43968d",
+      "answeredAt": "2026-12-01T01:00:54.841Z"
+    },
+    {
+      "conflictId": "p002-p004-alcance-verificacao",
+      "choice": "prosseguir",
+      "answer": "Estender ao React (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-041 da migracao-react: constituição v1.4.0",
+      "fingerprint": "db92f18895de2bf3bd09dedb8568abb46a8acda7ccc9e415b890ff76d439bc13",
+      "ownFingerprint": "e571cb0c826ab925b8c2a090cf5076fe479a9078de6755e9709679139375200b",
+      "conflictFingerprint": "64856843c9c0c8706b2d1cdf0ba6eb5df04b38c74981117452f28e0277c373b6",
+      "answeredAt": "2026-12-01T01:01:00.488Z"
+    },
+    {
+      "conflictId": "orcamento-bundle-tdd",
+      "choice": "prosseguir",
+      "answer": "Aceitar e fixar novo teto (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-042 da migracao-react: design-v2.md",
+      "fingerprint": "db92f18895de2bf3bd09dedb8568abb46a8acda7ccc9e415b890ff76d439bc13",
+      "ownFingerprint": "e571cb0c826ab925b8c2a090cf5076fe479a9078de6755e9709679139375200b",
+      "conflictFingerprint": "860f1b39bf4420332e46f83f84c0ee07df36dc45f3eaf295a72f83ba2a30042f",
+      "answeredAt": "2026-12-01T01:01:06.205Z"
+    },
+    {
+      "conflictId": "remapeamento-tarefas-antigas",
+      "choice": "prosseguir",
+      "answer": "Remapear para o React (Recomendado)",
+      "source": "AskUserQuestion respondida por Lucas no Claude Code em 2026-11-24 (sessão 7800ca77), Q-043 da migracao-react: remapear o campo Arquivos das tarefas antigas para os arquivos React, com o tasks.md original preservado em tasks-angular.md; o corte em si foi autorizado com \"Fazer o corte (Recomendado)\"",
+      "fingerprint": "db92f18895de2bf3bd09dedb8568abb46a8acda7ccc9e415b890ff76d439bc13",
+      "ownFingerprint": "e571cb0c826ab925b8c2a090cf5076fe479a9078de6755e9709679139375200b",
+      "conflictFingerprint": "8b0d5fb9bad5ad60b652e705affc75dd90ccb0de3f7e8e5bfb4fd7cc8c9e3462",
+      "answeredAt": "2026-12-01T01:01:11.944Z"
+    },
+    {
+      "conflictId": "impacto:composicao-legenda",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (triagem de suposições #75)",
+      "fingerprint": "db92f18895de2bf3bd09dedb8568abb46a8acda7ccc9e415b890ff76d439bc13",
+      "ownFingerprint": "e571cb0c826ab925b8c2a090cf5076fe479a9078de6755e9709679139375200b",
+      "conflictFingerprint": "d91bdb3070c588c1169bc31dd20b20d693000146643089e78fe5cca9b2973af0",
+      "answeredAt": "2026-12-01T01:01:55.216Z"
     }
   ]
 }

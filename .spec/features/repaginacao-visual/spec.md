@@ -218,11 +218,10 @@ produto seja agradável e não pareça um formulário administrativo.
 
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
-| ASM-067 | Substituir os botões do Angular Material por um botão próprio do produto não quebra o comportamento de formulário e de diálogo que hoje depende do Material | aberta | — |
-| ASM-068 | Um mapa de blocos desenhado à mão em SVG (divisão recursiva por faixas) atende no volume de ativos de uma carteira típica, sem biblioteca | aberta | — |
-| ASM-069 | O piso de 360px não exige reescrever a tabela: rolagem contida no bloco basta para as colunas largas | aberta | — |
-| ASM-070 | Os dois erros que o motor de UI acusa hoje (`A03` em botao-icone, `A01` em monograma) são falso-positivo de binding dinâmico do Angular (`[attr.aria-label]`, `[alt]`) e cabem em exceção declarada, não em correção de código | aberta | — |
-
+| ASM-067 | Substituir os botões do Angular Material por um botão próprio do produto não quebra o comportamento de formulário e de diálogo que hoje depende do Material | invalidada | Obsoleta: era da stack Angular; o Angular Material saiu na migração e o botão único é `src/components/ui/botao.tsx` (AC-266) (triagem #75, 30/11/2026) |
+| ASM-068 | Um mapa de blocos desenhado à mão em SVG (divisão recursiva por faixas) atende no volume de ativos de uma carteira típica, sem biblioteca | confirmada | O mapa de blocos é `blocos-do-mapa.ts`, sem biblioteca, provado por `blocos-do-mapa.spec.ts` (triagem #75, 30/11/2026) |
+| ASM-069 | O piso de 360px não exige reescrever a tabela: rolagem contida no bloco basta para as colunas largas | confirmada | A tabela rola dentro do próprio bloco (`tabela.css`, `overflow-x: auto`), provado pelo AC-272 (triagem #75, 30/11/2026) |
+| ASM-070 | Os dois erros que o motor de UI acusa hoje (`A03` em botao-icone, `A01` em monograma) são falso-positivo de binding dinâmico do Angular (`[attr.aria-label]`, `[alt]`) e cabem em exceção declarada, não em correção de código | invalidada | Obsoleta: era falso-positivo do binding do Angular; o React passa `aria-label` e `alt` direto, e o `onp-ui-ux validate` roda limpo no CI (triagem #75, 30/11/2026) |
 ## Perguntas em aberto
 
 | ID | Pergunta | Status | Resposta |

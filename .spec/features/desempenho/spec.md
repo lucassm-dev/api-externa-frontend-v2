@@ -249,7 +249,7 @@ para saber o que fazer para a tela passar a valer alguma coisa.
 | ASM-046 | Uma página larga do catálogo (200 itens) cobre o catálogo do investidor típico deste produto, como já se assume no extrato e na varredura de carteiras (ADR-010) | confirmada | Confirmado pelo dono do produto: mesmo critério já adotado em `MOVIMENTACOES_BUSCADAS` e `CARTEIRAS_POR_VARREDURA` |
 | ASM-047 | `consolidado.valorDeMercado` já vem convertido em real, e é ele o número contra o qual a soma das fatias é conferida | confirmada | ADR-004: todo total consolidado é apresentado em moeda única, com taxa e horário à vista |
 | ASM-048 | Ticker ausente do catálogo tem moeda desconhecida e entra na composição pelo valor bruto, sem conversão — o que faz a soma divergir e dispara a ressalva de AC-195, em vez de converter no escuro | confirmada | Decisão do dono do produto: divergência acima de 0,5% vira ressalva junto do gráfico, com o gráfico ainda visível |
-| ASM-049 | `lucro-realizado.total` e `porTicker` já vêm em real, como o consolidado, e não precisam de conversão | aberta | — |
+| ASM-049 | `lucro-realizado.total` e `porTicker` já vêm em real, como o consolidado, e não precisam de conversão | confirmada | `lucroRealizado` soma `lucroRealizadoBrl`, que `PosicaoService` grava como resultado × taxa da operação (triagem #75, 30/11/2026) |
 | ASM-050 | O limite de defasagem da tela é o mesmo de todo o produto (`LIMITE_DEFASAGEM_MINUTOS`, 15 minutos, ADR-005) | confirmada | Reuso de `core/dados/idade-dado`, já em vigor em carteiras e painel |
 
 ## Perguntas em aberto

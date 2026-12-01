@@ -108,10 +108,9 @@ tabela caiba na tela e eu não perca o contexto.
 
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
-| ASM-058 | Ordenar só a página exibida atende o investidor no volume atual, já que a página tem dezenas e não milhares de itens | aberta | — |
-| ASM-059 | `@tanstack/angular-table` v9 integra com signals sem camada de adaptação própria | aberta | — |
-| ASM-060 | Trocar botões de texto por ícones não prejudica quem já usa o produto, dado que o nome acessível descreve a ação | aberta | — |
-
+| ASM-058 | Ordenar só a página exibida atende o investidor no volume atual, já que a página tem dezenas e não milhares de itens | confirmada | Manter a ordenação só da página exibida (Lucas, 30/11/2026, triagem #75) |
+| ASM-059 | `@tanstack/angular-table` v9 integra com signals sem camada de adaptação própria | invalidada | Obsoleta: era da stack Angular; a tabela do React é `src/components/ui/tabela.tsx`, sem `@tanstack/angular-table` (triagem #75, 30/11/2026) |
+| ASM-060 | Trocar botões de texto por ícones não prejudica quem já usa o produto, dado que o nome acessível descreve a ação | confirmada | Manter os botões só de ícone, com nome acessível e dica (Lucas, 30/11/2026, triagem #75) |
 ## Perguntas em aberto
 
 | ID | Pergunta | Status | Resposta |

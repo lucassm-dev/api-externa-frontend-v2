@@ -113,11 +113,10 @@ Decisão do cliente em 2026-11-23: "quero que corriga os bugs que achou em angul
 
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
-| ASM-073 | O AC-024 cita "o servidor de desenvolvimento do Angular" porque era a stack da época. O comportamento exigido (a API na mesma origem, encaminhada a `localhost:8080`) passa a ser provado pelo proxy do Vite, sem reescrever a spec da fundação | aberta | — |
-| ASM-074 | Os testes que hoje leem SCSS para provar estrutura de CSS (rolagem contida, botão-ícone, esqueleto, barra de cotações, tokens) provam o mesmo critério lendo as classes Tailwind e o CSS de tokens do React. A asserção muda de forma, não de exigência | aberta | — |
-| ASM-075 | "As bibliotecas que te passei" significa as gratuitas da lista. Cada componente é conferido de novo na instalação (registro shadcn e código copiado), e o que não servir fica registrado na pesquisa | aberta | — |
-| ASM-076 | Deixar "mais bonito" não inclui mudar o layout da casca (topo para barra lateral) nem acrescentar animação de celebração | aberta | — |
-
+| ASM-073 | O AC-024 cita "o servidor de desenvolvimento do Angular" porque era a stack da época. O comportamento exigido (a API na mesma origem, encaminhada a `localhost:8080`) passa a ser provado pelo proxy do Vite, sem reescrever a spec da fundação | confirmada | `proxy.config.ts` encaminha a API a `localhost:8080` na mesma origem, provado por `src/app.spec.ts` (AC-024) (triagem #75, 30/11/2026) |
+| ASM-074 | Os testes que hoje leem SCSS para provar estrutura de CSS (rolagem contida, botão-ícone, esqueleto, barra de cotações, tokens) provam o mesmo critério lendo as classes Tailwind e o CSS de tokens do React. A asserção muda de forma, não de exigência | confirmada | Os testes de estrutura leem classes Tailwind e `tokens.css` (ex.: `tabela.spec.tsx`, `estrutura.spec.tsx`) (triagem #75, 30/11/2026) |
+| ASM-075 | "As bibliotecas que te passei" significa as gratuitas da lista. Cada componente é conferido de novo na instalação (registro shadcn e código copiado), e o que não servir fica registrado na pesquisa | confirmada | O kit usa só bibliotecas gratuitas (shadcn/Radix, lucide-react, sonner, motion) (triagem #75, 30/11/2026) |
+| ASM-076 | Deixar "mais bonito" não inclui mudar o layout da casca (topo para barra lateral) nem acrescentar animação de celebração | confirmada | A casca manteve o topo; as repaginações seguintes, aprovadas pelo Lucas, não pediram barra lateral nem animação de celebração (triagem #75, 30/11/2026) |
 ## Perguntas em aberto
 
 | ID | Pergunta | Status | Resposta |

@@ -109,10 +109,9 @@ símbolo visual, para que eu localize o que me interessa sem ler linha por linha
 
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
-| ASM-055 | A barra tem poucos itens (5 a 8), então duplicar a lista uma vez basta para o loop parecer contínuo | aberta | — |
-| ASM-056 | Parar a rolagem no `:hover` é suficiente para leitura confortável, sem precisar de botão de pausa explícito | aberta | — |
-| ASM-057 | As primitivas da `fundacao-visual` (cartão, selo, monograma, estado vazio) cobrem o painel sem ajuste | aberta | — |
-
+| ASM-055 | A barra tem poucos itens (5 a 8), então duplicar a lista uma vez basta para o loop parecer contínuo | confirmada | `marquee.tsx` duplica a lista uma vez, com a cópia `aria-hidden` (triagem #75, 30/11/2026) |
+| ASM-056 | Parar a rolagem no `:hover` é suficiente para leitura confortável, sem precisar de botão de pausa explícito | invalidada | Parar no hover não basta para teclado e toque (WCAG 2.2.2); a barra ganha um botão de pausar (Lucas, 30/11/2026, triagem #75; issue #76) |
+| ASM-057 | As primitivas da `fundacao-visual` (cartão, selo, monograma, estado vazio) cobrem o painel sem ajuste | confirmada | O painel usa `Cartao`, `Selo`, `Monograma` e `EstadoVazio` do kit (triagem #75, 30/11/2026) |
 ## Perguntas em aberto
 
 | ID | Pergunta | Status | Resposta |
