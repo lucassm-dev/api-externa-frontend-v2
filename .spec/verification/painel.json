@@ -1,7 +1,7 @@
 {
   "feature": "painel",
-  "timestamp": "2026-12-01T00:38:36.641Z",
-  "gitRev": "e6a8a1f",
+  "timestamp": "2026-12-01T01:06:06.355Z",
+  "gitRev": "95291e4",
   "command": "npm test --silent",
   "reporter": "tap",
   "exitCode": 0,
@@ -9,92 +9,92 @@
   "results": {
     "AC-048": {
       "status": "pass",
-      "testName": "src/layout/casca.spec.tsx > Navegação do shell > @spec:AC-048 sair fica na própria barra, fora de qualquer menu suspenso # time=7.48ms",
+      "testName": "src/layout/casca.spec.tsx > Navegação do shell > @spec:AC-048 sair fica na própria barra, fora de qualquer menu suspenso # time=16.90ms",
       "method": "tap"
     },
     "AC-049": {
       "status": "pass",
-      "testName": "src/layout/casca.spec.tsx > Navegação do shell > @spec:AC-049 a alternância de tema muda o tema e a escolha sobrevive à visita # time=12.19ms",
+      "testName": "src/layout/casca.spec.tsx > Navegação do shell > @spec:AC-049 a alternância de tema muda o tema e a escolha sobrevive à visita # time=15.03ms",
       "method": "tap"
     },
     "AC-050": {
       "status": "pass",
-      "testName": "src/features/painel/painel.service.spec.ts > Leituras do painel > @spec:AC-050 a barra de mercado vem inteira, com itens, horário e avisos # time=6.17ms",
+      "testName": "src/features/painel/painel.service.spec.ts > Leituras do painel > @spec:AC-050 a barra de mercado vem inteira, com itens, horário e avisos # time=7.75ms",
       "method": "tap"
     },
     "AC-051": {
       "status": "pass",
-      "testName": "src/features/painel/painel.service.spec.ts > Leituras do painel > @spec:AC-051 a barra fora do ar vira ausência de barra, não erro propagado # time=1.63ms",
+      "testName": "src/features/painel/painel.service.spec.ts > Leituras do painel > @spec:AC-051 a barra fora do ar vira ausência de barra, não erro propagado # time=1.83ms",
       "method": "tap"
     },
     "AC-052": {
       "status": "pass",
-      "testName": "src/features/painel/blocos/barra-mercado.spec.tsx > Barra de mercado > @spec:AC-052 o que faltou vira aviso, e nada na barra é apresentado como erro # time=26.60ms",
+      "testName": "src/features/painel/blocos/barra-mercado.spec.tsx > Barra de mercado > @spec:AC-052 o que faltou vira aviso, e nada na barra é apresentado como erro # time=25.49ms",
       "method": "tap"
     },
     "AC-053": {
       "status": "pass",
-      "testName": "src/features/painel/painel.service.spec.ts > Leituras do painel > @spec:AC-053 o consolidado é pedido de uma carteira por vez, pelo identificador dela # time=0.75ms",
+      "testName": "src/features/painel/painel.service.spec.ts > Leituras do painel > @spec:AC-053 o consolidado é pedido de uma carteira por vez, pelo identificador dela # time=1.03ms",
       "method": "tap"
     },
     "AC-054": {
       "status": "pass",
-      "testName": "src/features/painel/carteira-preferida.spec.ts > Carteira lembrada no consolidado > @spec:AC-054 a escolha de uma visita é a carteira aberta na visita seguinte # time=1.84ms",
+      "testName": "src/features/painel/carteira-preferida.spec.ts > Carteira lembrada no consolidado > @spec:AC-054 a escolha de uma visita é a carteira aberta na visita seguinte # time=2.04ms",
       "method": "tap"
     },
     "AC-055": {
       "status": "pass",
-      "testName": "src/features/painel/blocos/consolidado.spec.tsx > Consolidado de uma carteira > @spec:AC-055 consolidado que chega sem a lista de avisos mostra os números e nenhum aviso # time=4.55ms",
+      "testName": "src/features/painel/blocos/consolidado.spec.tsx > Consolidado de uma carteira > @spec:AC-055 consolidado que chega sem a lista de avisos mostra os números e nenhum aviso # time=10.45ms",
       "method": "tap"
     },
     "AC-056": {
       "status": "pass",
-      "testName": "src/features/painel/blocos/consolidado.spec.tsx > Consolidado de uma carteira > @spec:AC-056 taxa com mais de quinze minutos ganha a marcação de dado defasado # time=6.98ms",
+      "testName": "src/features/painel/blocos/consolidado.spec.tsx > Consolidado de uma carteira > @spec:AC-056 taxa com mais de quinze minutos ganha a marcação de dado defasado # time=6.83ms",
       "method": "tap"
     },
     "AC-057": {
       "status": "pass",
-      "testName": "src/features/painel/painel.service.spec.ts > Leituras do painel > @spec:AC-057 as carteiras são pedidas ordenadas por identificador decrescente # time=1.44ms",
+      "testName": "src/features/painel/painel.service.spec.ts > Leituras do painel > @spec:AC-057 as carteiras são pedidas ordenadas por identificador decrescente # time=1.36ms",
       "method": "tap"
     },
     "AC-058": {
       "status": "pass",
-      "testName": "src/features/painel/blocos/outros-blocos.spec.tsx > Cartões das carteiras > @spec:AC-058 cada cartão traz nome, corretora e o atalho que abre aquela carteira # time=8.26ms",
+      "testName": "src/features/painel/blocos/outros-blocos.spec.tsx > Cartões das carteiras > @spec:AC-058 cada cartão traz nome, corretora e o atalho que abre aquela carteira # time=9.18ms",
       "method": "tap"
     },
     "AC-059": {
       "status": "pass",
-      "testName": "src/features/painel/painel.service.spec.ts > Leituras do painel > @spec:AC-059 o painel pede cinco movimentações e nunca exibe mais que isso # time=1.51ms",
+      "testName": "src/features/painel/painel.service.spec.ts > Leituras do painel > @spec:AC-059 o painel pede cinco movimentações e nunca exibe mais que isso # time=3.00ms",
       "method": "tap"
     },
     "AC-060": {
       "status": "pass",
-      "testName": "src/features/painel/painel.service.spec.ts > Leituras do painel > @spec:AC-060 a sonda do catálogo pergunta se existe alguma corretora, sem trazer a lista # time=0.82ms",
+      "testName": "src/features/painel/painel.service.spec.ts > Leituras do painel > @spec:AC-060 a sonda do catálogo pergunta se existe alguma corretora, sem trazer a lista # time=0.80ms",
       "method": "tap"
     },
     "AC-061": {
       "status": "pass",
-      "testName": "src/features/painel/proximo-passo.spec.ts > O próximo passo único do painel > @spec:AC-061 com corretora no catálogo e sem carteira, o passo é criar carteira # time=0.33ms",
+      "testName": "src/features/painel/proximo-passo.spec.ts > O próximo passo único do painel > @spec:AC-061 com corretora no catálogo e sem carteira, o passo é criar carteira # time=0.17ms",
       "method": "tap"
     },
     "AC-062": {
       "status": "pass",
-      "testName": "src/features/painel/proximo-passo.spec.ts > O próximo passo único do painel > @spec:AC-062 com carteira e sem operação, o passo é registrar a primeira compra # time=0.29ms",
+      "testName": "src/features/painel/proximo-passo.spec.ts > O próximo passo único do painel > @spec:AC-062 com carteira e sem operação, o passo é registrar a primeira compra # time=0.15ms",
       "method": "tap"
     },
     "AC-063": {
       "status": "pass",
-      "testName": "src/features/painel/painel.spec.tsx > Painel inicial > @spec:AC-063 com corretora, carteira e operação o painel mostra consolidado, carteiras e movimentações, sem convite # time=111.28ms",
+      "testName": "src/features/painel/painel.spec.tsx > Painel inicial > @spec:AC-063 com corretora, carteira e operação o painel mostra consolidado, carteiras e movimentações, sem convite # time=113.42ms",
       "method": "tap"
     },
     "AC-064": {
       "status": "pass",
-      "testName": "src/features/painel/painel.spec.tsx > Painel inicial > @spec:AC-064 com um próximo passo ativo o convite ocupa o corpo da tela e a barra de mercado continua # time=24.84ms",
+      "testName": "src/features/painel/painel.spec.tsx > Painel inicial > @spec:AC-064 com um próximo passo ativo o convite ocupa o corpo da tela e a barra de mercado continua # time=48.68ms",
       "method": "tap"
     },
     "AC-065": {
       "status": "pass",
-      "testName": "src/features/painel/painel.spec.tsx > Painel inicial > @spec:AC-065 enquanto as leituras não voltam a tela mostra esqueleto dos blocos, nunca um indicador de tela inteira # time=53.45ms",
+      "testName": "src/features/painel/painel.spec.tsx > Painel inicial > @spec:AC-065 enquanto as leituras não voltam a tela mostra esqueleto dos blocos, nunca um indicador de tela inteira # time=31.24ms",
       "method": "tap"
     }
   },

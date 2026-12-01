@@ -1,7 +1,7 @@
 {
   "feature": "filtros-extrato",
-  "timestamp": "2026-12-01T00:37:05.519Z",
-  "gitRev": "e6a8a1f",
+  "timestamp": "2026-12-01T01:04:31.819Z",
+  "gitRev": "95291e4",
   "command": "npm test --silent",
   "reporter": "tap",
   "exitCode": 0,
@@ -9,12 +9,12 @@
   "results": {
     "AC-341": {
       "status": "pass",
-      "testName": "src/features/operacoes/filtros-extrato.spec.tsx > Recortar o extrato > @spec:AC-341 sem filtro, a leitura leva só page e size # time=133.74ms",
+      "testName": "src/features/operacoes/filtros-extrato.spec.tsx > Recortar o extrato > @spec:AC-341 sem filtro, a leitura leva só page e size # time=141.41ms",
       "method": "tap"
     },
     "AC-345": {
       "status": "pass",
-      "testName": "src/features/operacoes/filtros-extrato.spec.tsx > Recortar o extrato > @spec:AC-345 o link do detalhe da carteira preenche o formulário e não filtra o extrato # time=37.24ms",
+      "testName": "src/features/operacoes/filtros-extrato.spec.tsx > Recortar o extrato > @spec:AC-345 o link do detalhe da carteira preenche o formulário e não filtra o extrato # time=22.45ms",
       "method": "tap"
     }
   },

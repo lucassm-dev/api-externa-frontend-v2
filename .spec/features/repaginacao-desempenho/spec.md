@@ -93,10 +93,9 @@ para que eu leia o resultado antes dos detalhes.
 
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
-| ASM-064 | A rosca desenhada à mão em SVG (trigonometria de setores) atende sem biblioteca, no volume de ativos de uma carteira típica | aberta | — |
-| ASM-065 | Com muitos ativos, agrupar a cauda em "demais" usando `--cor-serie-resto` mantém a rosca legível | aberta | — |
-| ASM-066 | O destaque cruzado por ponteiro basta, sem exigir equivalente por teclado, por ser reforço visual de dado já disponível em texto | aberta | — |
-
+| ASM-064 | A rosca desenhada à mão em SVG (trigonometria de setores) atende sem biblioteca, no volume de ativos de uma carteira típica | confirmada | A rosca é `setores-da-rosca.ts`, em SVG à mão, provada por `setores-da-rosca.spec.ts` (triagem #75, 30/11/2026) |
+| ASM-065 | Com muitos ativos, agrupar a cauda em "demais" usando `--cor-serie-resto` mantém a rosca legível | confirmada | `agruparCauda` junta do nono ativo em diante em "demais", provado pelo AC-259 (triagem #75, 30/11/2026) |
+| ASM-066 | O destaque cruzado por ponteiro basta, sem exigir equivalente por teclado, por ser reforço visual de dado já disponível em texto | confirmada | Manter o destaque cruzado só no ponteiro: o dado já está em texto na legenda (Lucas, 30/11/2026, triagem #75) |
 ## Perguntas em aberto
 
 | ID | Pergunta | Status | Resposta |

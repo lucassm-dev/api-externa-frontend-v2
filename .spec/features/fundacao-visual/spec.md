@@ -219,11 +219,10 @@ espera de mim, para que eu preencha o formulário sem adivinhar.
 
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
-| ASM-051 | `pipes/initials` do `ngx-oneforall` gera o monograma a partir do ticker sem adaptação | aberta | — |
-| ASM-052 | `@lucide/angular` mantém o bundle dentro do orçamento inicial (500 kB de aviso) por importar um componente por ícone | aberta | — |
-| ASM-053 | Os valores escolhidos para `--cor-sucesso-*` e `--cor-barra-mercado-*` passam em 4.5:1 nos dois temas sem precisar mexer nos tokens já existentes | aberta | — |
-| ASM-054 | As primitivas cobrem as quatro features seguintes sem precisar de uma sexta primitiva | aberta | — |
-
+| ASM-051 | `pipes/initials` do `ngx-oneforall` gera o monograma a partir do ticker sem adaptação | invalidada | Obsoleta: era da stack Angular; no React o monograma é `src/shared/monograma.tsx`, com o logo da brapi e as iniciais de reserva (triagem #75, 30/11/2026) |
+| ASM-052 | `@lucide/angular` mantém o bundle dentro do orçamento inicial (500 kB de aviso) por importar um componente por ícone | invalidada | Obsoleta: era da stack Angular; o React usa `lucide-react`, e o bundle inicial está em 447 kB, dentro do teto de 480 kB (`scripts/orcamento-bundle.mjs`) (triagem #75, 30/11/2026) |
+| ASM-053 | Os valores escolhidos para `--cor-sucesso-*` e `--cor-barra-mercado-*` passam em 4.5:1 nos dois temas sem precisar mexer nos tokens já existentes | confirmada | Medido nos tokens: `--cor-sucesso-texto` passa de 6.9:1 e `--cor-barra-mercado-texto` de 17:1 sobre os fundos deles, nos dois temas (triagem #75, 30/11/2026) |
+| ASM-054 | As primitivas cobrem as quatro features seguintes sem precisar de uma sexta primitiva | confirmada | As features seguintes foram feitas com o kit de `src/components/ui` e `src/shared`, que cresceu por decisão de cada spec, não por falta das primitivas (triagem #75, 30/11/2026) |
 ## Perguntas em aberto
 
 | ID | Pergunta | Status | Resposta |

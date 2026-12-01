@@ -274,12 +274,11 @@ Como investidor que registrou uma operação que não aconteceu, quero removê-l
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
 | ASM-038 | `GET /operacoes` devolve, em cada item de venda, `lucroRealizado` e `precoMedioCompraNoMomento` como no retorno do registro. A tela trata os dois como opcionais: ausentes, o campo some da linha, nunca vira traço nem zero (ADR-006) | confirmada | Decisão do dono do produto: assumir que vem e degradar se faltar |
-| ASM-039 | `PUT /operacoes/{id}` devolve a operação atualizada no mesmo formato do registro, incluindo `avisos` — que a tela apresenta como aviso, igual ao registro | aberta | — |
+| ASM-039 | `PUT /operacoes/{id}` devolve a operação atualizada no mesmo formato do registro, incluindo `avisos` — que a tela apresenta como aviso, igual ao registro | confirmada | `OperacaoResource.editar` devolve o `OperacaoResponseDTO` com `avisos` (no PUT, só o aviso de preço manual distante da cotação) (triagem #75, 30/11/2026) |
 | ASM-040 | Não existe endpoint de consulta de preço para operação. A estimativa exibida antes de confirmar sai da última cotação conhecida da ação (`cotacaoAtual` do catálogo na compra, da posição na venda), sempre com o horário dela | confirmada | Levantado com o dono do produto no enunciado do passo 7 |
-| ASM-041 | O extrato traz `carteiraId`, e o nome da carteira sai do cruzamento com a listagem de carteiras já carregada. Carteira que não estiver na listagem aparece pelo identificador, nunca em branco | aberta | — |
-| ASM-042 | `GET /carteiras/{id}/posicoes` é a única fonte da quantidade disponível para venda; a posição lida ao escolher a carteira vale até a carteira mudar. O servidor continua sendo a autoridade — OPE-004 é tratado quando chega | aberta | — |
-| ASM-043 | Registrar operação não devolve o nome da empresa nem a moeda da carteira além do campo `moeda` da própria operação; a apresentação usa o que a resposta traz | aberta | — |
-
+| ASM-041 | O extrato traz `carteiraId`, e o nome da carteira sai do cruzamento com a listagem de carteiras já carregada. Carteira que não estiver na listagem aparece pelo identificador, nunca em branco | confirmada | O extrato traz só `carteiraId`; o nome sai do cruzamento com `GET /carteiras` (triagem #75, 30/11/2026) |
+| ASM-042 | `GET /carteiras/{id}/posicoes` é a única fonte da quantidade disponível para venda; a posição lida ao escolher a carteira vale até a carteira mudar. O servidor continua sendo a autoridade — OPE-004 é tratado quando chega | confirmada | `posicoes` devolve a quantidade de cada ação; `OperacaoService.vender` recusa com OPE-004 o que passar dela (triagem #75, 30/11/2026) |
+| ASM-043 | Registrar operação não devolve o nome da empresa nem a moeda da carteira além do campo `moeda` da própria operação; a apresentação usa o que a resposta traz | confirmada | A resposta do registro traz `moeda` (a da ação) e não traz nome da empresa (triagem #75, 30/11/2026) |
 ## Perguntas em aberto
 
 | ID | Pergunta | Status | Resposta |

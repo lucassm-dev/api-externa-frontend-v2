@@ -242,14 +242,13 @@ bloqueio quando ela estiver em uso.
 
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
-| ASM-031 | `GET /carteiras?page=0&size=1` devolve só as carteiras ativas do investidor logado, e `totalElements > 0` basta para saber que ele tem carteira | aberta | — |
-| ASM-032 | O corpo do erro ACA-002 não traz o identificador da ação existente; a tela a obtém consultando `GET /acoes/ticker/{ticker}` logo depois da recusa (mesmo padrão de COR-002 em corretoras) | aberta | — |
-| ASM-033 | `GET /acoes/ticker/{ticker}` aceita o ticker em caixa alta e sem espaços; a tela normaliza antes de consultar e de cadastrar | aberta | — |
-| ASM-034 | `PUT /acoes/{id}/atualizar-cotacao` devolve a ação inteira, com `cotacaoAtual` e `dataHoraCotacao` — é a comparação com os valores anteriores que distingue "preço novo" de "cache ainda válido" | aberta | — |
-| ASM-035 | EXT-009 e EXT-010 chegam à atualização de cotação no contrato de erro padrão (resposta de erro), e não como corpo de sucesso com aviso — na compra e na venda eles chegam como aviso, mas ali a operação aconteceu (PRD-009) | aberta | — |
-| ASM-036 | `DELETE /acoes/{ticker}` responde sem corpo quando aceita, e ACA-003 chega no contrato de erro padrão | aberta | — |
-| ASM-037 | `dataHoraCotacao` chega como instante ISO, formatável pelo utilitário de hora da fundação, e a moeda da ação é `BRL` ou `USD` conforme o mercado | aberta | — |
-
+| ASM-031 | `GET /carteiras?page=0&size=1` devolve só as carteiras ativas do investidor logado, e `totalElements > 0` basta para saber que ele tem carteira | invalidada | Obsoleta: era o pré-requisito de carteira para cadastrar ação; a ação entra pela busca, sem exigir carteira (ASM-078, acao-pela-busca) (triagem #75, 30/11/2026) |
+| ASM-032 | O corpo do erro ACA-002 não traz o identificador da ação existente; a tela a obtém consultando `GET /acoes/ticker/{ticker}` logo depois da recusa (mesmo padrão de COR-002 em corretoras) | invalidada | Obsoleta: o backend não emite mais ACA-002 e não existe cadastro de ação (commit 646d2e0, spec-21) (triagem #75, 30/11/2026) |
+| ASM-033 | `GET /acoes/ticker/{ticker}` aceita o ticker em caixa alta e sem espaços; a tela normaliza antes de consultar e de cadastrar | confirmada | `AcaoService.buscarPorTicker` faz `toUpperCase().trim()` antes de consultar; a tela normaliza também os espaços internos (triagem #75, 30/11/2026) |
+| ASM-034 | `PUT /acoes/{id}/atualizar-cotacao` devolve a ação inteira, com `cotacaoAtual` e `dataHoraCotacao` — é a comparação com os valores anteriores que distingue "preço novo" de "cache ainda válido" | confirmada | `AcaoResource.atualizarCotacao` devolve o `AcaoResponseDTO` inteiro, sem sinal de cache; a comparação com os valores anteriores é o que distingue (`desfecho-cotacao.ts`) (triagem #75, 30/11/2026) |
+| ASM-035 | EXT-009 e EXT-010 chegam à atualização de cotação no contrato de erro padrão (resposta de erro), e não como corpo de sucesso com aviso — na compra e na venda eles chegam como aviso, mas ali a operação aconteceu (PRD-009) | invalidada | Só o EXT-009 chega como erro (429). Com a fonte fora do ar, `AcaoService.atualizarCotacao` devolve 200 com a última cotação, sem aviso: na tela isso aparece como "continua atual", e o AC-140 só dispara se o backend passar a responder EXT-010 nessa rota (triagem #75, 30/11/2026) |
+| ASM-036 | `DELETE /acoes/{ticker}` responde sem corpo quando aceita, e ACA-003 chega no contrato de erro padrão | invalidada | Obsoleta: `DELETE /acoes/{ticker}` e ACA-003 saíram do backend (commit 646d2e0) (triagem #75, 30/11/2026) |
+| ASM-037 | `dataHoraCotacao` chega como instante ISO, formatável pelo utilitário de hora da fundação, e a moeda da ação é `BRL` ou `USD` conforme o mercado | invalidada | A moeda confere (`BRL`/`USD` pelo mercado), mas `dataHoraCotacao` é `LocalDateTime` sem fuso ("2026-11-20T10:00:00"), no horário de Brasília (#61 do backend); o navegador a lê como hora local, o que bate para quem está no Brasil (triagem #75, 30/11/2026) |
 ## Perguntas em aberto
 
 | ID | Pergunta | Status | Resposta |

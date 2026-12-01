@@ -1,7 +1,7 @@
 {
   "feature": "resumo-operacao",
-  "timestamp": "2026-12-01T00:40:00.329Z",
-  "gitRev": "e6a8a1f",
+  "timestamp": "2026-12-01T01:07:36.825Z",
+  "gitRev": "95291e4",
   "command": "npm test --silent",
   "reporter": "tap",
   "exitCode": 0,
@@ -9,22 +9,22 @@
   "results": {
     "AC-402": {
       "status": "pass",
-      "testName": "src/features/operacoes/operacoes.spec.tsx > Resumo ao vivo da operação > @spec:AC-402 sem carteira e ação, o cartão ao lado diz o que vai aparecer # time=17.45ms",
+      "testName": "src/features/operacoes/operacoes.spec.tsx > Resumo ao vivo da operação > @spec:AC-402 sem carteira e ação, o cartão ao lado diz o que vai aparecer # time=33.56ms",
       "method": "tap"
     },
     "AC-403": {
       "status": "pass",
-      "testName": "src/features/operacoes/operacoes.spec.tsx > Resumo ao vivo da operação > @spec:AC-403 a ação escolhida aparece com logo, nome e cotação com horário # time=27.92ms",
+      "testName": "src/features/operacoes/operacoes.spec.tsx > Resumo ao vivo da operação > @spec:AC-403 a ação escolhida aparece com logo, nome e cotação com horário # time=39.00ms",
       "method": "tap"
     },
     "AC-404": {
       "status": "pass",
-      "testName": "src/features/operacoes/operacoes.spec.tsx > Resumo ao vivo da operação > @spec:AC-404 mostra a posição na carteira; na venda, como disponível; sem posição, diz que não tem # time=68.38ms",
+      "testName": "src/features/operacoes/operacoes.spec.tsx > Resumo ao vivo da operação > @spec:AC-404 mostra a posição na carteira; na venda, como disponível; sem posição, diz que não tem # time=53.89ms",
       "method": "tap"
     },
     "AC-405": {
       "status": "pass",
-      "testName": "src/features/operacoes/operacoes.spec.tsx > Resumo ao vivo da operação > @spec:AC-405 depois de registrar o comprovante ocupa o lugar do resumo; mexer no formulário traz o resumo de volta # time=56.58ms",
+      "testName": "src/features/operacoes/operacoes.spec.tsx > Resumo ao vivo da operação > @spec:AC-405 depois de registrar o comprovante ocupa o lugar do resumo; mexer no formulário traz o resumo de volta # time=44.95ms",
       "method": "tap"
     }
   },

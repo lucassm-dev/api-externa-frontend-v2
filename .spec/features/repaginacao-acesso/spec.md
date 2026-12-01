@@ -102,10 +102,9 @@ para que eu não clique duas vezes nem fique sem resposta.
 
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
-| ASM-061 | A região de marca pode ser decorativa, sem conteúdo que o visitante precise ler para concluir a tarefa | aberta | — |
-| ASM-062 | Focar o primeiro campo ao abrir não atrapalha leitores de tela, por ser tela de tarefa única | aberta | — |
-| ASM-063 | O medidor de senha pode derivar da política existente em `validadores.ts` sem duplicar a regra | aberta | — |
-
+| ASM-061 | A região de marca pode ser decorativa, sem conteúdo que o visitante precise ler para concluir a tarefa | confirmada | A região de marca do acesso é `aria-hidden`, provado em `moldura-e-forca.spec.tsx` (triagem #75, 30/11/2026) |
+| ASM-062 | Focar o primeiro campo ao abrir não atrapalha leitores de tela, por ser tela de tarefa única | confirmada | Cadastro e esqueci a senha focam o primeiro campo (`autoFocus`), cada tela com uma tarefa só (triagem #75, 30/11/2026) |
+| ASM-063 | O medidor de senha pode derivar da política existente em `validadores.ts` sem duplicar a regra | confirmada | `forca-da-senha.tsx` usa `validarSenha` de `validadores.ts`, sem repetir a regra (triagem #75, 30/11/2026) |
 ## Perguntas em aberto
 
 | ID | Pergunta | Status | Resposta |

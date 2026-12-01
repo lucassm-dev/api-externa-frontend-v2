@@ -58,9 +58,8 @@ de digitação em vez de tentar entrar às cegas.
 
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
-| ASM-071 | Revelar a senha sob comando explícito do próprio investidor, na tela dele, é risco aceitável — é o padrão consolidado em formulários de acesso | aberta | — |
-| ASM-072 | O botão como sufixo do `mat-form-field` não atrapalha o `errorStateMatcher` nem o medidor de força que já existem no cadastro | aberta | — |
-
+| ASM-071 | Revelar a senha sob comando explícito do próprio investidor, na tela dele, é risco aceitável — é o padrão consolidado em formulários de acesso | confirmada | A visibilidade da senha foi pedido do Lucas (spec visibilidade-da-senha) (triagem #75, 30/11/2026) |
+| ASM-072 | O botão como sufixo do `mat-form-field` não atrapalha o `errorStateMatcher` nem o medidor de força que já existem no cadastro | invalidada | Obsoleta: era da stack Angular (`mat-form-field`); no React o botão é `src/shared/visibilidade-senha.tsx`, dentro do `CampoSenha` (triagem #75, 30/11/2026) |
 ## Perguntas em aberto
 
 | ID | Pergunta | Status | Resposta |

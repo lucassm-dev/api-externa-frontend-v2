@@ -259,15 +259,14 @@ acontecer e por que às vezes não dá.
 
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
-| ASM-023 | O mercado trafega como `BR` e `US`, como o painel já consome em `GET /carteiras`, e o `POST /carteiras` aceita os mesmos valores | aberta | — |
-| ASM-024 | `POST /carteiras` devolve a carteira criada com o identificador, permitindo abrir o detalhe dela sem nova listagem | aberta | — |
+| ASM-023 | O mercado trafega como `BR` e `US`, como o painel já consome em `GET /carteiras`, e o `POST /carteiras` aceita os mesmos valores | confirmada | `CarteiraRequestDTO.mercado` e `CarteiraResponseDTO.mercado` são o enum `Mercado` (BR, US) (triagem #75, 30/11/2026) |
+| ASM-024 | `POST /carteiras` devolve a carteira criada com o identificador, permitindo abrir o detalhe dela sem nova listagem | confirmada | `CarteiraResource.criar` devolve 201 com o `CarteiraResponseDTO`, que traz o `id` (triagem #75, 30/11/2026) |
 | ASM-025 | Os valores de `GET /carteiras/{id}/posicoes` e de `lucro-realizado` chegam em real, como o consolidado (ADR-004); as respostas não trazem moeda por linha | invalidada | Falsa: `ConsultaOperacaoService.posicoes` do backend devolve preço médio, cotação e resultado na moeda da ação, sem conversão e sem campo de moeda (lido em 27/11/2026). O detalhe da carteira passou a formatar cada linha na moeda do catálogo (moeda-na-carteira, #62) |
-| ASM-026 | `lucro-realizado.porTicker` acumula o realizado por ticker da carteira, inclusive de ativos que ainda têm posição aberta — por isso o cruzamento com as posições abertas é necessário para achar os encerrados | aberta | — |
-| ASM-027 | Cada item de `GET /operacoes` traz `carteiraId`, e o envelope traz `totalElements` com o total de operações do investidor | aberta | — |
-| ASM-028 | `PATCH /carteiras/{id}` com `{ nome }` devolve a carteira atualizada e não altera nenhum outro campo | aberta | — |
-| ASM-029 | `DELETE /carteiras/{id}` responde sem corpo quando aceita, e CAR-002 chega no contrato de erro padrão | aberta | — |
-| ASM-030 | Os `avisos` do consolidado chegam como texto pronto para exibição, como o painel já assume | aberta | — |
-
+| ASM-026 | `lucro-realizado.porTicker` acumula o realizado por ticker da carteira, inclusive de ativos que ainda têm posição aberta — por isso o cruzamento com as posições abertas é necessário para achar os encerrados | confirmada | `ConsultaOperacaoService.lucroRealizado` agrupa as vendas por ticker sem filtrar posição aberta (triagem #75, 30/11/2026) |
+| ASM-027 | Cada item de `GET /operacoes` traz `carteiraId`, e o envelope traz `totalElements` com o total de operações do investidor | confirmada | `OperacaoResponseDTO.carteiraId` existe; `totalElements` é o total do investidor quando o extrato vai sem filtros, como nesta tela (com filtros, é o total do recorte) (triagem #75, 30/11/2026) |
+| ASM-028 | `PATCH /carteiras/{id}` com `{ nome }` devolve a carteira atualizada e não altera nenhum outro campo | confirmada | `CarteiraService.renomear` muda só o nome (`CarteiraRenomearDTO` tem só `nome`) e devolve a carteira (triagem #75, 30/11/2026) |
+| ASM-029 | `DELETE /carteiras/{id}` responde sem corpo quando aceita, e CAR-002 chega no contrato de erro padrão | confirmada | `CarteiraResource.excluir` devolve 204; CAR-002 sai como 422 no erro padrão (triagem #75, 30/11/2026) |
+| ASM-030 | Os `avisos` do consolidado chegam como texto pronto para exibição, como o painel já assume | confirmada | `CarteiraConsolidadaResponseDTO.avisos` é lista de texto em português pronto para exibir (triagem #75, 30/11/2026) |
 ## Perguntas em aberto
 
 | ID | Pergunta | Status | Resposta |

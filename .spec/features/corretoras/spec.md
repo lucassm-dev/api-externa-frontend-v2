@@ -208,13 +208,12 @@ vai acontecer e por que às vezes não dá.
 
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
-| ASM-017 | O corpo do erro COR-002 não traz o identificador da corretora existente; a tela a obtém consultando `GET /corretoras/cnpj/{cnpj}` logo depois da recusa | aberta | — |
-| ASM-018 | `GET /corretoras/cnpj/{cnpj}` aceita o CNPJ em dígitos puros; a tela normaliza antes de consultar | aberta | — |
-| ASM-019 | O selo de uso sai de `GET /carteiras`, que devolve só as carteiras do investidor logado e traz `corretoraId` em cada uma (como o painel já consome) | aberta | — |
-| ASM-020 | Carteira inativa não vem em `GET /carteiras`; a contagem do selo, portanto, é de carteiras ativas | aberta | — |
-| ASM-021 | `DELETE /corretoras/{id}` responde sem corpo quando aceita, e COR-004 chega no contrato de erro padrão | aberta | — |
-| ASM-022 | `dataBaseCvm` e `dataCadastro` chegam como data ISO (`AAAA-MM-DD` ou instante ISO), formatáveis pelo utilitário de data da fundação | aberta | — |
-
+| ASM-017 | O corpo do erro COR-002 não traz o identificador da corretora existente; a tela a obtém consultando `GET /corretoras/cnpj/{cnpj}` logo depois da recusa | confirmada | COR-002 sai no erro padrão, sem o id; `GET /corretoras/cnpj/{cnpj}` existe para qualquer usuário autenticado (triagem #75, 30/11/2026) |
+| ASM-018 | `GET /corretoras/cnpj/{cnpj}` aceita o CNPJ em dígitos puros; a tela normaliza antes de consultar | confirmada | `CorretoraService.buscarPorCnpj` normaliza para dígitos; a tela manda só dígitos, porque a barra do CNPJ formatado quebraria o caminho (triagem #75, 30/11/2026) |
+| ASM-019 | O selo de uso sai de `GET /carteiras`, que devolve só as carteiras do investidor logado e traz `corretoraId` em cada uma (como o painel já consome) | confirmada | `GET /carteiras` usa `findByInvestidorIdAndAtivaTrue` e traz `corretoraId` em cada carteira (triagem #75, 30/11/2026) |
+| ASM-020 | Carteira inativa não vem em `GET /carteiras`; a contagem do selo, portanto, é de carteiras ativas | confirmada | `findByInvestidorIdAndAtivaTrue` filtra `ativa = true` (triagem #75, 30/11/2026) |
+| ASM-021 | `DELETE /corretoras/{id}` responde sem corpo quando aceita, e COR-004 chega no contrato de erro padrão | confirmada | `CorretoraResource.excluir` devolve 204; COR-004 sai como 422 no erro padrão (triagem #75, 30/11/2026) |
+| ASM-022 | `dataBaseCvm` e `dataCadastro` chegam como data ISO (`AAAA-MM-DD` ou instante ISO), formatáveis pelo utilitário de data da fundação | confirmada | `dataBaseCvm` é `LocalDate` e `dataCadastro` é `LocalDateTime`, serializados em ISO pelo padrão do Spring Boot (triagem #75, 30/11/2026) |
 ## Perguntas em aberto
 
 | ID | Pergunta | Status | Resposta |
