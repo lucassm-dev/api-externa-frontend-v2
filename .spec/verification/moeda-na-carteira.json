@@ -1,25 +1,25 @@
 {
   "feature": "moeda-na-carteira",
-  "timestamp": "2026-12-01T01:29:26.525Z",
-  "gitRev": "9f402aa",
+  "timestamp": "2026-12-01T21:12:49.635Z",
+  "gitRev": "a5042d9",
   "command": "npm test --silent",
   "reporter": "tap",
   "exitCode": 0,
-  "testsParsed": 714,
+  "testsParsed": 717,
   "results": {
     "AC-391": {
       "status": "pass",
-      "testName": "src/features/carteiras/moeda-das-posicoes.spec.tsx > Moeda das posições na carteira > @spec:AC-391 posição em ação americana aparece em dólar # time=71.72ms",
+      "testName": "src/features/carteiras/moeda-das-posicoes.spec.tsx > Moeda das posições na carteira > @spec:AC-391 posição em ação americana aparece em dólar # time=56.26ms",
       "method": "tap"
     },
     "AC-392": {
       "status": "pass",
-      "testName": "src/features/carteiras/moeda-das-posicoes.spec.tsx > Moeda das posições na carteira > @spec:AC-392 posição em ação brasileira continua em real # time=11.44ms",
+      "testName": "src/features/carteiras/moeda-das-posicoes.spec.tsx > Moeda das posições na carteira > @spec:AC-392 posição em ação brasileira continua em real # time=9.16ms",
       "method": "tap"
     },
     "AC-393": {
       "status": "pass",
-      "testName": "src/features/carteiras/moeda-das-posicoes.spec.tsx > Moeda das posições na carteira > @spec:AC-393 sem saber a moeda, o valor aparece sem símbolo # time=20.39ms",
+      "testName": "src/features/carteiras/moeda-das-posicoes.spec.tsx > Moeda das posições na carteira > @spec:AC-393 sem saber a moeda, o valor aparece sem símbolo # time=10.98ms",
       "method": "tap"
     }
   },

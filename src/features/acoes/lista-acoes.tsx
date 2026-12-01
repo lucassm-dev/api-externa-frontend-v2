@@ -8,6 +8,7 @@ import { ListaSuspensa } from '@/components/ui/lista-suspensa';
 import { Paginador } from '@/components/ui/paginador';
 import { Pagina } from '@/core/api/pagina';
 import { ehErroTraduzido } from '@/core/erros/tradutor-erro';
+import { sessao } from '@/core/sessao/sessao.service';
 import { Mercado, rotuloDoMercado } from '@/features/carteiras/carteiras.model';
 import { EstadoVazio } from '@/shared/estado-vazio';
 import { Monograma } from '@/shared/monograma';
@@ -17,9 +18,10 @@ import { acoesService } from './acoes.service';
 
 /**
  * O catálogo compartilhado (ADR-002): existe uma só PETR4 no sistema inteiro, e
- * uma ação que qualquer investidor buscou serve a todos. Por isso o título é
- * "Ações", nunca "Minhas ações". Não há cadastro: buscar com o mercado inclui
- * no catálogo o ticker que ainda não está lá (ADR-015 do backend, AC-410).
+ * uma ação incluída serve a todos. Por isso o título é "Ações", nunca "Minhas
+ * ações". Não há cadastro: o ADMIN buscando com o mercado inclui no catálogo o
+ * ticker que ainda não está lá (ADR-015 do backend, AC-420); o investidor busca
+ * só no catálogo, sem mercado (AC-418).
  *
  * Sem selo de posse, ao contrário das corretoras: marcar o que o investidor tem
  * exigiria varrer as posições de todas as carteiras dele — custo despropor-
@@ -36,6 +38,7 @@ const OPCOES_DE_MERCADO = [
 
 export function ListaAcoes() {
   const navegar = useNavigate();
+  const ehAdmin = sessao.papel() === 'ADMIN';
   const [pagina, setPagina] = useState<Pagina<Acao> | null>(null);
   const [carregando, setCarregando] = useState(true);
   const [termo, setTermo] = useState('');
@@ -65,11 +68,15 @@ export function ListaAcoes() {
     setBuscando(true);
     setRecusa(null);
     try {
-      const acao = await acoesService.pesquisar(ticker, mercado);
+      const acao = await acoesService.pesquisar(ticker, ehAdmin ? mercado : undefined);
       navegar(`/acoes/${acao.ticker}`);
     } catch (falha) {
       if (!ehErroTraduzido(falha)) throw falha;
-      setRecusa(falha.mensagem);
+      setRecusa(
+        !ehAdmin && falha.codigo === 'ACA-001'
+          ? 'Esta ação ainda não está no catálogo. Só o administrador inclui ações novas.'
+          : falha.mensagem,
+      );
     } finally {
       setBuscando(false);
     }
@@ -80,8 +87,11 @@ export function ListaAcoes() {
       <h1 className="m-0 text-titulo font-bold tracking-(--entrelinha-titulo)">Ações</h1>
 
       <p data-catalogo-compartilhado className="m-0 max-w-(--largura-leitura) text-texto-fraco">
-        Este catálogo é compartilhado entre todos os investidores: cada ticker existe uma vez só no sistema. Busque pelo ticker e pelo
-        mercado: se a ação ainda não estiver aqui, ela entra na hora, com a cotação da fonte daquele mercado.
+        Este catálogo é compartilhado entre todos os investidores: cada ticker existe uma vez só no
+        sistema.{' '}
+        {ehAdmin
+          ? 'Busque pelo ticker e pelo mercado: se a ação ainda não estiver aqui, ela entra na hora, com a cotação da fonte daquele mercado.'
+          : 'Busque pelo ticker. Ações novas são incluídas pelo administrador.'}
       </p>
 
       <form onSubmit={buscar} className="flex max-w-2xl flex-wrap items-start gap-2">
@@ -98,17 +108,19 @@ export function ListaAcoes() {
           erro={recusa}
           className="min-w-0 flex-[1_1_12rem]"
         />
-        <ListaSuspensa
-          rotulo="Mercado"
-          name="mercado"
-          valor={mercado}
-          opcoes={OPCOES_DE_MERCADO}
-          aoEscolher={(novo) => {
-            setMercado(novo);
-            setRecusa(null);
-          }}
-          className="flex-[0_1_12rem]"
-        />
+        {ehAdmin && (
+          <ListaSuspensa
+            rotulo="Mercado"
+            name="mercado"
+            valor={mercado}
+            opcoes={OPCOES_DE_MERCADO}
+            aoEscolher={(novo) => {
+              setMercado(novo);
+              setRecusa(null);
+            }}
+            className="flex-[0_1_12rem]"
+          />
+        )}
         {/* Rótulo invisível: com a mensagem de erro no ticker, o botão continua na altura dos campos. */}
         <div className="grid gap-1.5">
           <span aria-hidden="true" className="invisible text-apoio font-medium">
@@ -128,9 +140,15 @@ export function ListaAcoes() {
         (pagina.content.length === 0 ? (
           <EstadoVazio
             titulo="Nenhuma ação no catálogo"
-            descricao="O catálogo ainda não tem nenhum ticker. Busque uma ação pelo ticker e pelo mercado para incluir a primeira."
-            rotuloAcao="Buscar uma ação"
-            aoAcionar={() => document.querySelector<HTMLInputElement>('input[name="termo"]')?.focus()}
+            descricao={
+              ehAdmin
+                ? 'O catálogo ainda não tem nenhum ticker. Busque uma ação pelo ticker e pelo mercado para incluir a primeira.'
+                : 'O catálogo ainda não tem nenhum ticker. Ações novas são incluídas pelo administrador.'
+            }
+            rotuloAcao={ehAdmin ? 'Buscar uma ação' : undefined}
+            aoAcionar={() =>
+              document.querySelector<HTMLInputElement>('input[name="termo"]')?.focus()
+            }
           />
         ) : (
           <>
@@ -143,21 +161,35 @@ export function ListaAcoes() {
                 >
                   <span className="flex min-w-0 items-center gap-3">
                     <Monograma ticker={acao.ticker} />
-                    <Link data-ticker to={`/acoes/${acao.ticker}`} className="font-semibold text-texto no-underline hover:underline">
+                    <Link
+                      data-ticker
+                      to={`/acoes/${acao.ticker}`}
+                      className="font-semibold text-texto no-underline hover:underline"
+                    >
                       {acao.ticker}
                     </Link>
                   </span>
-                  <span data-empresa className="truncate text-apoio text-texto-fraco max-md:col-span-2 max-md:row-start-2">
+                  <span
+                    data-empresa
+                    className="truncate text-apoio text-texto-fraco max-md:col-span-2 max-md:row-start-2"
+                  >
                     {acao.nomeEmpresa}
                   </span>
                   <span data-mercado className="text-apoio text-texto-fraco max-md:hidden">
                     {rotuloDoMercado(acao.mercado)}
                   </span>
-                  <span data-moeda className="font-numero text-rotulo text-texto-fraco max-md:hidden">
+                  <span
+                    data-moeda
+                    className="font-numero text-rotulo text-texto-fraco max-md:hidden"
+                  >
                     {acao.moeda}
                   </span>
                   <span className="justify-self-end text-right max-md:col-start-2 max-md:row-start-1 [&_[data-valor-com-horario]]:justify-end">
-                    <ValorComHorario valor={acao.cotacaoAtual} moeda={acao.moeda} obtidoEm={acao.dataHoraCotacao} />
+                    <ValorComHorario
+                      valor={acao.cotacaoAtual}
+                      moeda={acao.moeda}
+                      obtidoEm={acao.dataHoraCotacao}
+                    />
                   </span>
                 </li>
               ))}

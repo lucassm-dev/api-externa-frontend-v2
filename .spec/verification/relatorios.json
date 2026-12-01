@@ -1,50 +1,50 @@
 {
   "feature": "relatorios",
-  "timestamp": "2026-12-01T01:30:12.779Z",
-  "gitRev": "9f402aa",
+  "timestamp": "2026-12-01T21:13:25.632Z",
+  "gitRev": "a5042d9",
   "command": "npm test --silent",
   "reporter": "tap",
   "exitCode": 0,
-  "testsParsed": 714,
+  "testsParsed": 717,
   "results": {
     "AC-394": {
       "status": "pass",
-      "testName": "src/features/relatorios/relatorios.spec.tsx > Relatórios do investidor > @spec:AC-394 o investidor vê Relatórios no menu; o ADMIN não, e o endereço o leva aos usuários # time=146.80ms",
+      "testName": "src/features/relatorios/relatorios.spec.tsx > Relatórios do investidor > @spec:AC-394 o investidor vê Relatórios no menu; o ADMIN não, e o endereço o leva aos usuários # time=178.95ms",
       "method": "tap"
     },
     "AC-395": {
       "status": "pass",
-      "testName": "src/features/relatorios/relatorios.spec.tsx > Relatórios do investidor > @spec:AC-395 os filtros vão ao servidor, se combinam, moram no endereço e o resultado explica que só vendas entram # time=103.90ms",
+      "testName": "src/features/relatorios/relatorios.spec.tsx > Relatórios do investidor > @spec:AC-395 os filtros vão ao servidor, se combinam, moram no endereço e o resultado explica que só vendas entram # time=116.68ms",
       "method": "tap"
     },
     "AC-396": {
       "status": "pass",
-      "testName": "src/features/relatorios/relatorios.spec.tsx > Relatórios do investidor > @spec:AC-396 data final antes da inicial não sai; OPE-006 do servidor diz o mesmo no campo # time=82.78ms",
+      "testName": "src/features/relatorios/relatorios.spec.tsx > Relatórios do investidor > @spec:AC-396 data final antes da inicial não sai; OPE-006 do servidor diz o mesmo no campo # time=86.95ms",
       "method": "tap"
     },
     "AC-397": {
       "status": "pass",
-      "testName": "src/features/relatorios/relatorios.spec.tsx > Relatórios do investidor > @spec:AC-397 os totais somam todas as páginas do recorte, em real # time=36.13ms",
+      "testName": "src/features/relatorios/relatorios.spec.tsx > Relatórios do investidor > @spec:AC-397 os totais somam todas as páginas do recorte, em real # time=20.70ms",
       "method": "tap"
     },
     "AC-398": {
       "status": "pass",
-      "testName": "src/features/relatorios/relatorios.spec.tsx > Relatórios do investidor > @spec:AC-398 a venda em dólar entra convertida pela taxa dela # time=50.32ms",
+      "testName": "src/features/relatorios/relatorios.spec.tsx > Relatórios do investidor > @spec:AC-398 a venda em dólar entra convertida pela taxa dela # time=49.83ms",
       "method": "tap"
     },
     "AC-399": {
       "status": "pass",
-      "testName": "src/features/relatorios/relatorios.spec.tsx > Relatórios do investidor > @spec:AC-399 a tabela do recorte não oferece editar nem excluir; sem operações, estado vazio com Limpar filtros # time=82.26ms",
+      "testName": "src/features/relatorios/relatorios.spec.tsx > Relatórios do investidor > @spec:AC-399 a tabela do recorte não oferece editar nem excluir; sem operações, estado vazio com Limpar filtros # time=78.45ms",
       "method": "tap"
     },
     "AC-400": {
       "status": "pass",
-      "testName": "src/features/relatorios/relatorios.spec.tsx > Relatórios do investidor > @spec:AC-400 Operações não tem barra de filtros e leva aos Relatórios # time=36.42ms",
+      "testName": "src/features/relatorios/relatorios.spec.tsx > Relatórios do investidor > @spec:AC-400 Operações não tem barra de filtros e leva aos Relatórios # time=47.40ms",
       "method": "tap"
     },
     "AC-401": {
       "status": "pass",
-      "testName": "src/layout/casca.spec.tsx > Navegação do shell > @spec:AC-401 a barra do investidor leva às sete áreas, em ordem # time=17.98ms",
+      "testName": "src/layout/casca.spec.tsx > Navegação do shell > @spec:AC-401 a barra do investidor leva às sete áreas, em ordem # time=12.45ms",
       "method": "tap"
     }
   },
