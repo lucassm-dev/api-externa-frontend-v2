@@ -144,4 +144,22 @@ describe('Gráfico de composição da carteira', () => {
     expect(elemento.querySelectorAll('time').length).toBe(0);
     expect(elemento.querySelector('[data-eixo-tempo]')).toBeNull();
   });
+
+  it('@spec:AC-413 cada linha traz o nome da empresa e uma trilha do peso na cor da fatia', () => {
+    const linha = montar(composicao()).querySelector('[data-fatia="PETR4"]')!;
+
+    expect(linha.querySelector('[data-fatia-empresa]')?.textContent).toBe('Petrobras');
+    const trilha = linha.querySelector('[data-fatia-trilha] [data-fatia-peso]') as HTMLElement;
+    expect(trilha.style.width).toBe('75%');
+    expect(trilha.style.background).toContain('--cor-serie-1');
+  });
+
+  it('@spec:AC-414 a legenda fecha com o total na coluna dos valores', () => {
+    const legenda = montar(composicao()).querySelector('[data-legenda-composicao]')!;
+    const total = legenda.lastElementChild!;
+
+    expect(total.hasAttribute('data-soma-composicao')).toBe(true);
+    expect(total.querySelector('[data-fatia-valor]')?.textContent).toContain('4.000,00');
+    expect(legenda.querySelectorAll('[data-fatia]')).toHaveLength(2);
+  });
 });
