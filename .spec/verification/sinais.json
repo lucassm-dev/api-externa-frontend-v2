@@ -1121,19 +1121,19 @@
       "codigo": "VERIFY_OBSOLETO",
       "feature": "acesso",
       "ref": "—",
-      "ocorrencias": 33,
+      "ocorrencias": 34,
       "primeiraVez": "2026-09-09T01:21:39.504Z",
-      "ultimaVez": "2026-12-01T09:40:49.181Z",
-      "gitRev": "a5042d9"
+      "ultimaVez": "2026-12-01T22:39:05.525Z",
+      "gitRev": "e86849d"
     },
     "VERIFY_OBSOLETO::fundacao::—": {
       "codigo": "VERIFY_OBSOLETO",
       "feature": "fundacao",
       "ref": "—",
-      "ocorrencias": 31,
+      "ocorrencias": 32,
       "primeiraVez": "2026-09-09T01:21:39.504Z",
-      "ultimaVez": "2026-12-01T21:11:01.871Z",
-      "gitRev": "a5042d9"
+      "ultimaVez": "2026-12-01T22:39:05.525Z",
+      "gitRev": "e86849d"
     },
     "ARQUIVO_INEXISTENTE::corretoras::T-001": {
       "codigo": "ARQUIVO_INEXISTENTE",
@@ -1625,10 +1625,10 @@
       "codigo": "VERIFY_OBSOLETO",
       "feature": "painel",
       "ref": "—",
-      "ocorrencias": 30,
+      "ocorrencias": 31,
       "primeiraVez": "2026-09-09T03:36:45.669Z",
-      "ultimaVez": "2026-12-01T21:11:01.871Z",
-      "gitRev": "a5042d9"
+      "ultimaVez": "2026-12-01T22:39:05.525Z",
+      "gitRev": "e86849d"
     },
     "ARQUIVO_INEXISTENTE::carteiras::T-038": {
       "codigo": "ARQUIVO_INEXISTENTE",
@@ -1994,10 +1994,10 @@
       "codigo": "VERIFY_OBSOLETO",
       "feature": "corretoras",
       "ref": "—",
-      "ocorrencias": 32,
+      "ocorrencias": 33,
       "primeiraVez": "2026-09-09T03:47:24.854Z",
-      "ultimaVez": "2026-12-01T21:11:01.871Z",
-      "gitRev": "a5042d9"
+      "ultimaVez": "2026-12-01T22:39:05.525Z",
+      "gitRev": "e86849d"
     },
     "ARQUIVO_INEXISTENTE::acoes::T-048": {
       "codigo": "ARQUIVO_INEXISTENTE",
@@ -2300,10 +2300,10 @@
       "codigo": "VERIFY_OBSOLETO",
       "feature": "carteiras",
       "ref": "—",
-      "ocorrencias": 29,
+      "ocorrencias": 30,
       "primeiraVez": "2026-09-09T04:18:31.485Z",
-      "ultimaVez": "2026-12-01T09:40:49.181Z",
-      "gitRev": "a5042d9"
+      "ultimaVez": "2026-12-01T22:39:05.525Z",
+      "gitRev": "e86849d"
     },
     "ARQUIVO_INEXISTENTE::operacoes::T-001": {
       "codigo": "ARQUIVO_INEXISTENTE",
@@ -2930,10 +2930,10 @@
       "codigo": "VERIFY_OBSOLETO",
       "feature": "acoes",
       "ref": "—",
-      "ocorrencias": 28,
+      "ocorrencias": 29,
       "primeiraVez": "2026-09-09T11:07:08.509Z",
-      "ultimaVez": "2026-12-01T09:40:49.181Z",
-      "gitRev": "a5042d9"
+      "ultimaVez": "2026-12-01T22:39:05.525Z",
+      "gitRev": "e86849d"
     },
     "ARQUIVO_INEXISTENTE::desempenho::T-065": {
       "codigo": "ARQUIVO_INEXISTENTE",
@@ -3974,28 +3974,28 @@
       "codigo": "VERIFY_OBSOLETO",
       "feature": "desempenho",
       "ref": "—",
-      "ocorrencias": 25,
+      "ocorrencias": 26,
       "primeiraVez": "2026-09-09T18:28:03.339Z",
-      "ultimaVez": "2026-12-01T21:11:01.871Z",
-      "gitRev": "a5042d9"
+      "ultimaVez": "2026-12-01T22:39:05.525Z",
+      "gitRev": "e86849d"
     },
     "VERIFY_OBSOLETO::fundacao-visual::—": {
       "codigo": "VERIFY_OBSOLETO",
       "feature": "fundacao-visual",
       "ref": "—",
-      "ocorrencias": 27,
+      "ocorrencias": 28,
       "primeiraVez": "2026-09-09T18:28:03.339Z",
-      "ultimaVez": "2026-12-01T21:11:01.871Z",
-      "gitRev": "a5042d9"
+      "ultimaVez": "2026-12-01T22:39:05.525Z",
+      "gitRev": "e86849d"
     },
     "VERIFY_OBSOLETO::operacoes::—": {
       "codigo": "VERIFY_OBSOLETO",
       "feature": "operacoes",
       "ref": "—",
-      "ocorrencias": 27,
+      "ocorrencias": 28,
       "primeiraVez": "2026-09-09T18:28:03.339Z",
-      "ultimaVez": "2026-12-01T21:11:01.871Z",
-      "gitRev": "a5042d9"
+      "ultimaVez": "2026-12-01T22:39:05.525Z",
+      "gitRev": "e86849d"
     },
     "VERIFY_FALHOU::repaginacao-tabelas::AC-242": {
       "codigo": "VERIFY_FALHOU",
@@ -4010,10 +4010,10 @@
       "codigo": "VERIFY_OBSOLETO",
       "feature": "repaginacao-painel",
       "ref": "—",
-      "ocorrencias": 24,
+      "ocorrencias": 25,
       "primeiraVez": "2026-09-09T18:54:59.922Z",
-      "ultimaVez": "2026-12-01T21:11:01.871Z",
-      "gitRev": "a5042d9"
+      "ultimaVez": "2026-12-01T22:39:05.525Z",
+      "gitRev": "e86849d"
     },
     "TASK_CONCLUIDA_SEM_PROVA::repaginacao-tabelas::T-097": {
       "codigo": "TASK_CONCLUIDA_SEM_PROVA",
@@ -4046,28 +4046,28 @@
       "codigo": "VERIFY_OBSOLETO",
       "feature": "repaginacao-acesso",
       "ref": "—",
-      "ocorrencias": 19,
+      "ocorrencias": 20,
       "primeiraVez": "2026-09-09T23:14:09.471Z",
-      "ultimaVez": "2026-12-01T21:11:01.871Z",
-      "gitRev": "a5042d9"
+      "ultimaVez": "2026-12-01T22:39:05.525Z",
+      "gitRev": "e86849d"
     },
     "VERIFY_OBSOLETO::repaginacao-tabelas::—": {
       "codigo": "VERIFY_OBSOLETO",
       "feature": "repaginacao-tabelas",
       "ref": "—",
-      "ocorrencias": 21,
+      "ocorrencias": 22,
       "primeiraVez": "2026-09-09T23:14:09.471Z",
-      "ultimaVez": "2026-12-01T21:11:01.871Z",
-      "gitRev": "a5042d9"
+      "ultimaVez": "2026-12-01T22:39:05.525Z",
+      "gitRev": "e86849d"
     },
     "VERIFY_OBSOLETO::repaginacao-desempenho::—": {
       "codigo": "VERIFY_OBSOLETO",
       "feature": "repaginacao-desempenho",
       "ref": "—",
-      "ocorrencias": 19,
+      "ocorrencias": 20,
       "primeiraVez": "2026-09-09T23:38:45.948Z",
-      "ultimaVez": "2026-12-01T21:11:01.871Z",
-      "gitRev": "a5042d9"
+      "ultimaVez": "2026-12-01T22:39:05.525Z",
+      "gitRev": "e86849d"
     },
     "ARQUIVO_INEXISTENTE::repaginacao-visual::T-001": {
       "codigo": "ARQUIVO_INEXISTENTE",
@@ -4523,10 +4523,10 @@
       "codigo": "VERIFY_OBSOLETO",
       "feature": "repaginacao-visual",
       "ref": "—",
-      "ocorrencias": 16,
+      "ocorrencias": 17,
       "primeiraVez": "2026-09-10T23:32:23.751Z",
-      "ultimaVez": "2026-12-01T21:11:01.871Z",
-      "gitRev": "a5042d9"
+      "ultimaVez": "2026-12-01T22:39:05.525Z",
+      "gitRev": "e86849d"
     },
     "ID_DUPLICADO::repaginacao-visual::AC-285": {
       "codigo": "ID_DUPLICADO",
@@ -4586,19 +4586,19 @@
       "codigo": "VERIFY_OBSOLETO",
       "feature": "cabecalho-identidade-acoes",
       "ref": "—",
-      "ocorrencias": 13,
+      "ocorrencias": 14,
       "primeiraVez": "2026-09-11T22:26:02.502Z",
-      "ultimaVez": "2026-12-01T09:40:49.181Z",
-      "gitRev": "a5042d9"
+      "ultimaVez": "2026-12-01T22:39:05.525Z",
+      "gitRev": "e86849d"
     },
     "VERIFY_OBSOLETO::confirmacao-senha-cadastro::—": {
       "codigo": "VERIFY_OBSOLETO",
       "feature": "confirmacao-senha-cadastro",
       "ref": "—",
-      "ocorrencias": 10,
+      "ocorrencias": 11,
       "primeiraVez": "2026-09-11T22:29:07.926Z",
-      "ultimaVez": "2026-12-01T09:40:49.181Z",
-      "gitRev": "a5042d9"
+      "ultimaVez": "2026-12-01T22:39:05.525Z",
+      "gitRev": "e86849d"
     },
     "VERIFY_FALHOU::carteiras::AC-094": {
       "codigo": "VERIFY_FALHOU",
@@ -4802,10 +4802,10 @@
       "codigo": "VERIFY_OBSOLETO",
       "feature": "visibilidade-da-senha",
       "ref": "—",
-      "ocorrencias": 10,
+      "ocorrencias": 11,
       "primeiraVez": "2026-10-03T21:20:37.279Z",
-      "ultimaVez": "2026-12-01T21:11:01.871Z",
-      "gitRev": "a5042d9"
+      "ultimaVez": "2026-12-01T22:39:05.525Z",
+      "gitRev": "e86849d"
     },
     "REVISAO_IMPACTO_PENDENTE::migracao-react::.spec/features/migracao-react/governance.json": {
       "codigo": "REVISAO_IMPACTO_PENDENTE",
@@ -4964,10 +4964,10 @@
       "codigo": "VERIFY_OBSOLETO",
       "feature": "migracao-react",
       "ref": "—",
-      "ocorrencias": 8,
+      "ocorrencias": 9,
       "primeiraVez": "2026-11-23T02:21:59.295Z",
-      "ultimaVez": "2026-12-01T21:11:01.871Z",
-      "gitRev": "a5042d9"
+      "ultimaVez": "2026-12-01T22:39:05.525Z",
+      "gitRev": "e86849d"
     },
     "ARQUIVO_ORFAO::—::web/src/core/api/erro-padrao.ts": {
       "codigo": "ARQUIVO_ORFAO",
@@ -6296,10 +6296,10 @@
       "codigo": "VERIFY_OBSOLETO",
       "feature": "identidade-papel",
       "ref": "—",
-      "ocorrencias": 4,
+      "ocorrencias": 5,
       "primeiraVez": "2026-11-25T03:08:18.604Z",
-      "ultimaVez": "2026-12-01T21:11:01.871Z",
-      "gitRev": "a5042d9"
+      "ultimaVez": "2026-12-01T22:39:05.525Z",
+      "gitRev": "e86849d"
     },
     "DECISAO_CLIENTE_PENDENTE::conta::AC-038": {
       "codigo": "DECISAO_CLIENTE_PENDENTE",
@@ -6314,118 +6314,127 @@
       "codigo": "VERIFY_OBSOLETO",
       "feature": "acao-pela-busca",
       "ref": "—",
-      "ocorrencias": 1,
+      "ocorrencias": 2,
       "primeiraVez": "2026-12-01T09:40:49.180Z",
-      "ultimaVez": "2026-12-01T09:40:49.181Z",
-      "gitRev": "a5042d9"
+      "ultimaVez": "2026-12-01T22:39:05.525Z",
+      "gitRev": "e86849d"
     },
     "VERIFY_OBSOLETO::administracao::—": {
       "codigo": "VERIFY_OBSOLETO",
       "feature": "administracao",
       "ref": "—",
-      "ocorrencias": 1,
+      "ocorrencias": 2,
       "primeiraVez": "2026-12-01T09:40:49.181Z",
-      "ultimaVez": "2026-12-01T09:40:49.181Z",
-      "gitRev": "a5042d9"
+      "ultimaVez": "2026-12-01T22:39:05.525Z",
+      "gitRev": "e86849d"
     },
     "VERIFY_OBSOLETO::composicao-legenda::—": {
       "codigo": "VERIFY_OBSOLETO",
       "feature": "composicao-legenda",
       "ref": "—",
-      "ocorrencias": 1,
+      "ocorrencias": 2,
       "primeiraVez": "2026-12-01T09:40:49.181Z",
-      "ultimaVez": "2026-12-01T09:40:49.181Z",
-      "gitRev": "a5042d9"
+      "ultimaVez": "2026-12-01T22:39:05.525Z",
+      "gitRev": "e86849d"
     },
     "VERIFY_OBSOLETO::conta::—": {
       "codigo": "VERIFY_OBSOLETO",
       "feature": "conta",
       "ref": "—",
-      "ocorrencias": 3,
+      "ocorrencias": 4,
       "primeiraVez": "2026-12-01T09:40:49.181Z",
-      "ultimaVez": "2026-12-01T21:11:01.871Z",
-      "gitRev": "a5042d9"
+      "ultimaVez": "2026-12-01T22:39:05.525Z",
+      "gitRev": "e86849d"
     },
     "VERIFY_OBSOLETO::duracao-mensagens::—": {
       "codigo": "VERIFY_OBSOLETO",
       "feature": "duracao-mensagens",
       "ref": "—",
-      "ocorrencias": 3,
+      "ocorrencias": 4,
       "primeiraVez": "2026-12-01T09:40:49.181Z",
-      "ultimaVez": "2026-12-01T21:11:01.871Z",
-      "gitRev": "a5042d9"
+      "ultimaVez": "2026-12-01T22:39:05.525Z",
+      "gitRev": "e86849d"
     },
     "VERIFY_OBSOLETO::estrutura-visual::—": {
       "codigo": "VERIFY_OBSOLETO",
       "feature": "estrutura-visual",
       "ref": "—",
-      "ocorrencias": 3,
+      "ocorrencias": 4,
       "primeiraVez": "2026-12-01T09:40:49.181Z",
-      "ultimaVez": "2026-12-01T21:11:01.871Z",
-      "gitRev": "a5042d9"
+      "ultimaVez": "2026-12-01T22:39:05.525Z",
+      "gitRev": "e86849d"
     },
     "VERIFY_OBSOLETO::filtros-extrato::—": {
       "codigo": "VERIFY_OBSOLETO",
       "feature": "filtros-extrato",
       "ref": "—",
-      "ocorrencias": 3,
+      "ocorrencias": 4,
       "primeiraVez": "2026-12-01T09:40:49.181Z",
-      "ultimaVez": "2026-12-01T21:11:01.871Z",
-      "gitRev": "a5042d9"
+      "ultimaVez": "2026-12-01T22:39:05.525Z",
+      "gitRev": "e86849d"
     },
     "VERIFY_OBSOLETO::logos-acoes::—": {
       "codigo": "VERIFY_OBSOLETO",
       "feature": "logos-acoes",
       "ref": "—",
-      "ocorrencias": 3,
+      "ocorrencias": 4,
       "primeiraVez": "2026-12-01T09:40:49.181Z",
-      "ultimaVez": "2026-12-01T21:11:01.871Z",
-      "gitRev": "a5042d9"
+      "ultimaVez": "2026-12-01T22:39:05.525Z",
+      "gitRev": "e86849d"
     },
     "VERIFY_OBSOLETO::moeda-na-carteira::—": {
       "codigo": "VERIFY_OBSOLETO",
       "feature": "moeda-na-carteira",
       "ref": "—",
-      "ocorrencias": 3,
+      "ocorrencias": 4,
       "primeiraVez": "2026-12-01T09:40:49.181Z",
-      "ultimaVez": "2026-12-01T21:11:01.871Z",
-      "gitRev": "a5042d9"
+      "ultimaVez": "2026-12-01T22:39:05.525Z",
+      "gitRev": "e86849d"
     },
     "VERIFY_OBSOLETO::pausa-cotacoes::—": {
       "codigo": "VERIFY_OBSOLETO",
       "feature": "pausa-cotacoes",
       "ref": "—",
-      "ocorrencias": 3,
+      "ocorrencias": 4,
       "primeiraVez": "2026-12-01T09:40:49.181Z",
-      "ultimaVez": "2026-12-01T21:11:01.871Z",
-      "gitRev": "a5042d9"
+      "ultimaVez": "2026-12-01T22:39:05.525Z",
+      "gitRev": "e86849d"
     },
     "VERIFY_OBSOLETO::relatorios::—": {
       "codigo": "VERIFY_OBSOLETO",
       "feature": "relatorios",
       "ref": "—",
-      "ocorrencias": 3,
+      "ocorrencias": 4,
       "primeiraVez": "2026-12-01T09:40:49.181Z",
-      "ultimaVez": "2026-12-01T21:11:01.871Z",
-      "gitRev": "a5042d9"
+      "ultimaVez": "2026-12-01T22:39:05.525Z",
+      "gitRev": "e86849d"
     },
     "VERIFY_OBSOLETO::resumo-operacao::—": {
       "codigo": "VERIFY_OBSOLETO",
       "feature": "resumo-operacao",
       "ref": "—",
-      "ocorrencias": 3,
+      "ocorrencias": 4,
       "primeiraVez": "2026-12-01T09:40:49.181Z",
-      "ultimaVez": "2026-12-01T21:11:01.871Z",
-      "gitRev": "a5042d9"
+      "ultimaVez": "2026-12-01T22:39:05.525Z",
+      "gitRev": "e86849d"
     },
     "VERIFY_OBSOLETO::situacao-cadastral::—": {
       "codigo": "VERIFY_OBSOLETO",
       "feature": "situacao-cadastral",
       "ref": "—",
-      "ocorrencias": 3,
+      "ocorrencias": 4,
       "primeiraVez": "2026-12-01T09:40:49.181Z",
-      "ultimaVez": "2026-12-01T21:11:01.871Z",
-      "gitRev": "a5042d9"
+      "ultimaVez": "2026-12-01T22:39:05.525Z",
+      "gitRev": "e86849d"
+    },
+    "VERIFY_OBSOLETO::admin-inclui-acao::—": {
+      "codigo": "VERIFY_OBSOLETO",
+      "feature": "admin-inclui-acao",
+      "ref": "—",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-01T22:39:05.525Z",
+      "ultimaVez": "2026-12-01T22:39:05.525Z",
+      "gitRev": "e86849d"
     }
   }
 }

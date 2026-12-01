@@ -1,7 +1,7 @@
 {
   "feature": "admin-inclui-acao",
-  "timestamp": "2026-12-01T09:41:30.858Z",
-  "gitRev": "a5042d9",
+  "timestamp": "2026-12-01T22:39:43.213Z",
+  "gitRev": "e86849d",
   "command": "npm test --silent",
   "reporter": "tap",
   "exitCode": 0,
@@ -9,17 +9,17 @@
   "results": {
     "AC-418": {
       "status": "pass",
-      "testName": "src/features/acoes/acoes.spec.tsx > Busca por papel > @spec:AC-418 o investidor busca sem escolha de mercado e abre a ação do catálogo # time=29.80ms",
+      "testName": "src/features/acoes/acoes.spec.tsx > Busca por papel > @spec:AC-418 o investidor busca sem escolha de mercado e abre a ação do catálogo # time=25.58ms",
       "method": "tap"
     },
     "AC-419": {
       "status": "pass",
-      "testName": "src/features/acoes/acoes.spec.tsx > Busca por papel > @spec:AC-419 ticker fora do catálogo é dito ao investidor no campo, sem sair da lista # time=18.76ms",
+      "testName": "src/features/acoes/acoes.spec.tsx > Busca por papel > @spec:AC-419 ticker fora do catálogo é dito ao investidor no campo, sem sair da lista # time=16.07ms",
       "method": "tap"
     },
     "AC-420": {
       "status": "pass",
-      "testName": "src/features/acoes/acoes.spec.tsx > Busca por papel > @spec:AC-420 o ADMIN escolhe o mercado e a ação nova abre no detalhe # time=54.03ms",
+      "testName": "src/features/acoes/acoes.spec.tsx > Busca por papel > @spec:AC-420 o ADMIN escolhe o mercado e a ação nova abre no detalhe # time=34.31ms",
       "method": "tap"
     }
   },

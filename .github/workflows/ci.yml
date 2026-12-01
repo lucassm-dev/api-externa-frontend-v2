@@ -23,9 +23,11 @@ jobs:
       - name: Instalar dependências
         run: npm ci
 
-      - name: Testes
+      # Os mínimos de cobertura (vite.config.ts) reprovam o job. Só html e lcov,
+      # para o resumo em texto não se misturar ao TAP que o artefato publica.
+      - name: Testes e cobertura
         shell: bash
-        run: npm test | tee resultado-testes.tap
+        run: npm test -- --coverage --coverage.reporter=html --coverage.reporter=lcov | tee resultado-testes.tap
 
       - name: Build e orçamento do bundle
         run: npm run build
@@ -39,6 +41,13 @@ jobs:
         with:
           name: resultado-testes
           path: resultado-testes.tap
+
+      - name: Publicar relatório de cobertura
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cobertura
+          path: coverage/
 
   spec-audit:
     name: Spec Audit
