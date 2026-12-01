@@ -5,12 +5,13 @@ import { ACOES_POR_PAGINA, Acao, normalizarTicker } from './acoes.model';
 
 export const acoesService = {
   /**
-   * Não existe cadastro de ação: pesquisar com o mercado inclui no catálogo o
-   * que ainda não está lá (ADR-015 do backend). Ticker que não existe na fonte
-   * volta EXT-008 e não vira registro nenhum.
+   * Não existe cadastro de ação: o ADMIN pesquisando com o mercado inclui no
+   * catálogo o que ainda não está lá (ADR-015 e AC-605 do backend). Sem o
+   * mercado, ticker fora do catálogo volta ACA-001; com ele, para o investidor,
+   * AUT-007. Ticker que não existe na fonte volta EXT-008.
    */
-  pesquisar(ticker: string, mercado: Mercado): Promise<Acao> {
-    return http.get<Acao>(`/acoes/ticker/${normalizarTicker(ticker)}`, { params: { mercado } });
+  pesquisar(ticker: string, mercado?: Mercado): Promise<Acao> {
+    return http.get<Acao>(`/acoes/ticker/${normalizarTicker(ticker)}`, mercado ? { params: { mercado } } : {});
   },
 
   listar(pagina: number, tamanho = ACOES_POR_PAGINA): Promise<Pagina<Acao>> {

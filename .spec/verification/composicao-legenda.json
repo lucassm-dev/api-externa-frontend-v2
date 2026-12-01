@@ -1,20 +1,20 @@
 {
   "feature": "composicao-legenda",
-  "timestamp": "2026-12-01T01:27:11.935Z",
-  "gitRev": "9f402aa",
+  "timestamp": "2026-12-01T09:42:18.981Z",
+  "gitRev": "a5042d9",
   "command": "npm test --silent",
   "reporter": "tap",
   "exitCode": 0,
-  "testsParsed": 714,
+  "testsParsed": 717,
   "results": {
     "AC-413": {
       "status": "pass",
-      "testName": "src/features/desempenho/blocos/grafico-composicao.spec.tsx > Gráfico de composição da carteira > @spec:AC-413 cada linha traz o nome da empresa e uma trilha do peso na cor da fatia # time=2.28ms",
+      "testName": "src/features/desempenho/blocos/grafico-composicao.spec.tsx > Gráfico de composição da carteira > @spec:AC-413 cada linha traz o nome da empresa e uma trilha do peso na cor da fatia # time=6.60ms",
       "method": "tap"
     },
     "AC-414": {
       "status": "pass",
-      "testName": "src/features/desempenho/blocos/grafico-composicao.spec.tsx > Gráfico de composição da carteira > @spec:AC-414 a legenda fecha com o total na coluna dos valores # time=1.94ms",
+      "testName": "src/features/desempenho/blocos/grafico-composicao.spec.tsx > Gráfico de composição da carteira > @spec:AC-414 a legenda fecha com o total na coluna dos valores # time=5.29ms",
       "method": "tap"
     }
   },

@@ -1,20 +1,20 @@
 {
   "feature": "situacao-cadastral",
-  "timestamp": "2026-12-01T01:31:32.621Z",
-  "gitRev": "9f402aa",
+  "timestamp": "2026-12-01T21:14:29.275Z",
+  "gitRev": "a5042d9",
   "command": "npm test --silent",
   "reporter": "tap",
   "exitCode": 0,
-  "testsParsed": 714,
+  "testsParsed": 717,
   "results": {
     "AC-389": {
       "status": "pass",
-      "testName": "src/features/corretoras/situacao-cadastral.spec.ts > Situação cadastral legível > @spec:AC-389 o código da Receita aparece pelo nome # time=1.35ms",
+      "testName": "src/features/corretoras/situacao-cadastral.spec.ts > Situação cadastral legível > @spec:AC-389 o código da Receita aparece pelo nome # time=1.33ms",
       "method": "tap"
     },
     "AC-390": {
       "status": "pass",
-      "testName": "src/features/corretoras/situacao-cadastral.spec.ts > Situação cadastral legível > @spec:AC-390 situação por extenso ou código desconhecido aparece como veio # time=0.23ms",
+      "testName": "src/features/corretoras/situacao-cadastral.spec.ts > Situação cadastral legível > @spec:AC-390 situação por extenso ou código desconhecido aparece como veio # time=0.44ms",
       "method": "tap"
     }
   },

@@ -1,160 +1,160 @@
 {
   "feature": "carteiras",
-  "timestamp": "2026-12-01T01:27:02.430Z",
-  "gitRev": "9f402aa",
+  "timestamp": "2026-12-01T09:42:08.077Z",
+  "gitRev": "a5042d9",
   "command": "npm test --silent",
   "reporter": "tap",
   "exitCode": 0,
-  "testsParsed": 714,
+  "testsParsed": 717,
   "results": {
     "AC-091": {
       "status": "pass",
-      "testName": "src/features/carteiras/lista-e-criacao.spec.tsx > Criar carteira > @spec:AC-091 o formulário pede nome, corretora e mercado, e nada mais # time=15.59ms",
+      "testName": "src/features/carteiras/lista-e-criacao.spec.tsx > Criar carteira > @spec:AC-091 o formulário pede nome, corretora e mercado, e nada mais # time=14.60ms",
       "method": "tap"
     },
     "AC-092": {
       "status": "pass",
-      "testName": "src/features/carteiras/lista-e-criacao.spec.tsx > Criar carteira > @spec:AC-092 catálogo vazio não vira seletor vazio: a tela conduz ao cadastro de corretora # time=12.32ms",
+      "testName": "src/features/carteiras/lista-e-criacao.spec.tsx > Criar carteira > @spec:AC-092 catálogo vazio não vira seletor vazio: a tela conduz ao cadastro de corretora # time=16.80ms",
       "method": "tap"
     },
     "AC-093": {
       "status": "pass",
-      "testName": "src/features/carteiras/carteiras.service.spec.ts > Serviço das carteiras > @spec:AC-093 envia exatamente o mercado escolhido, sem valor padrão embutido # time=5.87ms",
+      "testName": "src/features/carteiras/carteiras.service.spec.ts > Serviço das carteiras > @spec:AC-093 envia exatamente o mercado escolhido, sem valor padrão embutido # time=4.78ms",
       "method": "tap"
     },
     "AC-094": {
       "status": "pass",
-      "testName": "src/features/carteiras/carteiras.service.spec.ts > Serviço das carteiras > @spec:AC-094 a criação devolve a carteira com o identificador do servidor # time=0.94ms",
+      "testName": "src/features/carteiras/carteiras.service.spec.ts > Serviço das carteiras > @spec:AC-094 a criação devolve a carteira com o identificador do servidor # time=0.51ms",
       "method": "tap"
     },
     "AC-095": {
       "status": "pass",
-      "testName": "src/features/carteiras/lista-e-criacao.spec.tsx > Criar carteira > @spec:AC-095 o mercado é apresentado como moeda de referência, sem restringir a carteira # time=11.39ms",
+      "testName": "src/features/carteiras/lista-e-criacao.spec.tsx > Criar carteira > @spec:AC-095 o mercado é apresentado como moeda de referência, sem restringir a carteira # time=7.99ms",
       "method": "tap"
     },
     "AC-096": {
       "status": "pass",
-      "testName": "src/features/carteiras/lista-e-criacao.spec.tsx > Lista de carteiras > @spec:AC-096 cada linha traz nome, corretora, mercado e os números da carteira # time=55.09ms",
+      "testName": "src/features/carteiras/lista-e-criacao.spec.tsx > Lista de carteiras > @spec:AC-096 cada linha traz nome, corretora, mercado e os números da carteira # time=117.06ms",
       "method": "tap"
     },
     "AC-097": {
       "status": "pass",
-      "testName": "src/features/carteiras/carteiras.service.spec.ts > Serviço das carteiras > @spec:AC-097 lista pedindo a página ao servidor, da mais recente para a mais antiga # time=0.78ms",
+      "testName": "src/features/carteiras/carteiras.service.spec.ts > Serviço das carteiras > @spec:AC-097 lista pedindo a página ao servidor, da mais recente para a mais antiga # time=0.46ms",
       "method": "tap"
     },
     "AC-098": {
       "status": "pass",
-      "testName": "src/features/carteiras/lista-e-criacao.spec.tsx > Lista de carteiras > @spec:AC-098 cada linha oferece abrir, renomear e excluir # time=10.27ms",
+      "testName": "src/features/carteiras/lista-e-criacao.spec.tsx > Lista de carteiras > @spec:AC-098 cada linha oferece abrir, renomear e excluir # time=14.89ms",
       "method": "tap"
     },
     "AC-099": {
       "status": "pass",
-      "testName": "src/features/carteiras/lista-e-criacao.spec.tsx > Lista de carteiras > @spec:AC-099 nada na tela sugere carteiras de outros investidores # time=12.72ms",
+      "testName": "src/features/carteiras/lista-e-criacao.spec.tsx > Lista de carteiras > @spec:AC-099 nada na tela sugere carteiras de outros investidores # time=13.06ms",
       "method": "tap"
     },
     "AC-100": {
       "status": "pass",
-      "testName": "src/features/carteiras/carteiras.service.spec.ts > Serviço das carteiras > @spec:AC-100 número que falha vira ausência de número, nunca erro propagado # time=0.90ms",
+      "testName": "src/features/carteiras/carteiras.service.spec.ts > Serviço das carteiras > @spec:AC-100 número que falha vira ausência de número, nunca erro propagado # time=0.58ms",
       "method": "tap"
     },
     "AC-101": {
       "status": "pass",
-      "testName": "src/features/carteiras/detalhe.spec.tsx > Detalhe da carteira > @spec:AC-101 o cabeçalho traz identificação e os quatro totais # time=91.45ms",
+      "testName": "src/features/carteiras/detalhe.spec.tsx > Detalhe da carteira > @spec:AC-101 o cabeçalho traz identificação e os quatro totais # time=101.28ms",
       "method": "tap"
     },
     "AC-102": {
       "status": "pass",
-      "testName": "src/features/carteiras/detalhe.spec.tsx > Detalhe da carteira > @spec:AC-102 os totais saem em real, com a taxa de câmbio e o horário dela # time=63.85ms",
+      "testName": "src/features/carteiras/detalhe.spec.tsx > Detalhe da carteira > @spec:AC-102 os totais saem em real, com a taxa de câmbio e o horário dela # time=21.37ms",
       "method": "tap"
     },
     "AC-103": {
       "status": "pass",
-      "testName": "src/features/carteiras/detalhe.spec.tsx > Detalhe da carteira > @spec:AC-103 realizado e não realizado aparecem separados e nunca somados # time=20.31ms",
+      "testName": "src/features/carteiras/detalhe.spec.tsx > Detalhe da carteira > @spec:AC-103 realizado e não realizado aparecem separados e nunca somados # time=24.57ms",
       "method": "tap"
     },
     "AC-104": {
       "status": "pass",
-      "testName": "src/features/carteiras/detalhe.spec.tsx > Detalhe da carteira > @spec:AC-104 aviso do consolidado é aviso e não bloqueia os totais # time=20.86ms",
+      "testName": "src/features/carteiras/detalhe.spec.tsx > Detalhe da carteira > @spec:AC-104 aviso do consolidado é aviso e não bloqueia os totais # time=23.20ms",
       "method": "tap"
     },
     "AC-105": {
       "status": "pass",
-      "testName": "src/features/carteiras/detalhe.spec.tsx > Detalhe da carteira > @spec:AC-105 a tela oferece registrar compra e venda identificando esta carteira # time=20.73ms",
+      "testName": "src/features/carteiras/detalhe.spec.tsx > Detalhe da carteira > @spec:AC-105 a tela oferece registrar compra e venda identificando esta carteira # time=31.60ms",
       "method": "tap"
     },
     "AC-106": {
       "status": "pass",
-      "testName": "src/features/carteiras/detalhe.spec.tsx > Posições da carteira > @spec:AC-106 cada posição traz ticker, empresa, quantidade, preço médio e cotação com horário # time=3.42ms",
+      "testName": "src/features/carteiras/detalhe.spec.tsx > Posições da carteira > @spec:AC-106 cada posição traz ticker, empresa, quantidade, preço médio e cotação com horário # time=6.17ms",
       "method": "tap"
     },
     "AC-107": {
       "status": "pass",
-      "testName": "src/features/carteiras/detalhe.spec.tsx > Posições da carteira > @spec:AC-107 a rentabilidade não realizada aparece em valor e em percentual # time=6.10ms",
+      "testName": "src/features/carteiras/detalhe.spec.tsx > Posições da carteira > @spec:AC-107 a rentabilidade não realizada aparece em valor e em percentual # time=7.79ms",
       "method": "tap"
     },
     "AC-108": {
       "status": "pass",
-      "testName": "src/features/carteiras/detalhe.spec.tsx > Posições da carteira > @spec:AC-108 só a cotação com mais de 15 minutos aparece marcada # time=8.23ms",
+      "testName": "src/features/carteiras/detalhe.spec.tsx > Posições da carteira > @spec:AC-108 só a cotação com mais de 15 minutos aparece marcada # time=39.28ms",
       "method": "tap"
     },
     "AC-109": {
       "status": "pass",
-      "testName": "src/features/carteiras/detalhe.spec.tsx > Posições da carteira > @spec:AC-109 a seção \"Encerradas\" lista os tickers com resultado realizado e sem posição aberta # time=4.24ms",
+      "testName": "src/features/carteiras/detalhe.spec.tsx > Posições da carteira > @spec:AC-109 a seção \"Encerradas\" lista os tickers com resultado realizado e sem posição aberta # time=14.29ms",
       "method": "tap"
     },
     "AC-110": {
       "status": "pass",
-      "testName": "src/features/carteiras/detalhe.spec.tsx > Posições da carteira > @spec:AC-110 sem ativo encerrado a seção não aparece # time=2.04ms",
+      "testName": "src/features/carteiras/detalhe.spec.tsx > Posições da carteira > @spec:AC-110 sem ativo encerrado a seção não aparece # time=5.65ms",
       "method": "tap"
     },
     "AC-111": {
       "status": "pass",
-      "testName": "src/features/carteiras/detalhe.spec.tsx > Posições da carteira > @spec:AC-111 a encerrada mostra ticker e resultado, e nada de posição # time=11.39ms",
+      "testName": "src/features/carteiras/detalhe.spec.tsx > Posições da carteira > @spec:AC-111 a encerrada mostra ticker e resultado, e nada de posição # time=9.60ms",
       "method": "tap"
     },
     "AC-112": {
       "status": "pass",
-      "testName": "src/features/carteiras/detalhe.spec.tsx > Movimentações da carteira na tela > @spec:AC-112 mostra apenas as operações desta carteira # time=3.11ms",
+      "testName": "src/features/carteiras/detalhe.spec.tsx > Movimentações da carteira na tela > @spec:AC-112 mostra apenas as operações desta carteira # time=12.47ms",
       "method": "tap"
     },
     "AC-113": {
       "status": "pass",
-      "testName": "src/features/carteiras/carteiras.service.spec.ts > Serviço das carteiras > @spec:AC-113 busca o extrato numa página larga e informa quantas existem no servidor # time=1.13ms",
+      "testName": "src/features/carteiras/carteiras.service.spec.ts > Serviço das carteiras > @spec:AC-113 busca o extrato numa página larga e informa quantas existem no servidor # time=0.82ms",
       "method": "tap"
     },
     "AC-114": {
       "status": "pass",
-      "testName": "src/features/carteiras/detalhe.spec.tsx > Movimentações da carteira na tela > @spec:AC-114 extrato que coube inteiro não recebe aviso de recorte # time=13.11ms",
+      "testName": "src/features/carteiras/detalhe.spec.tsx > Movimentações da carteira na tela > @spec:AC-114 extrato que coube inteiro não recebe aviso de recorte # time=22.44ms",
       "method": "tap"
     },
     "AC-115": {
       "status": "pass",
-      "testName": "src/features/carteiras/carteiras.service.spec.ts > Serviço das carteiras > @spec:AC-115 renomear manda só o nome # time=0.57ms",
+      "testName": "src/features/carteiras/carteiras.service.spec.ts > Serviço das carteiras > @spec:AC-115 renomear manda só o nome # time=0.32ms",
       "method": "tap"
     },
     "AC-116": {
       "status": "pass",
-      "testName": "src/features/carteiras/detalhe.spec.tsx > Detalhe da carteira > @spec:AC-116 renomear troca o nome e preserva totais, posições e movimentações # time=48.42ms",
+      "testName": "src/features/carteiras/detalhe.spec.tsx > Detalhe da carteira > @spec:AC-116 renomear troca o nome e preserva totais, posições e movimentações # time=68.08ms",
       "method": "tap"
     },
     "AC-117": {
       "status": "pass",
-      "testName": "src/features/carteiras/detalhe.spec.tsx > Detalhe da carteira > @spec:AC-117 excluir pede confirmação simples com a consequência descrita # time=53.18ms",
+      "testName": "src/features/carteiras/detalhe.spec.tsx > Detalhe da carteira > @spec:AC-117 excluir pede confirmação simples com a consequência descrita # time=59.25ms",
       "method": "tap"
     },
     "AC-118": {
       "status": "pass",
-      "testName": "src/features/carteiras/detalhe.spec.tsx > Detalhe da carteira > @spec:AC-118 CAR-002 cancela a exclusão com a mensagem acionável # time=111.44ms",
+      "testName": "src/features/carteiras/detalhe.spec.tsx > Detalhe da carteira > @spec:AC-118 CAR-002 cancela a exclusão com a mensagem acionável # time=95.10ms",
       "method": "tap"
     },
     "AC-119": {
       "status": "pass",
-      "testName": "src/features/carteiras/carteiras.service.spec.ts > Serviço das carteiras > @spec:AC-119 excluir chama a remoção da carteira # time=0.36ms",
+      "testName": "src/features/carteiras/carteiras.service.spec.ts > Serviço das carteiras > @spec:AC-119 excluir chama a remoção da carteira # time=0.21ms",
       "method": "tap"
     },
     "AC-120": {
       "status": "pass",
-      "testName": "src/features/carteiras/carteiras.service.spec.ts > Serviço das carteiras > @spec:AC-120 carteira ausente da listagem é tratada como não encontrada # time=0.75ms",
+      "testName": "src/features/carteiras/carteiras.service.spec.ts > Serviço das carteiras > @spec:AC-120 carteira ausente da listagem é tratada como não encontrada # time=0.33ms",
       "method": "tap"
     }
   },

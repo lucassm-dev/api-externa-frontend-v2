@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { feedback } from '@/core/feedback/feedback.service';
+import { Identidade } from '@/core/sessao/sessao.model';
 import { sessao } from '@/core/sessao/sessao.service';
 import { rotas } from '@/rotas';
 import { montarEm } from '@/test/rotas';
@@ -12,12 +13,36 @@ import { DetalheAcao } from './detalhe-acao';
 import { ListaAcoes } from './lista-acoes';
 
 const AGORA = new Date('2026-09-09T14:00:00');
-const PETR4: Acao = { id: 12, ticker: 'PETR4', nomeEmpresa: 'Petróleo Brasileiro S.A.', mercado: 'BR', moeda: 'BRL', cotacaoAtual: 38.42, dataHoraCotacao: '2026-09-09T13:55:00' };
-const AAPL: Acao = { id: 13, ticker: 'AAPL', nomeEmpresa: 'Apple Inc.', mercado: 'US', moeda: 'USD', cotacaoAtual: 231.5, dataHoraCotacao: '2026-09-09T13:00:00' };
+const PETR4: Acao = {
+  id: 12,
+  ticker: 'PETR4',
+  nomeEmpresa: 'Petróleo Brasileiro S.A.',
+  mercado: 'BR',
+  moeda: 'BRL',
+  cotacaoAtual: 38.42,
+  dataHoraCotacao: '2026-09-09T13:55:00',
+};
+const AAPL: Acao = {
+  id: 13,
+  ticker: 'AAPL',
+  nomeEmpresa: 'Apple Inc.',
+  mercado: 'US',
+  moeda: 'USD',
+  cotacaoAtual: 231.5,
+  dataHoraCotacao: '2026-09-09T13:00:00',
+};
 
-const pagina = <T,>(content: T[], extra: Record<string, number> = {}) => ({ content, totalElements: content.length, totalPages: 1, number: 0, size: 20, ...extra });
+const pagina = <T,>(content: T[], extra: Record<string, number> = {}) => ({
+  content,
+  totalElements: content.length,
+  totalPages: 1,
+  number: 0,
+  size: 20,
+  ...extra,
+});
 const busca = (url: string) => new URL(url, 'http://localhost').searchParams;
-const atualizacoes = (chamadas: Chamada[]) => chamadas.filter((c) => c.url.includes('atualizar-cotacao'));
+const atualizacoes = (chamadas: Chamada[]) =>
+  chamadas.filter((c) => c.url.includes('atualizar-cotacao'));
 
 /** Só a data é fixada: parar os timers travaria a espera dos testes. */
 function fixarRelogio() {
@@ -45,7 +70,10 @@ describe('Serviço do catálogo de ações', () => {
 
     const acao = await acoesService.pesquisar(' petr4 ', 'BR');
 
-    expect(servidor.chamadas[0]).toMatchObject({ metodo: 'GET', url: '/acoes/ticker/PETR4?mercado=BR' });
+    expect(servidor.chamadas[0]).toMatchObject({
+      metodo: 'GET',
+      url: '/acoes/ticker/PETR4?mercado=BR',
+    });
     expect(acao.dataHoraCotacao).toBe(PETR4.dataHoraCotacao);
   });
 
@@ -70,7 +98,10 @@ describe('Serviço do catálogo de ações', () => {
 
     await acoesService.atualizarCotacao(12);
 
-    expect(servidor.chamadas[0]).toMatchObject({ metodo: 'PUT', url: '/acoes/12/atualizar-cotacao' });
+    expect(servidor.chamadas[0]).toMatchObject({
+      metodo: 'PUT',
+      url: '/acoes/12/atualizar-cotacao',
+    });
   });
 
   it('@spec:AC-142 forçar manda o pedido explícito de ignorar o cache', async () => {
@@ -80,12 +111,14 @@ describe('Serviço do catálogo de ações', () => {
 
     expect(busca(servidor.chamadas[0].url).get('forcar')).toBe('true');
   });
-
 });
 
 describe('Rotas das ações', () => {
   function abrirComSessao(url: string) {
-    sessao.iniciar({ token: 'jwt', tipo: 'Bearer', expiraEm: new Date(Date.now() + 86_400_000).toISOString() }, 'lucas@exemplo.com');
+    sessao.iniciar(
+      { token: 'jwt', tipo: 'Bearer', expiraEm: new Date(Date.now() + 86_400_000).toISOString() },
+      'lucas@exemplo.com',
+    );
     const servidor = simularServidor(({ url: endereco }) => {
       if (endereco === '/acoes/ticker/PETR4') return json(PETR4);
       return endereco.startsWith('/acoes/ticker/') ? erroPadrao('ACA-001', 404) : json(pagina([]));
@@ -112,18 +145,29 @@ describe('Rotas das ações', () => {
   it('@spec:AC-147 o detalhe abre pelo ticker na URL', async () => {
     const { servidor, caminho } = abrirComSessao('/acoes/PETR4');
 
-    await waitFor(() => expect(document.querySelector('[data-empresa]')?.textContent).toContain('Petróleo Brasileiro S.A.'));
+    await waitFor(() =>
+      expect(document.querySelector('[data-empresa]')?.textContent).toContain(
+        'Petróleo Brasileiro S.A.',
+      ),
+    );
     expect(caminho()).toBe('/acoes/PETR4');
     expect(servidor.para('/acoes/ticker/PETR4')[0].metodo).toBe('GET');
   });
 });
 
-async function abrirLista(responder: (chamada: Chamada) => Response = () => json(pagina([PETR4, AAPL]))) {
+async function abrirLista(
+  responder: (chamada: Chamada) => Response = () => json(pagina([PETR4, AAPL])),
+) {
   const servidor = simularServidor((chamada) => {
     if (!chamada.url.startsWith('/acoes/ticker/')) return responder(chamada);
-    return new URL(chamada.url, 'http://localhost').pathname.endsWith('/PETR4') ? json(PETR4) : erroPadrao('EXT-008', 422);
+    return new URL(chamada.url, 'http://localhost').pathname.endsWith('/PETR4')
+      ? json(PETR4)
+      : erroPadrao('EXT-008', 422);
   });
-  const tela = montarEm({ '/acoes': <ListaAcoes />, '/acoes/:ticker': <p data-tela-detalhe /> }, '/acoes');
+  const tela = montarEm(
+    { '/acoes': <ListaAcoes />, '/acoes/:ticker': <p data-tela-detalhe /> },
+    '/acoes',
+  );
   await esperarElemento(() => tela.raiz.querySelector('[data-acao], [data-proximo-passo]'));
   return { ...tela, servidor };
 }
@@ -131,10 +175,13 @@ async function abrirLista(responder: (chamada: Chamada) => Response = () => json
 /** A lista do mercado abre pelo teclado e a opção é confirmada com Enter, como faria o investidor. */
 function escolherMercado(raiz: HTMLElement, mercado: string) {
   fireEvent.keyDown(raiz.querySelector('[data-lista-suspensa="mercado"]')!, { key: 'Enter' });
-  fireEvent.keyDown(document.querySelector(`[role="option"][data-opcao="${mercado}"]`)!, { key: 'Enter' });
+  fireEvent.keyDown(document.querySelector(`[role="option"][data-opcao="${mercado}"]`)!, {
+    key: 'Enter',
+  });
 }
 
-const mercadoEscolhido = (raiz: HTMLElement) => raiz.querySelector('[data-lista-suspensa="mercado"]')?.textContent;
+const mercadoEscolhido = (raiz: HTMLElement) =>
+  raiz.querySelector('[data-lista-suspensa="mercado"]')?.textContent;
 
 function buscarTicker(raiz: HTMLElement, termo: string, mercado?: string) {
   fireEvent.change(raiz.querySelector('input[name="termo"]')!, { target: { value: termo } });
@@ -142,14 +189,33 @@ function buscarTicker(raiz: HTMLElement, termo: string, mercado?: string) {
   fireEvent.submit(raiz.querySelector('form')!);
 }
 
+function entrarComo(papel: Identidade['papel']) {
+  sessao.iniciar(
+    { token: 'jwt', tipo: 'Bearer', expiraEm: new Date(Date.now() + 86_400_000).toISOString() },
+    'lucas@exemplo.com',
+    {
+      papel,
+      nome: null,
+      fotoUrl: null,
+    },
+  );
+}
+
+/** A busca com mercado e a inclusão de ação nova são do ADMIN (AC-420); o investidor tem o próprio bloco. */
 describe('Lista de ações', () => {
-  beforeEach(fixarRelogio);
+  beforeEach(() => {
+    fixarRelogio();
+    entrarComo('ADMIN');
+  });
+  afterEach(() => sessao.encerrar());
 
   it('@spec:AC-130 o título é "Ações" e o catálogo é declarado compartilhado', async () => {
     const { raiz } = await abrirLista();
 
     expect(raiz.querySelector('h1')?.textContent?.trim()).toBe('Ações');
-    expect(raiz.querySelector('[data-catalogo-compartilhado]')?.textContent).toContain('compartilhado');
+    expect(raiz.querySelector('[data-catalogo-compartilhado]')?.textContent).toContain(
+      'compartilhado',
+    );
     expect((raiz.textContent ?? '').toLowerCase()).not.toContain('minhas ações');
   });
 
@@ -160,12 +226,16 @@ describe('Lista de ações', () => {
     expect(linhas).toHaveLength(2);
     const brasileira = linhas[0];
     expect(brasileira.querySelector('[data-ticker]')?.textContent).toContain('PETR4');
-    expect(brasileira.querySelector('[data-empresa]')?.textContent).toContain('Petróleo Brasileiro S.A.');
+    expect(brasileira.querySelector('[data-empresa]')?.textContent).toContain(
+      'Petróleo Brasileiro S.A.',
+    );
     expect(brasileira.querySelector('[data-mercado]')?.textContent).toContain('Brasil');
     expect(brasileira.querySelector('[data-moeda]')?.textContent).toContain('BRL');
     expect(brasileira.querySelector('[data-horario]')?.textContent).toContain('13:55');
     // Nenhuma cotação sem horário: cada preço exibido tem o seu (ADR-005).
-    expect(raiz.querySelectorAll('[data-numero]').length).toBe(raiz.querySelectorAll('[data-horario]').length);
+    expect(raiz.querySelectorAll('[data-numero]').length).toBe(
+      raiz.querySelectorAll('[data-horario]').length,
+    );
   });
 
   it('@spec:AC-135 cotação com mais de 15 minutos aparece marcada, a recente não', async () => {
@@ -179,12 +249,18 @@ describe('Lista de ações', () => {
 
   it('@spec:AC-132 avançar de página busca a página pedida e mantém a ordem do servidor', async () => {
     const { raiz, servidor } = await abrirLista(({ url }) =>
-      busca(url).get('page') === '1' ? json(pagina([AAPL, PETR4], { number: 1, totalPages: 2, totalElements: 40 })) : json(pagina([PETR4, AAPL], { totalPages: 2, totalElements: 40 })),
+      busca(url).get('page') === '1'
+        ? json(pagina([AAPL, PETR4], { number: 1, totalPages: 2, totalElements: 40 }))
+        : json(pagina([PETR4, AAPL], { totalPages: 2, totalElements: 40 })),
     );
 
     fireEvent.click(raiz.querySelector('[data-proxima]')!);
 
-    await waitFor(() => expect([...raiz.querySelectorAll('[data-ticker]')].map((t) => t.textContent?.trim())).toEqual(['AAPL', 'PETR4']));
+    await waitFor(() =>
+      expect([...raiz.querySelectorAll('[data-ticker]')].map((t) => t.textContent?.trim())).toEqual(
+        ['AAPL', 'PETR4'],
+      ),
+    );
     expect(busca(servidor.chamadas.at(-1)!.url).get('page')).toBe('1');
   });
 
@@ -202,7 +278,9 @@ describe('Lista de ações', () => {
     buscarTicker(raiz, 'petr4');
 
     await waitFor(() => expect(caminho()).toBe('/acoes/PETR4'));
-    expect(servidor.para('/acoes/ticker/PETR4').map((c) => c.url)).toEqual(['/acoes/ticker/PETR4?mercado=BR']);
+    expect(servidor.para('/acoes/ticker/PETR4').map((c) => c.url)).toEqual([
+      '/acoes/ticker/PETR4?mercado=BR',
+    ]);
     expect(servidor.chamadas.filter((c) => c.metodo === 'POST')).toEqual([]);
   });
 
@@ -211,7 +289,11 @@ describe('Lista de ações', () => {
 
     buscarTicker(raiz, 'aapl', 'US');
 
-    await waitFor(() => expect(servidor.para('/acoes/ticker/AAPL').map((c) => c.url)).toEqual(['/acoes/ticker/AAPL?mercado=US']));
+    await waitFor(() =>
+      expect(servidor.para('/acoes/ticker/AAPL').map((c) => c.url)).toEqual([
+        '/acoes/ticker/AAPL?mercado=US',
+      ]),
+    );
   });
 
   it('@spec:AC-415 a escolha do mercado abre a lista do produto, com bolsa e moeda e a escolha marcada', async () => {
@@ -251,9 +333,14 @@ describe('Lista de ações', () => {
   it('@spec:AC-412 enviar de novo durante a pesquisa não dispara outra', async () => {
     let liberar: (resposta: Response) => void = () => undefined;
     const servidor = simularServidor((chamada) =>
-      chamada.url.startsWith('/acoes/ticker/') ? new Promise<Response>((resolver) => (liberar = resolver)) : json(pagina([PETR4, AAPL])),
+      chamada.url.startsWith('/acoes/ticker/')
+        ? new Promise<Response>((resolver) => (liberar = resolver))
+        : json(pagina([PETR4, AAPL])),
     );
-    const tela = montarEm({ '/acoes': <ListaAcoes />, '/acoes/:ticker': <p data-tela-detalhe /> }, '/acoes');
+    const tela = montarEm(
+      { '/acoes': <ListaAcoes />, '/acoes/:ticker': <p data-tela-detalhe /> },
+      '/acoes',
+    );
     await esperarElemento(() => tela.raiz.querySelector('[data-acao]'));
 
     buscarTicker(tela.raiz, 'PETR4');
@@ -268,7 +355,11 @@ describe('Lista de ações', () => {
   it('@spec:AC-134 a lista não marca posse nem consulta posições do investidor', async () => {
     const { raiz, servidor } = await abrirLista();
 
-    expect(servidor.chamadas.map((c) => c.url).filter((url) => /posicoes|consolidado|^\/carteiras/.test(url))).toEqual([]);
+    expect(
+      servidor.chamadas
+        .map((c) => c.url)
+        .filter((url) => /posicoes|consolidado|^\/carteiras/.test(url)),
+    ).toEqual([]);
     expect(raiz.querySelector('[data-selo]')).toBeNull();
     expect((raiz.textContent ?? '').toLowerCase()).not.toContain('você possui');
   });
@@ -286,7 +377,9 @@ describe('Lista de ações', () => {
     const { raiz } = await abrirLista();
 
     const primeira = raiz.querySelector('[data-acao]')!;
-    expect(primeira.querySelector('[data-monograma]')?.getAttribute('aria-label')).toContain('PETR4');
+    expect(primeira.querySelector('[data-monograma]')?.getAttribute('aria-label')).toContain(
+      'PETR4',
+    );
     expect(primeira.querySelector('[data-ticker]')?.textContent).toContain('PETR4');
   });
 
@@ -310,9 +403,13 @@ describe('Lista de ações', () => {
     expect(raiz.querySelector('[data-proxima]')?.hasAttribute('disabled')).toBe(false);
 
     fireEvent.click(raiz.querySelector('[data-proxima]')!);
-    await waitFor(() => expect(raiz.querySelector('[data-pagina]')?.textContent).toMatch(/Página 2 de 3/));
+    await waitFor(() =>
+      expect(raiz.querySelector('[data-pagina]')?.textContent).toMatch(/Página 2 de 3/),
+    );
     fireEvent.click(raiz.querySelector('[data-proxima]')!);
-    await waitFor(() => expect(raiz.querySelector('[data-pagina]')?.textContent).toMatch(/Página 3 de 3/));
+    await waitFor(() =>
+      expect(raiz.querySelector('[data-pagina]')?.textContent).toMatch(/Página 3 de 3/),
+    );
     expect(raiz.querySelector('[data-proxima]')?.hasAttribute('disabled')).toBe(true);
     expect(raiz.querySelector('[data-anterior]')?.hasAttribute('disabled')).toBe(false);
   });
@@ -331,6 +428,69 @@ describe('Lista de ações', () => {
   });
 });
 
+describe('Busca por papel', () => {
+  afterEach(() => sessao.encerrar());
+
+  async function abrirComoInvestidor() {
+    entrarComo('INVESTIDOR');
+    const servidor = simularServidor(({ url }) => {
+      if (url === '/acoes/ticker/PETR4') return json(PETR4);
+      return url.startsWith('/acoes/ticker/')
+        ? erroPadrao('ACA-001', 404)
+        : json(pagina([PETR4, AAPL]));
+    });
+    const tela = montarEm(
+      { '/acoes': <ListaAcoes />, '/acoes/:ticker': <p data-tela-detalhe /> },
+      '/acoes',
+    );
+    await esperarElemento(() => tela.raiz.querySelector('[data-acao]'));
+    return { ...tela, servidor };
+  }
+
+  it('@spec:AC-418 o investidor busca sem escolha de mercado e abre a ação do catálogo', async () => {
+    const { raiz, caminho, servidor } = await abrirComoInvestidor();
+
+    expect(raiz.querySelector('[data-lista-suspensa="mercado"]')).toBeNull();
+    buscarTicker(raiz, 'petr4');
+
+    await waitFor(() => expect(caminho()).toBe('/acoes/PETR4'));
+    expect(servidor.para('/acoes/ticker/PETR4').map((c) => c.url)).toEqual(['/acoes/ticker/PETR4']);
+  });
+
+  it('@spec:AC-419 ticker fora do catálogo é dito ao investidor no campo, sem sair da lista', async () => {
+    const { raiz, caminho } = await abrirComoInvestidor();
+
+    buscarTicker(raiz, 'XXXX3');
+
+    await waitFor(() =>
+      expect(raiz.querySelector('[data-campo="termo"] [data-erro]')?.textContent).toBe(
+        'Esta ação ainda não está no catálogo. Só o administrador inclui ações novas.',
+      ),
+    );
+    expect((raiz.querySelector('input[name="termo"]') as HTMLInputElement).value).toBe('XXXX3');
+    expect(caminho()).toBe('/acoes');
+  });
+
+  it('@spec:AC-420 o ADMIN escolhe o mercado e a ação nova abre no detalhe', async () => {
+    entrarComo('ADMIN');
+    const servidor = simularServidor(({ url }) =>
+      url.startsWith('/acoes/ticker/') ? json(AAPL) : json(pagina([PETR4])),
+    );
+    const { raiz, caminho } = montarEm(
+      { '/acoes': <ListaAcoes />, '/acoes/:ticker': <p data-tela-detalhe /> },
+      '/acoes',
+    );
+    await esperarElemento(() => raiz.querySelector('[data-acao]'));
+
+    buscarTicker(raiz, 'aapl', 'US');
+
+    await waitFor(() => expect(caminho()).toBe('/acoes/AAPL'));
+    expect(servidor.para('/acoes/ticker/AAPL').map((c) => c.url)).toEqual([
+      '/acoes/ticker/AAPL?mercado=US',
+    ]);
+  });
+});
+
 interface CenarioDoDetalhe {
   acao?: Acao | null;
   /** Respostas da atualização de cotação, na ordem dos pedidos. */
@@ -342,17 +502,24 @@ async function abrirDetalhe({ acao = PETR4, atualizacoes: respostas = [] }: Cena
     if (metodo === 'PUT') return respostas.shift()!();
     return acao ? json(acao) : erroPadrao('ACA-001', 404);
   });
-  const tela = montarEm({ '/acoes/:ticker': <DetalheAcao />, '/acoes': <p data-tela-lista /> }, '/acoes/PETR4');
+  const tela = montarEm(
+    { '/acoes/:ticker': <DetalheAcao />, '/acoes': <p data-tela-lista /> },
+    '/acoes/PETR4',
+  );
   if (acao) await esperarElemento(() => tela.raiz.querySelector('[data-atualizar]'));
   return { ...tela, servidor };
 }
 
-const precoNaTela = (raiz: HTMLElement) => raiz.querySelector('[data-valor-com-horario] [data-numero]')?.textContent ?? '';
-const aviso = (raiz: HTMLElement) => raiz.querySelector('[data-nivel] [data-mensagem]')?.textContent;
+const precoNaTela = (raiz: HTMLElement) =>
+  raiz.querySelector('[data-valor-com-horario] [data-numero]')?.textContent ?? '';
+const aviso = (raiz: HTMLElement) =>
+  raiz.querySelector('[data-nivel] [data-mensagem]')?.textContent;
 
 async function atualizar(raiz: HTMLElement, botao = '[data-atualizar]') {
   fireEvent.click(raiz.querySelector(botao)!);
-  await waitFor(() => expect(raiz.querySelector('[data-atualizar]')?.textContent).toContain('Atualizar cotação'));
+  await waitFor(() =>
+    expect(raiz.querySelector('[data-atualizar]')?.textContent).toContain('Atualizar cotação'),
+  );
 }
 
 describe('Detalhe da ação', () => {
@@ -368,7 +535,9 @@ describe('Detalhe da ação', () => {
   });
 
   it('@spec:AC-135 cotação com mais de 15 minutos aparece marcada como defasada', async () => {
-    const { raiz } = await abrirDetalhe({ acao: { ...PETR4, dataHoraCotacao: '2026-09-09T13:00:00' } });
+    const { raiz } = await abrirDetalhe({
+      acao: { ...PETR4, dataHoraCotacao: '2026-09-09T13:00:00' },
+    });
 
     const valor = raiz.querySelector('[data-valor-com-horario]');
     expect(valor?.getAttribute('data-defasado')).toBe('true');
@@ -376,7 +545,11 @@ describe('Detalhe da ação', () => {
   });
 
   it('@spec:AC-137 preço novo troca número e horário na tela', async () => {
-    const { raiz } = await abrirDetalhe({ atualizacoes: [() => json({ ...PETR4, cotacaoAtual: 39.9, dataHoraCotacao: '2026-09-09T14:00:00' })] });
+    const { raiz } = await abrirDetalhe({
+      atualizacoes: [
+        () => json({ ...PETR4, cotacaoAtual: 39.9, dataHoraCotacao: '2026-09-09T14:00:00' }),
+      ],
+    });
 
     await atualizar(raiz);
 
@@ -405,7 +578,9 @@ describe('Detalhe da ação', () => {
 
     await atualizar(raiz);
 
-    expect(aviso(raiz)).toBe('O limite de consultas da fonte foi atingido. O preço exibido é de 13:55.');
+    expect(aviso(raiz)).toBe(
+      'O limite de consultas da fonte foi atingido. O preço exibido é de 13:55.',
+    );
     expect(precoNaTela(raiz)).toContain('38,42');
     expect(raiz.querySelector('[data-horario]')?.textContent).toContain('13:55');
   });
@@ -421,7 +596,9 @@ describe('Detalhe da ação', () => {
   });
 
   it('@spec:AC-141 forçar só aparece depois de o cache ter sido reaproveitado', async () => {
-    const { raiz } = await abrirDetalhe({ atualizacoes: [() => erroPadrao('EXT-009', 429), () => json(PETR4)] });
+    const { raiz } = await abrirDetalhe({
+      atualizacoes: [() => erroPadrao('EXT-009', 429), () => json(PETR4)],
+    });
     expect(raiz.querySelector('[data-forcar]')).toBeNull();
 
     await atualizar(raiz);
@@ -434,7 +611,10 @@ describe('Detalhe da ação', () => {
 
   it('@spec:AC-142 forçar envia o pedido de ignorar o cache, e só então', async () => {
     const { raiz, servidor } = await abrirDetalhe({
-      atualizacoes: [() => json(PETR4), () => json({ ...PETR4, cotacaoAtual: 40.1, dataHoraCotacao: '2026-09-09T14:00:00' })],
+      atualizacoes: [
+        () => json(PETR4),
+        () => json({ ...PETR4, cotacaoAtual: 40.1, dataHoraCotacao: '2026-09-09T14:00:00' }),
+      ],
     });
 
     await atualizar(raiz);
