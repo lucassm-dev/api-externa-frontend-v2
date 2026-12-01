@@ -62,7 +62,7 @@
 ## T-135 — Porta ações [concluida]
 
 - Refs: US-083, AC-303
-- Arquivos: src/features/acoes/acoes.model.ts, src/features/acoes/acoes.service.ts, src/features/acoes/acoes.spec.tsx, src/features/acoes/cadastro-acao.tsx, src/features/acoes/desfecho-cotacao.spec.ts, src/features/acoes/desfecho-cotacao.ts, src/features/acoes/detalhe-acao.tsx, src/features/acoes/lista-acoes.tsx
+- Arquivos: src/features/acoes/acoes.model.ts, src/features/acoes/acoes.service.ts, src/features/acoes/acoes.spec.tsx, src/features/acoes/desfecho-cotacao.spec.ts, src/features/acoes/desfecho-cotacao.ts, src/features/acoes/detalhe-acao.tsx, src/features/acoes/lista-acoes.tsx
 
 ## T-136 — Porta operações [concluida]
 

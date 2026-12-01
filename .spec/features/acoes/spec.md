@@ -35,30 +35,30 @@ que é por id.
 
 ## Histórias
 
-### US-036 — Cadastrar ação informando ticker e mercado
+### ~~US-036~~ — Cadastrar ação informando ticker e mercado (superado por acao-pela-busca, US-113)
 
 Como investidor, quero cadastrar uma ação informando apenas o ticker e o mercado, para
 poder operá-la sem digitar nome de empresa nem preço que o sistema já sabe buscar.
 
-#### AC-121 — O cadastro pede exatamente dois campos, ticker e mercado
+#### ~~AC-121~~ — O cadastro pede exatamente dois campos, ticker e mercado (superado por acao-pela-busca, AC-410)
 
 - **Dado** um investidor com carteira ativa na tela de cadastro de ação
 - **Quando** ele olha o formulário
 - **Então** existem exatamente dois campos de entrada — ticker e mercado (Brasil ou Estados Unidos) — e nenhum campo de nome da empresa, moeda, cotação ou horário aparece para ele preencher
 
-#### AC-122 — Cadastro aceito leva à ação com nome, moeda e cotação datada
+#### ~~AC-122~~ — Cadastro aceito leva à ação com nome, moeda e cotação datada (superado por acao-pela-busca, AC-410)
 
 - **Dado** um ticker que existe na fonte do mercado escolhido
 - **Quando** o cadastro é aceito
 - **Então** o investidor vê a ação recém-criada com ticker, nome da empresa, mercado, moeda e a cotação acompanhada do horário em que ela foi obtida
 
-#### AC-123 — Envio duplicado é impossível enquanto a consulta corre
+#### ~~AC-123~~ — Envio duplicado é impossível enquanto a consulta corre (superado por acao-pela-busca, AC-412)
 
 - **Dado** um cadastro já enviado e ainda sem resposta do servidor
 - **Quando** o investidor aciona o botão de confirmar mais vezes
 - **Então** nenhuma requisição adicional de cadastro sai, e o botão permanece indisponível até a resposta chegar
 
-#### AC-124 — Ticker inexistente na fonte não cria registro e mantém o que foi digitado
+#### ~~AC-124~~ — Ticker inexistente na fonte não cria registro e mantém o que foi digitado (superado por acao-pela-busca, AC-411)
 
 - **Dado** um cadastro recusado com EXT-008
 - **Quando** a tela trata a recusa
@@ -123,7 +123,7 @@ cadastrar uma que já existe.
 - **Quando** o investidor avança de página
 - **Então** a próxima página é buscada do servidor com o número pedido, e a ordem exibida é a que o servidor devolveu
 
-#### AC-133 — Busca por ticker abre a ação; sem resultado, é estado vazio com oferta de cadastrar
+#### ~~AC-133~~ — Busca por ticker abre a ação; sem resultado, é estado vazio com oferta de cadastrar (superado por acao-pela-busca, AC-409, AC-410)
 
 - **Dado** um investidor que busca um ticker na lista
 - **Quando** o ticker existe no catálogo

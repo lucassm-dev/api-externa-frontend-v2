@@ -1,0 +1,536 @@
+{
+  "version": 1,
+  "large": false,
+  "domains": [],
+  "decisions": [
+    {
+      "conflictId": "cadastro-de-acao-sai",
+      "choice": "prosseguir",
+      "answer": "Busca com mercado (Recommended): a busca ganha a escolha Brasil/EUA (Brasil marcado); pesquisar um ticker fora do catálogo já o inclui e abre a ação; EXT-008 no campo.",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71)",
+      "fingerprint": "4729efe4f2cb9799a8b439baf2bd413ce1f19ccd23bb8eaff6a6acf2e7fc5ff1",
+      "ownFingerprint": "fb9cec8dc8e2190c66dba61873a6dfb11e6d9e0196ae307b6358767d8853e95a",
+      "conflictFingerprint": "88fe8356c30c24e431f77cd098483fab2ba7005cfb606f66fc08992a15a11d5b",
+      "answeredAt": "2026-11-30T23:59:38.853Z"
+    },
+    {
+      "conflictId": "impacto:acesso",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71)",
+      "fingerprint": "4729efe4f2cb9799a8b439baf2bd413ce1f19ccd23bb8eaff6a6acf2e7fc5ff1",
+      "ownFingerprint": "fb9cec8dc8e2190c66dba61873a6dfb11e6d9e0196ae307b6358767d8853e95a",
+      "conflictFingerprint": "bfc7745a9671dee1c81ce05f3d6be6e08463ddb4347d349f75e1bb0248e67eaf",
+      "answeredAt": "2026-11-30T23:59:39.320Z"
+    },
+    {
+      "conflictId": "impacto:acoes",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71)",
+      "fingerprint": "4729efe4f2cb9799a8b439baf2bd413ce1f19ccd23bb8eaff6a6acf2e7fc5ff1",
+      "ownFingerprint": "fb9cec8dc8e2190c66dba61873a6dfb11e6d9e0196ae307b6358767d8853e95a",
+      "conflictFingerprint": "14b0b570a21a51804b1ad0a46a3b61988b709cb462fd452b0e70f0424c1ceefa",
+      "answeredAt": "2026-11-30T23:59:39.650Z"
+    },
+    {
+      "conflictId": "impacto:administracao",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71)",
+      "fingerprint": "4729efe4f2cb9799a8b439baf2bd413ce1f19ccd23bb8eaff6a6acf2e7fc5ff1",
+      "ownFingerprint": "fb9cec8dc8e2190c66dba61873a6dfb11e6d9e0196ae307b6358767d8853e95a",
+      "conflictFingerprint": "0d4bbb801bdde0701646ccbb28e585914ff89b58581c734470333ec348a4e7ec",
+      "answeredAt": "2026-11-30T23:59:39.980Z"
+    },
+    {
+      "conflictId": "impacto:conta",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71)",
+      "fingerprint": "4729efe4f2cb9799a8b439baf2bd413ce1f19ccd23bb8eaff6a6acf2e7fc5ff1",
+      "ownFingerprint": "fb9cec8dc8e2190c66dba61873a6dfb11e6d9e0196ae307b6358767d8853e95a",
+      "conflictFingerprint": "fc32f671dae2733fd36b156c9faa97a0809fb7aa2cc8a5e825071d6186c907e6",
+      "answeredAt": "2026-11-30T23:59:40.310Z"
+    },
+    {
+      "conflictId": "impacto:desempenho",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71)",
+      "fingerprint": "4729efe4f2cb9799a8b439baf2bd413ce1f19ccd23bb8eaff6a6acf2e7fc5ff1",
+      "ownFingerprint": "fb9cec8dc8e2190c66dba61873a6dfb11e6d9e0196ae307b6358767d8853e95a",
+      "conflictFingerprint": "b695f3ae4f69e3978cfacc673ca3a17a06a3ad01ff1d28fd75ec5bf66cc5c46f",
+      "answeredAt": "2026-11-30T23:59:40.646Z"
+    },
+    {
+      "conflictId": "impacto:estrutura-visual",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71)",
+      "fingerprint": "4729efe4f2cb9799a8b439baf2bd413ce1f19ccd23bb8eaff6a6acf2e7fc5ff1",
+      "ownFingerprint": "fb9cec8dc8e2190c66dba61873a6dfb11e6d9e0196ae307b6358767d8853e95a",
+      "conflictFingerprint": "2726b7da585c7d35fc8f40929feb56635a8f3e9c4d1b43b29a83ce8e7a0001ae",
+      "answeredAt": "2026-11-30T23:59:40.984Z"
+    },
+    {
+      "conflictId": "impacto:fundacao",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71)",
+      "fingerprint": "4729efe4f2cb9799a8b439baf2bd413ce1f19ccd23bb8eaff6a6acf2e7fc5ff1",
+      "ownFingerprint": "fb9cec8dc8e2190c66dba61873a6dfb11e6d9e0196ae307b6358767d8853e95a",
+      "conflictFingerprint": "b8d9acb08ba789298c645076a44bbe1ff0b29428765e47a9ee9eb6e4406665c5",
+      "answeredAt": "2026-11-30T23:59:41.320Z"
+    },
+    {
+      "conflictId": "impacto:identidade-papel",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71)",
+      "fingerprint": "4729efe4f2cb9799a8b439baf2bd413ce1f19ccd23bb8eaff6a6acf2e7fc5ff1",
+      "ownFingerprint": "fb9cec8dc8e2190c66dba61873a6dfb11e6d9e0196ae307b6358767d8853e95a",
+      "conflictFingerprint": "4aea190666c5ed45d9b9a510ddae79d9f5b3a231681d30ff8dc91e1fc7a010f6",
+      "answeredAt": "2026-11-30T23:59:41.656Z"
+    },
+    {
+      "conflictId": "impacto:migracao-react",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71)",
+      "fingerprint": "4729efe4f2cb9799a8b439baf2bd413ce1f19ccd23bb8eaff6a6acf2e7fc5ff1",
+      "ownFingerprint": "fb9cec8dc8e2190c66dba61873a6dfb11e6d9e0196ae307b6358767d8853e95a",
+      "conflictFingerprint": "3083450ab1209f56107c58586df784bb5c12b910c8b300cff4d21e7e6b8176e4",
+      "answeredAt": "2026-11-30T23:59:41.989Z"
+    },
+    {
+      "conflictId": "impacto:operacoes",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71)",
+      "fingerprint": "4729efe4f2cb9799a8b439baf2bd413ce1f19ccd23bb8eaff6a6acf2e7fc5ff1",
+      "ownFingerprint": "fb9cec8dc8e2190c66dba61873a6dfb11e6d9e0196ae307b6358767d8853e95a",
+      "conflictFingerprint": "02d3dc33d3ecb858eb41a310ab964812bf82cce43cb0bb362d63c11f5ec18a21",
+      "answeredAt": "2026-11-30T23:59:42.319Z"
+    },
+    {
+      "conflictId": "impacto:relatorios",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71)",
+      "fingerprint": "4729efe4f2cb9799a8b439baf2bd413ce1f19ccd23bb8eaff6a6acf2e7fc5ff1",
+      "ownFingerprint": "fb9cec8dc8e2190c66dba61873a6dfb11e6d9e0196ae307b6358767d8853e95a",
+      "conflictFingerprint": "f6423283c5276dd3fc7f4177ca154dbbc82b082a9f8fb79482bfe06f41102910",
+      "answeredAt": "2026-11-30T23:59:42.648Z"
+    },
+    {
+      "conflictId": "impacto:repaginacao-tabelas",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71)",
+      "fingerprint": "4729efe4f2cb9799a8b439baf2bd413ce1f19ccd23bb8eaff6a6acf2e7fc5ff1",
+      "ownFingerprint": "fb9cec8dc8e2190c66dba61873a6dfb11e6d9e0196ae307b6358767d8853e95a",
+      "conflictFingerprint": "4ed10e00e185cf137a14abb2d54cb3e3de43f88e159f22d5cb65a6424a092456",
+      "answeredAt": "2026-11-30T23:59:42.980Z"
+    },
+    {
+      "conflictId": "impacto:repaginacao-visual",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71)",
+      "fingerprint": "4729efe4f2cb9799a8b439baf2bd413ce1f19ccd23bb8eaff6a6acf2e7fc5ff1",
+      "ownFingerprint": "fb9cec8dc8e2190c66dba61873a6dfb11e6d9e0196ae307b6358767d8853e95a",
+      "conflictFingerprint": "501e814ec442d24a66526a40d416d2082c4c2fa4a6da79d647f2ef1b78552b28",
+      "answeredAt": "2026-11-30T23:59:43.311Z"
+    },
+    {
+      "conflictId": "impacto:acesso",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71)",
+      "fingerprint": "03e13fcf6f12e0b01153db4f009a3ee990a075ff8fa0c7eb6007712dcbd4c10d",
+      "ownFingerprint": "c87a6227d6a07abd3361cb15b8036db37c5e6601bbab60cc5edd37c611e3d68e",
+      "conflictFingerprint": "bfc7745a9671dee1c81ce05f3d6be6e08463ddb4347d349f75e1bb0248e67eaf",
+      "answeredAt": "2026-12-01T00:06:32.826Z"
+    },
+    {
+      "conflictId": "impacto:acoes",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71)",
+      "fingerprint": "03e13fcf6f12e0b01153db4f009a3ee990a075ff8fa0c7eb6007712dcbd4c10d",
+      "ownFingerprint": "c87a6227d6a07abd3361cb15b8036db37c5e6601bbab60cc5edd37c611e3d68e",
+      "conflictFingerprint": "001a54d89a27c57a90cc74126f105275362e1d1061e4be0cbf471d0ba8c37a4a",
+      "answeredAt": "2026-12-01T00:06:33.169Z"
+    },
+    {
+      "conflictId": "impacto:administracao",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71)",
+      "fingerprint": "03e13fcf6f12e0b01153db4f009a3ee990a075ff8fa0c7eb6007712dcbd4c10d",
+      "ownFingerprint": "c87a6227d6a07abd3361cb15b8036db37c5e6601bbab60cc5edd37c611e3d68e",
+      "conflictFingerprint": "0d4bbb801bdde0701646ccbb28e585914ff89b58581c734470333ec348a4e7ec",
+      "answeredAt": "2026-12-01T00:06:33.515Z"
+    },
+    {
+      "conflictId": "impacto:conta",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71)",
+      "fingerprint": "03e13fcf6f12e0b01153db4f009a3ee990a075ff8fa0c7eb6007712dcbd4c10d",
+      "ownFingerprint": "c87a6227d6a07abd3361cb15b8036db37c5e6601bbab60cc5edd37c611e3d68e",
+      "conflictFingerprint": "fc32f671dae2733fd36b156c9faa97a0809fb7aa2cc8a5e825071d6186c907e6",
+      "answeredAt": "2026-12-01T00:06:33.861Z"
+    },
+    {
+      "conflictId": "impacto:desempenho",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71)",
+      "fingerprint": "03e13fcf6f12e0b01153db4f009a3ee990a075ff8fa0c7eb6007712dcbd4c10d",
+      "ownFingerprint": "c87a6227d6a07abd3361cb15b8036db37c5e6601bbab60cc5edd37c611e3d68e",
+      "conflictFingerprint": "b695f3ae4f69e3978cfacc673ca3a17a06a3ad01ff1d28fd75ec5bf66cc5c46f",
+      "answeredAt": "2026-12-01T00:06:34.201Z"
+    },
+    {
+      "conflictId": "impacto:estrutura-visual",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71)",
+      "fingerprint": "03e13fcf6f12e0b01153db4f009a3ee990a075ff8fa0c7eb6007712dcbd4c10d",
+      "ownFingerprint": "c87a6227d6a07abd3361cb15b8036db37c5e6601bbab60cc5edd37c611e3d68e",
+      "conflictFingerprint": "6cd6435a9d5ad334c3c3685e58d1b61c0751f79cd529a59cc7f3fdfbb215240e",
+      "answeredAt": "2026-12-01T00:06:34.536Z"
+    },
+    {
+      "conflictId": "impacto:fundacao",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71)",
+      "fingerprint": "03e13fcf6f12e0b01153db4f009a3ee990a075ff8fa0c7eb6007712dcbd4c10d",
+      "ownFingerprint": "c87a6227d6a07abd3361cb15b8036db37c5e6601bbab60cc5edd37c611e3d68e",
+      "conflictFingerprint": "b8d9acb08ba789298c645076a44bbe1ff0b29428765e47a9ee9eb6e4406665c5",
+      "answeredAt": "2026-12-01T00:06:34.875Z"
+    },
+    {
+      "conflictId": "impacto:identidade-papel",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71)",
+      "fingerprint": "03e13fcf6f12e0b01153db4f009a3ee990a075ff8fa0c7eb6007712dcbd4c10d",
+      "ownFingerprint": "c87a6227d6a07abd3361cb15b8036db37c5e6601bbab60cc5edd37c611e3d68e",
+      "conflictFingerprint": "ad2ba057144f2f6623162a4d5448b0df2e6f135046ed51d3729cb06f417f81d5",
+      "answeredAt": "2026-12-01T00:06:35.217Z"
+    },
+    {
+      "conflictId": "impacto:migracao-react",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71)",
+      "fingerprint": "03e13fcf6f12e0b01153db4f009a3ee990a075ff8fa0c7eb6007712dcbd4c10d",
+      "ownFingerprint": "c87a6227d6a07abd3361cb15b8036db37c5e6601bbab60cc5edd37c611e3d68e",
+      "conflictFingerprint": "f538eef4f364c87d80bd2a4d7de217e8e5a52d46292123b657e2ce34f238f1b6",
+      "answeredAt": "2026-12-01T00:06:35.553Z"
+    },
+    {
+      "conflictId": "impacto:operacoes",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71)",
+      "fingerprint": "03e13fcf6f12e0b01153db4f009a3ee990a075ff8fa0c7eb6007712dcbd4c10d",
+      "ownFingerprint": "c87a6227d6a07abd3361cb15b8036db37c5e6601bbab60cc5edd37c611e3d68e",
+      "conflictFingerprint": "02d3dc33d3ecb858eb41a310ab964812bf82cce43cb0bb362d63c11f5ec18a21",
+      "answeredAt": "2026-12-01T00:06:35.899Z"
+    },
+    {
+      "conflictId": "impacto:relatorios",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71)",
+      "fingerprint": "03e13fcf6f12e0b01153db4f009a3ee990a075ff8fa0c7eb6007712dcbd4c10d",
+      "ownFingerprint": "c87a6227d6a07abd3361cb15b8036db37c5e6601bbab60cc5edd37c611e3d68e",
+      "conflictFingerprint": "f6423283c5276dd3fc7f4177ca154dbbc82b082a9f8fb79482bfe06f41102910",
+      "answeredAt": "2026-12-01T00:06:36.250Z"
+    },
+    {
+      "conflictId": "impacto:repaginacao-tabelas",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71)",
+      "fingerprint": "03e13fcf6f12e0b01153db4f009a3ee990a075ff8fa0c7eb6007712dcbd4c10d",
+      "ownFingerprint": "c87a6227d6a07abd3361cb15b8036db37c5e6601bbab60cc5edd37c611e3d68e",
+      "conflictFingerprint": "6f661eca954100d0f20d6b334b0029485fd89fe2365dd2e2e0c1da74888d3a98",
+      "answeredAt": "2026-12-01T00:06:36.592Z"
+    },
+    {
+      "conflictId": "impacto:repaginacao-visual",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71)",
+      "fingerprint": "03e13fcf6f12e0b01153db4f009a3ee990a075ff8fa0c7eb6007712dcbd4c10d",
+      "ownFingerprint": "c87a6227d6a07abd3361cb15b8036db37c5e6601bbab60cc5edd37c611e3d68e",
+      "conflictFingerprint": "501e814ec442d24a66526a40d416d2082c4c2fa4a6da79d647f2ef1b78552b28",
+      "answeredAt": "2026-12-01T00:06:36.938Z"
+    },
+    {
+      "conflictId": "cadastro-de-acao-sai",
+      "choice": "prosseguir",
+      "answer": "Busca com mercado (Recommended): a busca ganha a escolha Brasil/EUA (Brasil marcado); pesquisar um ticker fora do catálogo já o inclui e abre a ação; EXT-008 no campo.",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71)",
+      "fingerprint": "03e13fcf6f12e0b01153db4f009a3ee990a075ff8fa0c7eb6007712dcbd4c10d",
+      "ownFingerprint": "c87a6227d6a07abd3361cb15b8036db37c5e6601bbab60cc5edd37c611e3d68e",
+      "conflictFingerprint": "88fe8356c30c24e431f77cd098483fab2ba7005cfb606f66fc08992a15a11d5b",
+      "answeredAt": "2026-12-01T00:06:37.277Z"
+    }
+  ],
+  "clientRequest": "",
+  "review": {
+    "summary": "Issue #71. Lidos no backend o AcaoResource (sem POST nem DELETE), o AcaoService.buscarPorTicker (inclui no catálogo quando há mercado), o commit 646d2e0, a spec-21 e o CONTRATO.md do frontend. No front, lidas acoes (US-036, AC-121 a AC-124, AC-133), identidade-papel (US-089, AC-319 a AC-321), estrutura-visual (AC-377) e repaginacao-tabelas (AC-250). Conflito real: o cadastro de ação sai e a busca da tela Ações passa a levar o mercado; AC-121 a AC-124 e AC-133 (acoes) e AC-319 e AC-320 (identidade-papel) são superados por AC-409 a AC-412 (Q-057, Lucas, 30/11/2026). AC-321 continua. O teste do AC-377 deixa de abrir /acoes/nova, que não existe mais; o AC-250 continua com o estado vazio conduzindo à busca.",
+    "reviewer": "Claude Code (Opus 5.5), sessão de 30/11/2026",
+    "conflicts": [
+      {
+        "id": "impacto:acesso",
+        "automatic": true,
+        "feature": "acesso",
+        "summary": "A mudança interfere no domínio da feature acesso.",
+        "files": [
+          "src/rotas.tsx"
+        ],
+        "domains": [],
+        "rule": ".spec/features/acesso/spec.md"
+      },
+      {
+        "id": "impacto:acoes",
+        "automatic": true,
+        "feature": "acoes",
+        "summary": "A mudança interfere no domínio da feature acoes.",
+        "files": [
+          "src/features/acoes/acoes.model.ts",
+          "src/features/acoes/acoes.service.ts",
+          "src/features/acoes/acoes.spec.tsx",
+          "src/features/acoes/lista-acoes.tsx",
+          "src/rotas.tsx"
+        ],
+        "domains": [],
+        "rule": ".spec/features/acoes/spec.md"
+      },
+      {
+        "id": "impacto:administracao",
+        "automatic": true,
+        "feature": "administracao",
+        "summary": "A mudança interfere no domínio da feature administracao.",
+        "files": [
+          ".spec/features/identidade-papel/spec.md",
+          ".spec/features/identidade-papel/tasks.md",
+          "src/features/identidade-papel.spec.tsx",
+          "src/rotas.tsx"
+        ],
+        "domains": [],
+        "rule": ".spec/features/administracao/spec.md"
+      },
+      {
+        "id": "impacto:conta",
+        "automatic": true,
+        "feature": "conta",
+        "summary": "A mudança interfere no domínio da feature conta.",
+        "files": [
+          "src/rotas.tsx"
+        ],
+        "domains": [],
+        "rule": ".spec/features/conta/spec.md"
+      },
+      {
+        "id": "impacto:desempenho",
+        "automatic": true,
+        "feature": "desempenho",
+        "summary": "A mudança interfere no domínio da feature desempenho.",
+        "files": [
+          "src/features/acoes/acoes.model.ts",
+          "src/rotas.tsx"
+        ],
+        "domains": [],
+        "rule": ".spec/features/desempenho/spec.md"
+      },
+      {
+        "id": "impacto:estrutura-visual",
+        "automatic": true,
+        "feature": "estrutura-visual",
+        "summary": "A mudança interfere no domínio da feature estrutura-visual.",
+        "files": [
+          "src/layout/estrutura.spec.tsx"
+        ],
+        "domains": [],
+        "rule": ".spec/features/estrutura-visual/spec.md"
+      },
+      {
+        "id": "impacto:fundacao",
+        "automatic": true,
+        "feature": "fundacao",
+        "summary": "A mudança interfere no domínio da feature fundacao.",
+        "files": [
+          "src/rotas.tsx"
+        ],
+        "domains": [],
+        "rule": ".spec/features/fundacao/spec.md"
+      },
+      {
+        "id": "impacto:identidade-papel",
+        "automatic": true,
+        "feature": "identidade-papel",
+        "summary": "A mudança interfere no domínio da feature identidade-papel.",
+        "files": [
+          "src/features/acoes/acoes.service.ts",
+          "src/features/acoes/acoes.spec.tsx",
+          "src/features/identidade-papel.spec.tsx",
+          "src/rotas.tsx"
+        ],
+        "domains": [],
+        "rule": ".spec/features/identidade-papel/spec.md"
+      },
+      {
+        "id": "impacto:migracao-react",
+        "automatic": true,
+        "feature": "migracao-react",
+        "summary": "A mudança interfere no domínio da feature migracao-react.",
+        "files": [
+          ".spec/features/acoes/tasks.md",
+          "src/features/acoes/acoes.model.ts",
+          "src/features/acoes/acoes.service.ts",
+          "src/features/acoes/acoes.spec.tsx",
+          "src/features/acoes/lista-acoes.tsx",
+          "src/rotas.tsx"
+        ],
+        "domains": [],
+        "rule": ".spec/features/migracao-react/prd.md"
+      },
+      {
+        "id": "impacto:operacoes",
+        "automatic": true,
+        "feature": "operacoes",
+        "summary": "A mudança interfere no domínio da feature operacoes.",
+        "files": [
+          "src/rotas.tsx"
+        ],
+        "domains": [],
+        "rule": ".spec/features/operacoes/spec.md"
+      },
+      {
+        "id": "impacto:relatorios",
+        "automatic": true,
+        "feature": "relatorios",
+        "summary": "A mudança interfere no domínio da feature relatorios.",
+        "files": [
+          ".spec/features/identidade-papel/spec.md",
+          ".spec/features/identidade-papel/tasks.md",
+          "src/features/identidade-papel.spec.tsx",
+          "src/rotas.tsx"
+        ],
+        "domains": [],
+        "rule": ".spec/features/relatorios/spec.md"
+      },
+      {
+        "id": "impacto:repaginacao-tabelas",
+        "automatic": true,
+        "feature": "repaginacao-tabelas",
+        "summary": "A mudança interfere no domínio da feature repaginacao-tabelas.",
+        "files": [
+          "src/features/acoes/acoes.model.ts",
+          "src/features/acoes/acoes.service.ts",
+          "src/features/acoes/acoes.spec.tsx",
+          "src/features/acoes/lista-acoes.tsx",
+          "src/rotas.tsx"
+        ],
+        "domains": [],
+        "rule": ".spec/features/repaginacao-tabelas/spec.md"
+      },
+      {
+        "id": "impacto:repaginacao-visual",
+        "automatic": true,
+        "feature": "repaginacao-visual",
+        "summary": "A mudança interfere no domínio da feature repaginacao-visual.",
+        "files": [
+          "src/rotas.tsx"
+        ],
+        "domains": [],
+        "rule": ".spec/features/repaginacao-visual/spec.md"
+      },
+      {
+        "id": "cadastro-de-acao-sai",
+        "summary": "A tela de cadastro de ação e seus critérios saem; a ação nova entra pela busca com mercado.",
+        "rule": ".spec/features/acoes/spec.md"
+      }
+    ],
+    "fingerprint": "03e13fcf6f12e0b01153db4f009a3ee990a075ff8fa0c7eb6007712dcbd4c10d",
+    "ownFingerprint": "c87a6227d6a07abd3361cb15b8036db37c5e6601bbab60cc5edd37c611e3d68e",
+    "reviewedAt": "2026-12-01T00:06:32.242Z",
+    "documents": [
+      ".spec/features/acao-pela-busca/spec.md",
+      ".spec/features/acao-pela-busca/tasks.md",
+      ".spec/features/acesso/spec.md",
+      ".spec/features/acesso/tasks.md",
+      ".spec/features/acoes/spec.md",
+      ".spec/features/acoes/tasks.md",
+      ".spec/features/administracao/spec.md",
+      ".spec/features/administracao/tasks.md",
+      ".spec/features/cabecalho-identidade-acoes/spec.md",
+      ".spec/features/cabecalho-identidade-acoes/tasks.md",
+      ".spec/features/carteiras/spec.md",
+      ".spec/features/carteiras/tasks.md",
+      ".spec/features/confirmacao-senha-cadastro/spec.md",
+      ".spec/features/confirmacao-senha-cadastro/tasks.md",
+      ".spec/features/conta/spec.md",
+      ".spec/features/conta/tasks.md",
+      ".spec/features/corretoras/spec.md",
+      ".spec/features/corretoras/tasks.md",
+      ".spec/features/desempenho/spec.md",
+      ".spec/features/desempenho/tasks.md",
+      ".spec/features/duracao-mensagens/spec.md",
+      ".spec/features/duracao-mensagens/tasks.md",
+      ".spec/features/estrutura-visual/spec.md",
+      ".spec/features/estrutura-visual/tasks.md",
+      ".spec/features/filtros-extrato/spec.md",
+      ".spec/features/filtros-extrato/tasks.md",
+      ".spec/features/fundacao/spec.md",
+      ".spec/features/fundacao/tasks.md",
+      ".spec/features/fundacao-visual/spec.md",
+      ".spec/features/fundacao-visual/tasks.md",
+      ".spec/features/identidade-papel/spec.md",
+      ".spec/features/identidade-papel/tasks.md",
+      ".spec/features/logos-acoes/spec.md",
+      ".spec/features/logos-acoes/tasks.md",
+      ".spec/features/migracao-react/prd.md",
+      ".spec/features/migracao-react/adr.md",
+      ".spec/features/migracao-react/design.md",
+      ".spec/features/migracao-react/spec.md",
+      ".spec/features/migracao-react/tasks.md",
+      ".spec/features/migracao-react/research.md",
+      ".spec/features/moeda-na-carteira/spec.md",
+      ".spec/features/moeda-na-carteira/tasks.md",
+      ".spec/features/operacoes/spec.md",
+      ".spec/features/operacoes/tasks.md",
+      ".spec/features/painel/spec.md",
+      ".spec/features/painel/tasks.md",
+      ".spec/features/relatorios/spec.md",
+      ".spec/features/relatorios/tasks.md",
+      ".spec/features/repaginacao-acesso/spec.md",
+      ".spec/features/repaginacao-acesso/tasks.md",
+      ".spec/features/repaginacao-desempenho/spec.md",
+      ".spec/features/repaginacao-desempenho/tasks.md",
+      ".spec/features/repaginacao-painel/spec.md",
+      ".spec/features/repaginacao-painel/tasks.md",
+      ".spec/features/repaginacao-tabelas/spec.md",
+      ".spec/features/repaginacao-tabelas/tasks.md",
+      ".spec/features/repaginacao-visual/spec.md",
+      ".spec/features/repaginacao-visual/tasks.md",
+      ".spec/features/resumo-operacao/spec.md",
+      ".spec/features/resumo-operacao/tasks.md",
+      ".spec/features/situacao-cadastral/spec.md",
+      ".spec/features/situacao-cadastral/tasks.md",
+      ".spec/features/visibilidade-da-senha/spec.md",
+      ".spec/features/visibilidade-da-senha/tasks.md",
+      ".spec/constituicao.md",
+      "onpspec.config.json"
+    ]
+  }
+}

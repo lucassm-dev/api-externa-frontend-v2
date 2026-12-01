@@ -262,6 +262,136 @@
       "ownFingerprint": "63713a20cb82c0af1f34f06b91962f957f18095a6f8568c2cfb93c0c6ed5de76",
       "conflictFingerprint": "dd677cf4e4857d1b52a6f0501876080389c7079a92197e3de4c289a736cfabff",
       "answeredAt": "2026-11-27T00:36:23.326Z"
+    },
+    {
+      "conflictId": "impacto:acesso",
+      "choice": "prosseguir",
+      "answer": "Prosseguir nos 13 (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 26/11/2026, pergunta Impacto (estrutura-visual #54)",
+      "fingerprint": "220ec22686fecc498ee0b9aa4391266f179a213d6f49e89b8881390a5fb247cb",
+      "ownFingerprint": "ab6ec3b86ff9db19940c59cca75d29fdbc20cabf1cc244dd2ec62e4bfdd4538d",
+      "conflictFingerprint": "15347fa95303fbd001272968ae340c0cfd0fe4a74ccba5001da274c2fcccf60d",
+      "answeredAt": "2026-12-01T00:06:38.611Z"
+    },
+    {
+      "conflictId": "impacto:administracao",
+      "choice": "prosseguir",
+      "answer": "Prosseguir nos 13 (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 26/11/2026, pergunta Impacto (estrutura-visual #54)",
+      "fingerprint": "220ec22686fecc498ee0b9aa4391266f179a213d6f49e89b8881390a5fb247cb",
+      "ownFingerprint": "ab6ec3b86ff9db19940c59cca75d29fdbc20cabf1cc244dd2ec62e4bfdd4538d",
+      "conflictFingerprint": "b20f24cf11c0c4bf21a9bae1699681e5322f6e8281b1704a1fc5aea675c43f58",
+      "answeredAt": "2026-12-01T00:06:39.064Z"
+    },
+    {
+      "conflictId": "impacto:cabecalho-identidade-acoes",
+      "choice": "prosseguir",
+      "answer": "Prosseguir nos 13 (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 26/11/2026, pergunta Impacto (estrutura-visual #54)",
+      "fingerprint": "220ec22686fecc498ee0b9aa4391266f179a213d6f49e89b8881390a5fb247cb",
+      "ownFingerprint": "ab6ec3b86ff9db19940c59cca75d29fdbc20cabf1cc244dd2ec62e4bfdd4538d",
+      "conflictFingerprint": "534b33b7dec610a37693ae484bc3253535e543c7b4c53d26957330d960563334",
+      "answeredAt": "2026-12-01T00:06:39.510Z"
+    },
+    {
+      "conflictId": "impacto:carteiras",
+      "choice": "prosseguir",
+      "answer": "Prosseguir nos 13 (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 26/11/2026, pergunta Impacto (estrutura-visual #54)",
+      "fingerprint": "220ec22686fecc498ee0b9aa4391266f179a213d6f49e89b8881390a5fb247cb",
+      "ownFingerprint": "ab6ec3b86ff9db19940c59cca75d29fdbc20cabf1cc244dd2ec62e4bfdd4538d",
+      "conflictFingerprint": "3f1672d1411c472d832dbe0b3b3add9d33486817c71f6481aadf42a0e34ee332",
+      "answeredAt": "2026-12-01T00:06:39.970Z"
+    },
+    {
+      "conflictId": "impacto:conta",
+      "choice": "prosseguir",
+      "answer": "Prosseguir nos 13 (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 26/11/2026, pergunta Impacto (estrutura-visual #54)",
+      "fingerprint": "220ec22686fecc498ee0b9aa4391266f179a213d6f49e89b8881390a5fb247cb",
+      "ownFingerprint": "ab6ec3b86ff9db19940c59cca75d29fdbc20cabf1cc244dd2ec62e4bfdd4538d",
+      "conflictFingerprint": "5ec348a544122514b471a2e1eb51a83c749a92e2458c70ef43c574f00ae7622c",
+      "answeredAt": "2026-12-01T00:06:40.451Z"
+    },
+    {
+      "conflictId": "impacto:corretoras",
+      "choice": "prosseguir",
+      "answer": "Prosseguir nos 13 (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 26/11/2026, pergunta Impacto (estrutura-visual #54)",
+      "fingerprint": "220ec22686fecc498ee0b9aa4391266f179a213d6f49e89b8881390a5fb247cb",
+      "ownFingerprint": "ab6ec3b86ff9db19940c59cca75d29fdbc20cabf1cc244dd2ec62e4bfdd4538d",
+      "conflictFingerprint": "3b3a45a34ba6d0fac2bcb8e5b4f99c0af19112ee604c6cb816b9cca804b68f56",
+      "answeredAt": "2026-12-01T00:06:40.903Z"
+    },
+    {
+      "conflictId": "impacto:filtros-extrato",
+      "choice": "prosseguir",
+      "answer": "Prosseguir nos 13 (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 26/11/2026, pergunta Impacto (estrutura-visual #54)",
+      "fingerprint": "220ec22686fecc498ee0b9aa4391266f179a213d6f49e89b8881390a5fb247cb",
+      "ownFingerprint": "ab6ec3b86ff9db19940c59cca75d29fdbc20cabf1cc244dd2ec62e4bfdd4538d",
+      "conflictFingerprint": "bcf3bb6dd8430f31caa1b9486b9121423437add07ab796bce5eb98535c97eb2d",
+      "answeredAt": "2026-12-01T00:06:41.355Z"
+    },
+    {
+      "conflictId": "impacto:identidade-papel",
+      "choice": "prosseguir",
+      "answer": "Prosseguir nos 13 (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 26/11/2026, pergunta Impacto (estrutura-visual #54)",
+      "fingerprint": "220ec22686fecc498ee0b9aa4391266f179a213d6f49e89b8881390a5fb247cb",
+      "ownFingerprint": "ab6ec3b86ff9db19940c59cca75d29fdbc20cabf1cc244dd2ec62e4bfdd4538d",
+      "conflictFingerprint": "08636d649aa2a1b26297999ecfb038afd6af04b5ec827425b64c14d375bba21e",
+      "answeredAt": "2026-12-01T00:06:41.806Z"
+    },
+    {
+      "conflictId": "impacto:migracao-react",
+      "choice": "prosseguir",
+      "answer": "Prosseguir nos 13 (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 26/11/2026, pergunta Impacto (estrutura-visual #54)",
+      "fingerprint": "220ec22686fecc498ee0b9aa4391266f179a213d6f49e89b8881390a5fb247cb",
+      "ownFingerprint": "ab6ec3b86ff9db19940c59cca75d29fdbc20cabf1cc244dd2ec62e4bfdd4538d",
+      "conflictFingerprint": "e62aec851a04df270c7d69f3f5b1bbeaeea5e2701b50275d3838560a9a61de34",
+      "answeredAt": "2026-12-01T00:06:42.256Z"
+    },
+    {
+      "conflictId": "impacto:painel",
+      "choice": "prosseguir",
+      "answer": "Prosseguir nos 13 (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 26/11/2026, pergunta Impacto (estrutura-visual #54)",
+      "fingerprint": "220ec22686fecc498ee0b9aa4391266f179a213d6f49e89b8881390a5fb247cb",
+      "ownFingerprint": "ab6ec3b86ff9db19940c59cca75d29fdbc20cabf1cc244dd2ec62e4bfdd4538d",
+      "conflictFingerprint": "5d3993b0159038345cc2c171c436eeda83346d4cabd262ef0ed5f530d97ddf52",
+      "answeredAt": "2026-12-01T00:06:42.699Z"
+    },
+    {
+      "conflictId": "impacto:repaginacao-tabelas",
+      "choice": "prosseguir",
+      "answer": "Prosseguir nos 13 (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 26/11/2026, pergunta Impacto (estrutura-visual #54)",
+      "fingerprint": "220ec22686fecc498ee0b9aa4391266f179a213d6f49e89b8881390a5fb247cb",
+      "ownFingerprint": "ab6ec3b86ff9db19940c59cca75d29fdbc20cabf1cc244dd2ec62e4bfdd4538d",
+      "conflictFingerprint": "cf5f3183fc251eef3ee1c5c5878575ebf453383fec4d1f9d38979cb5dd490b20",
+      "answeredAt": "2026-12-01T00:06:43.155Z"
+    },
+    {
+      "conflictId": "impacto:repaginacao-visual",
+      "choice": "prosseguir",
+      "answer": "Prosseguir nos 13 (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 26/11/2026, pergunta Impacto (estrutura-visual #54)",
+      "fingerprint": "220ec22686fecc498ee0b9aa4391266f179a213d6f49e89b8881390a5fb247cb",
+      "ownFingerprint": "ab6ec3b86ff9db19940c59cca75d29fdbc20cabf1cc244dd2ec62e4bfdd4538d",
+      "conflictFingerprint": "dd677cf4e4857d1b52a6f0501876080389c7079a92197e3de4c289a736cfabff",
+      "answeredAt": "2026-12-01T00:06:43.626Z"
+    },
+    {
+      "conflictId": "impacto:acao-pela-busca",
+      "choice": "prosseguir",
+      "answer": "Prosseguir (Recommended)",
+      "source": "AskUserQuestion, sessão Claude Code de 30/11/2026 (acao-pela-busca #71, caminho apagado nas tarefas)",
+      "fingerprint": "220ec22686fecc498ee0b9aa4391266f179a213d6f49e89b8881390a5fb247cb",
+      "ownFingerprint": "ab6ec3b86ff9db19940c59cca75d29fdbc20cabf1cc244dd2ec62e4bfdd4538d",
+      "conflictFingerprint": "9d48d60cd541db2f37ced4eee851c3f7b34ca77bc258c88b7de8c546978a89bc",
+      "answeredAt": "2026-12-01T00:09:29.199Z"
     }
   ],
   "clientRequest": "",
@@ -269,6 +399,17 @@
     "summary": "Issue #54. Lidas as specs de repaginacao-desempenho e desempenho (AC-278 a AC-281: quadrante com bolhas posicionadas por participação e rentabilidade, tamanho pelo valor de mercado, eixos rotulados, mesmos dados em texto, foco e ponteiro). As bolhas continuam na posição e no tamanho reais; só o rótulo escrito dentro da bolha menor some quando há sobreposição, e a ordem de desenho passa a ser da menor para a maior. O cartão Investido × valor de mercado ganha content-start. A lista em texto, o foco e o detalhe por ponteiro não mudam. Nenhuma regra de spec anterior é contrariada; os 127 testes do desempenho passam.",
     "reviewer": "Claude Code (Opus 5.5), sessão de 26/11/2026",
     "conflicts": [
+      {
+        "id": "impacto:acao-pela-busca",
+        "automatic": true,
+        "feature": "acao-pela-busca",
+        "summary": "A mudança interfere no domínio da feature acao-pela-busca.",
+        "files": [
+          "src/layout/estrutura.spec.tsx"
+        ],
+        "domains": [],
+        "rule": ".spec/features/acao-pela-busca/spec.md"
+      },
       {
         "id": "impacto:acesso",
         "automatic": true,
@@ -279,17 +420,6 @@
         ],
         "domains": [],
         "rule": ".spec/features/acesso/spec.md"
-      },
-      {
-        "id": "impacto:acoes",
-        "automatic": true,
-        "feature": "acoes",
-        "summary": "A mudança interfere no domínio da feature acoes.",
-        "files": [
-          "src/features/acoes/cadastro-acao.tsx"
-        ],
-        "domains": [],
-        "rule": ".spec/features/acoes/spec.md"
       },
       {
         "id": "impacto:administracao",
@@ -368,7 +498,6 @@
         "feature": "identidade-papel",
         "summary": "A mudança interfere no domínio da feature identidade-papel.",
         "files": [
-          "src/features/acoes/cadastro-acao.tsx",
           "src/layout/casca.tsx"
         ],
         "domains": [],
@@ -380,7 +509,6 @@
         "feature": "migracao-react",
         "summary": "A mudança interfere no domínio da feature migracao-react.",
         "files": [
-          "src/features/acoes/cadastro-acao.tsx",
           "src/features/carteiras/criar-carteira.tsx",
           "src/features/corretoras/cadastro-corretora.tsx",
           "src/features/desempenho/blocos/grafico-investido-mercado.spec.tsx",
@@ -410,7 +538,6 @@
         "feature": "repaginacao-tabelas",
         "summary": "A mudança interfere no domínio da feature repaginacao-tabelas.",
         "files": [
-          "src/features/acoes/cadastro-acao.tsx",
           "src/features/carteiras/criar-carteira.tsx",
           "src/features/corretoras/cadastro-corretora.tsx"
         ],
@@ -433,10 +560,12 @@
         "rule": ".spec/features/repaginacao-visual/spec.md"
       }
     ],
-    "fingerprint": "5693de1efc757bf00a53ed1753dadd2e15a18b3756e5e53123f3c0ca993b94e6",
-    "ownFingerprint": "63713a20cb82c0af1f34f06b91962f957f18095a6f8568c2cfb93c0c6ed5de76",
-    "reviewedAt": "2026-11-27T00:35:11.854Z",
+    "fingerprint": "220ec22686fecc498ee0b9aa4391266f179a213d6f49e89b8881390a5fb247cb",
+    "ownFingerprint": "ab6ec3b86ff9db19940c59cca75d29fdbc20cabf1cc244dd2ec62e4bfdd4538d",
+    "reviewedAt": "2026-12-01T00:06:37.804Z",
     "documents": [
+      ".spec/features/acao-pela-busca/spec.md",
+      ".spec/features/acao-pela-busca/tasks.md",
       ".spec/features/acesso/spec.md",
       ".spec/features/acesso/tasks.md",
       ".spec/features/acoes/spec.md",
@@ -455,6 +584,8 @@
       ".spec/features/corretoras/tasks.md",
       ".spec/features/desempenho/spec.md",
       ".spec/features/desempenho/tasks.md",
+      ".spec/features/duracao-mensagens/spec.md",
+      ".spec/features/duracao-mensagens/tasks.md",
       ".spec/features/estrutura-visual/spec.md",
       ".spec/features/estrutura-visual/tasks.md",
       ".spec/features/filtros-extrato/spec.md",
@@ -473,10 +604,14 @@
       ".spec/features/migracao-react/spec.md",
       ".spec/features/migracao-react/tasks.md",
       ".spec/features/migracao-react/research.md",
+      ".spec/features/moeda-na-carteira/spec.md",
+      ".spec/features/moeda-na-carteira/tasks.md",
       ".spec/features/operacoes/spec.md",
       ".spec/features/operacoes/tasks.md",
       ".spec/features/painel/spec.md",
       ".spec/features/painel/tasks.md",
+      ".spec/features/relatorios/spec.md",
+      ".spec/features/relatorios/tasks.md",
       ".spec/features/repaginacao-acesso/spec.md",
       ".spec/features/repaginacao-acesso/tasks.md",
       ".spec/features/repaginacao-desempenho/spec.md",
@@ -487,6 +622,10 @@
       ".spec/features/repaginacao-tabelas/tasks.md",
       ".spec/features/repaginacao-visual/spec.md",
       ".spec/features/repaginacao-visual/tasks.md",
+      ".spec/features/resumo-operacao/spec.md",
+      ".spec/features/resumo-operacao/tasks.md",
+      ".spec/features/situacao-cadastral/spec.md",
+      ".spec/features/situacao-cadastral/tasks.md",
       ".spec/features/visibilidade-da-senha/spec.md",
       ".spec/features/visibilidade-da-senha/tasks.md",
       ".spec/constituicao.md",

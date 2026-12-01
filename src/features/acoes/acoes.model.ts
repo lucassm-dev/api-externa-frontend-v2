@@ -1,5 +1,4 @@
 import { Moeda } from '@/core/formatacao/formatacao';
-import { Mercado } from '@/features/carteiras/carteiras.model';
 
 /**
  * A ação como o backend devolve. Nome da empresa, moeda e cotação vêm da fonte
@@ -14,11 +13,6 @@ export interface Acao {
   moeda: Moeda;
   cotacaoAtual: number;
   dataHoraCotacao: string;
-}
-
-export interface NovaAcao {
-  ticker: string;
-  mercado: Mercado;
 }
 
 export const ACOES_POR_PAGINA = 20;

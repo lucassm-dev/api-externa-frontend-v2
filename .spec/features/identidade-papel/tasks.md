@@ -18,8 +18,8 @@
 
 ## T-142 — Ação entra pela pesquisa, sem remover [concluida]
 
-- Refs: US-089, AC-319, AC-320, AC-321
-- Arquivos: src/features/acoes/acoes.service.ts, src/features/acoes/cadastro-acao.tsx, src/features/acoes/detalhe-acao.tsx, src/features/acoes/acoes.spec.tsx, src/features/identidade-papel.spec.tsx
+- Refs: US-089, AC-321
+- Arquivos: src/features/acoes/acoes.service.ts, src/features/acoes/detalhe-acao.tsx, src/features/acoes/acoes.spec.tsx, src/features/identidade-papel.spec.tsx
 - Notas: substitui AC-125 a AC-129 e AC-143 a AC-146 (marcados na spec de ações).
 
 ## T-143 — Códigos de erro novos do contrato [concluida]

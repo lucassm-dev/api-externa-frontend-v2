@@ -137,37 +137,6 @@ describe('Corretora pelo papel', () => {
 });
 
 describe('Ação entra pela pesquisa', () => {
-  it('@spec:AC-319 incluir pesquisa o ticker no mercado escolhido e abre a ação', async () => {
-    conectar(INVESTIDOR);
-    const servidor = simularServidor((chamada) => responder(chamada));
-    const { caminho } = abrir('/acoes/nova');
-
-    const ticker = await waitFor(() => {
-      const campo = document.querySelector('input[name="ticker"]');
-      if (!campo) throw new Error('sem campo');
-      return campo;
-    });
-    fireEvent.change(ticker, { target: { value: 'petr4' } });
-    fireEvent.change(document.querySelector('select[name="mercado"]')!, { target: { value: 'BR' } });
-    fireEvent.submit(ticker.closest('form')!);
-
-    await waitFor(() => expect(caminho()).toBe('/acoes/PETR4'));
-    const pesquisa = servidor.para('/acoes/ticker/PETR4')[0];
-    expect(pesquisa.metodo).toBe('GET');
-    expect(pesquisa.url).toBe('/acoes/ticker/PETR4?mercado=BR');
-    expect(servidor.chamadas.filter((c) => c.metodo === 'POST')).toEqual([]);
-  });
-
-  it('@spec:AC-320 o formulário abre sem consultar carteiras', async () => {
-    conectar(INVESTIDOR);
-    const servidor = simularServidor((chamada) => responder(chamada));
-    abrir('/acoes/nova');
-
-    await waitFor(() => expect(document.querySelector('input[name="ticker"]')).not.toBeNull());
-    expect(document.querySelector('[data-sem-carteira]')).toBeNull();
-    expect(servidor.para('/carteiras')).toEqual([]);
-  });
-
   it('@spec:AC-321 o detalhe da ação não oferece remover', async () => {
     conectar(INVESTIDOR);
     simularServidor((chamada) => responder(chamada));
