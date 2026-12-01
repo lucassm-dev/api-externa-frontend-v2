@@ -1,25 +1,25 @@
 {
   "feature": "duracao-mensagens",
-  "timestamp": "2026-12-01T00:27:16.787Z",
-  "gitRev": "d31edcc",
+  "timestamp": "2026-12-01T00:36:44.659Z",
+  "gitRev": "e6a8a1f",
   "command": "npm test --silent",
   "reporter": "tap",
   "exitCode": 0,
-  "testsParsed": 710,
+  "testsParsed": 712,
   "results": {
     "AC-406": {
       "status": "pass",
-      "testName": "src/core/feedback/painel-feedback.spec.tsx > Duração das mensagens do painel > @spec:AC-406 informação e aviso saem sozinhos em 5 segundos # time=33.94ms",
+      "testName": "src/core/feedback/painel-feedback.spec.tsx > Duração das mensagens do painel > @spec:AC-406 informação e aviso saem sozinhos em 5 segundos # time=57.53ms",
       "method": "tap"
     },
     "AC-407": {
       "status": "pass",
-      "testName": "src/core/feedback/painel-feedback.spec.tsx > Duração das mensagens do painel > @spec:AC-407 erro continua no painel depois de 5 segundos # time=9.96ms",
+      "testName": "src/core/feedback/painel-feedback.spec.tsx > Duração das mensagens do painel > @spec:AC-407 erro continua no painel depois de 5 segundos # time=6.15ms",
       "method": "tap"
     },
     "AC-408": {
       "status": "pass",
-      "testName": "src/core/feedback/painel-feedback.spec.tsx > Duração das mensagens do painel > @spec:AC-408 o botão Dispensar mensagem tira a mensagem na hora # time=12.65ms",
+      "testName": "src/core/feedback/painel-feedback.spec.tsx > Duração das mensagens do painel > @spec:AC-408 o botão Dispensar mensagem tira a mensagem na hora # time=20.36ms",
       "method": "tap"
     }
   },
