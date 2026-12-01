@@ -62,6 +62,7 @@ export function BarraMercado({ barra }: { barra: BarraDeMercado | null }) {
         className="grid min-h-(--altura-cotacoes) w-full max-w-full grid-cols-[minmax(0,1fr)] items-center overflow-hidden bg-barra-mercado-fundo p-0 text-barra-mercado-texto"
       >
         <Marquee
+          assunto="cotações"
           duracao={Math.max(itens.length, 1) * SEGUNDOS_POR_CHIP}
           conteudo={itens.map((item) => (
             <Chip key={item.simbolo} item={item} real />

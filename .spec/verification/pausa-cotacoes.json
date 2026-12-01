@@ -1,0 +1,22 @@
+{
+  "feature": "pausa-cotacoes",
+  "timestamp": "2026-12-01T01:30:01.223Z",
+  "gitRev": "9f402aa",
+  "command": "npm test --silent",
+  "reporter": "tap",
+  "exitCode": 1,
+  "testsParsed": 714,
+  "results": {
+    "AC-416": {
+      "status": "pass",
+      "testName": "src/features/painel/blocos/barra-mercado.spec.tsx > Pausar a barra de cotações > @spec:AC-416 o botão pausa a rolagem e a retoma # time=111.19ms",
+      "method": "tap"
+    },
+    "AC-417": {
+      "status": "pass",
+      "testName": "src/features/painel/blocos/barra-mercado.spec.tsx > Pausar a barra de cotações > @spec:AC-417 o nome diz o que o botão vai fazer, e com movimento reduzido ele some # time=32.76ms",
+      "method": "tap"
+    }
+  },
+  "principles": {}
+}
